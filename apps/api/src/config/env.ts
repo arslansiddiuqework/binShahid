@@ -29,6 +29,9 @@ const baseSchema = z.object({
   TOTP_ENCRYPTION_KEY: z.string().optional(),
   CUSTOMER_PORTAL_ENABLED: bool,
   ADMIN_SESSION_COOKIE: z.string().default("bst_admin"),
+  /** Fallback team recipients when notification-settings has none (Q-05). */
+  NOTIFY_EMAILS: csv,
+  TURNSTILE_SECRET_KEY: z.string().optional(),
   CUSTOMER_SESSION_COOKIE: z.string().default("bst_customer"),
 
   // Adapters (T0.07) — every third party sits behind an interface with a mock.

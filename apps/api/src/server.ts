@@ -5,6 +5,8 @@ import { connectRedis, redisReady } from "./config/redis.ts";
 import { createApp } from "./app.ts";
 import { createAdapters } from "./adapters/index.ts";
 import { createCache } from "./lib/cache.ts";
+import { createQueueNotifier } from "./lib/notify.ts";
+import { bullConnection, closeQueues, createQueues } from "./jobs/queues.ts";
 import { defaultSettings } from "./modules/settings/settings.defaults.ts";
 import { createSettingsService } from "./modules/settings/settings.service.ts";
 
@@ -22,7 +24,9 @@ async function main() {
   const settings = createSettingsService(cache, defaultSettings(env));
   const created = await settings.ensureDefaults();
   if (created.length) logger.info({ created }, "settings defaults written");
+  const queues = createQueues(bullConnection(env.REDIS_URL));
   const app = createApp({
+    notifier: createQueueNotifier(queues.email),
     env,
     logger,
     redis,
@@ -35,7 +39,7 @@ async function main() {
 
   const shutdown = (signal: string) => {
     logger.info({ signal }, "shutting down");
-    server.close(() => process.exit(0));
+    server.close(() => void closeQueues(queues).finally(() => process.exit(0)));
     setTimeout(() => process.exit(1), 10_000).unref();
   };
   process.on("SIGTERM", () => shutdown("SIGTERM"));

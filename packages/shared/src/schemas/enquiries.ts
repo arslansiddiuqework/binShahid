@@ -128,3 +128,18 @@ export const chatLeadSchema = z.object({
   consent: consentSchema,
 });
 export type ChatLeadInput = z.infer<typeof chatLeadSchema>;
+
+/**
+ * One endpoint accepts every service enquiry (T1.07); `type` selects the form's schema.
+ * Private label forms pin the marketplace to their page.
+ */
+export const enquirySubmissionSchema = z.discriminatedUnion("type", [
+  generalEnquirySchema.extend({ type: z.literal("general") }),
+  fbaFbnRequestSchema.extend({ type: z.literal("fba_fbn") }),
+  chinaRequestSchema.extend({ type: z.literal("china") }),
+  threePlRequestSchema.extend({ type: z.literal("3pl") }),
+  vaRequestSchema.extend({ type: z.literal("va") }),
+  privateLabelRequestSchema.extend({ type: z.literal("private_label_amazon"), marketplace: z.literal("amazon") }),
+  privateLabelRequestSchema.extend({ type: z.literal("private_label_noon"), marketplace: z.literal("noon") }),
+]);
+export type EnquirySubmission = z.infer<typeof enquirySubmissionSchema>;

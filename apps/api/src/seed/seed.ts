@@ -6,6 +6,8 @@ import { noCache } from "../lib/cache.ts";
 import { defaultSettings } from "../modules/settings/settings.defaults.ts";
 import { SettingsModel } from "../modules/settings/settings.model.ts";
 import { createSettingsService } from "../modules/settings/settings.service.ts";
+import { CategoryModel, ProductModel } from "../modules/catalogue/catalogue.models.ts";
+import { PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS } from "./catalogue.placeholder.ts";
 import { PLACEHOLDER_SITE } from "./placeholders.ts";
 
 /**
@@ -31,6 +33,25 @@ async function main() {
   } else {
     console.log("Site settings already filled in — left unchanged");
   }
+
+  // [PLACEHOLDER] catalogue: inserted only if missing (matched by slug / SKU), never overwritten.
+  await Promise.all([CategoryModel.init(), ProductModel.init()]);
+  const categoryIds = new Map<string, unknown>();
+  for (const [order, c] of PLACEHOLDER_CATEGORIES.entries()) {
+    const doc = await CategoryModel.findOneAndUpdate({ slug: c.slug }, { $setOnInsert: { ...c, order, published: true } }, { upsert: true, returnDocument: "after" });
+    categoryIds.set(c.slug, doc._id);
+  }
+  let inserted = 0;
+  for (const p of PLACEHOLDER_PRODUCTS) {
+    const { id: _id, categorySlug, ...rest } = p;
+    const res = await ProductModel.updateOne(
+      { sku: p.sku },
+      { $setOnInsert: { ...rest, category: categoryIds.get(categorySlug), published: true, images: [] } },
+      { upsert: true },
+    );
+    inserted += res.upsertedCount;
+  }
+  console.log(`Catalogue: ${inserted} [PLACEHOLDER] products added (${PLACEHOLDER_PRODUCTS.length - inserted} already present)`);
 }
 
 main()

@@ -2,7 +2,8 @@ import type { Job } from "bullmq";
 import type { Logger } from "pino";
 import type { QueueName } from "../queues.ts";
 
-export type Processor = (job: Job, logger: Logger) => Promise<unknown>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Processor = (job: Job<any>, logger: Logger) => Promise<unknown>;
 
 /**
  * Sample processor proving the pipeline (T0.13). Real processors (email, PDF, webhook …) are

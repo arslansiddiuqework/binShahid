@@ -112,3 +112,7 @@ export type AdminRole = (typeof ADMIN_ROLES)[number];
 
 /** Roles that must turn on two-factor authentication (docs/08-SECURITY-CHECKLIST.md). */
 export const TOTP_REQUIRED_ROLES: readonly AdminRole[] = ["super_admin", "accounts"];
+
+/** Lead statuses (docs/03-DATA-MODEL.md `leads`). */
+export const LEAD_STATUSES = ["new", "contacted", "qualified", "converted", "closed"] as const;
+export type LeadStatus = (typeof LEAD_STATUSES)[number];

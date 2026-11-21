@@ -14,6 +14,14 @@ import { createMockAdapters, type Adapters } from "./adapters/index.ts";
 import { noCache, type Cache } from "./lib/cache.ts";
 import { adminsRoutes } from "./modules/admins/admins.routes.ts";
 import { createMediaService } from "./modules/media/media.service.ts";
+import { createMemoryNotifier, type Notifier } from "./lib/notify.ts";
+import { catalogueRoutes } from "./modules/catalogue/catalogue.routes.ts";
+import { catalogueAdminRoutes } from "./modules/catalogue/catalogue.admin.routes.ts";
+import { createCatalogueService } from "./modules/catalogue/catalogue.service.ts";
+import { createLeadsService } from "./modules/leads/leads.service.ts";
+import { createRfqsService } from "./modules/rfqs/rfqs.service.ts";
+import { createServiceRequestsService } from "./modules/service-requests/service-requests.service.ts";
+import { adminSubmissionRoutes, publicSubmissionRoutes } from "./modules/submissions.routes.ts";
 import { mediaRoutes } from "./modules/media/media.routes.ts";
 import { defaultSettings } from "./modules/settings/settings.defaults.ts";
 import { createSettingsService, type SettingsService } from "./modules/settings/settings.service.ts";
@@ -39,6 +47,8 @@ export interface AppDeps {
   cache?: Cache;
   adapters?: Adapters;
   settings?: SettingsService;
+  /** Queues emails (BullMQ in production; in-memory in tests). */
+  notifier?: Notifier;
 }
 
 /**
@@ -46,9 +56,14 @@ export interface AppDeps {
  * Order: request id + logging → security headers → CORS → body parsing → operator-key guard
  * → /v1 routes → 404 → error handler.
  */
-export function createApp({ env, logger, checks = {}, redis, cache = noCache, adapters = createMockAdapters(), settings }: AppDeps): Express {
+export function createApp({ env, logger, checks = {}, redis, cache = noCache, adapters = createMockAdapters(), settings, notifier = createMemoryNotifier() }: AppDeps): Express {
   const settingsService = settings ?? createSettingsService(cache, defaultSettings(env));
   const mediaService = createMediaService(adapters.storage);
+  const catalogue = createCatalogueService(cache, async () => (await settingsService.get("feature-flags")).showPricesPublic);
+  const shared = { storage: adapters.storage, notifier, settings: settingsService, catalogue, fallbackRecipients: env.NOTIFY_EMAILS };
+  const enquiries = createServiceRequestsService(shared);
+  const rfqs = createRfqsService(shared);
+  const leads = createLeadsService({ notifier, settings: settingsService, crm: adapters.crm, fallbackRecipients: env.NOTIFY_EMAILS });
   const app = express();
   app.disable("x-powered-by");
   if (env.NODE_ENV === "production") app.set("trust proxy", 1); // behind Caddy
@@ -94,11 +109,24 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   admin.use(adminsRoutes());
   admin.use(settingsAdminRoutes(settingsService));
   admin.use(mediaRoutes(mediaService));
+  admin.use(adminSubmissionRoutes({ enquiries, rfqs, leads }));
+  admin.use(catalogueAdminRoutes(catalogue));
   v1.use("/admin", admin);
 
   // /v1/public/*: no session; read-only published data.
   const pub = express.Router();
   pub.use(settingsPublicRoutes(settingsService));
+  pub.use(catalogueRoutes(catalogue));
+  pub.use(
+    publicSubmissionRoutes({
+      enquiries,
+      rfqs,
+      leads,
+      turnstileSecret: env.TURNSTILE_SECRET_KEY,
+      formsLimiter: rateLimiter("forms", redis),
+      chatLimiter: rateLimiter("chat", redis),
+    }),
+  );
   v1.use("/public", pub);
 
   app.use("/v1", v1);
