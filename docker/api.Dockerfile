@@ -19,6 +19,7 @@ FROM node:26-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=node:node /out /app
+COPY --chown=node:node docker/worker-healthcheck.mjs /app/worker-healthcheck.mjs
 USER node
 EXPOSE 4000
 HEALTHCHECK --interval=15s --timeout=5s --retries=5 CMD node -e "fetch('http://localhost:4000/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

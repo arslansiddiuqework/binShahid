@@ -42,7 +42,7 @@ The foundation is in place and tested: monorepo, shared package, API foundation,
 | Only Caddy published in prod; internal network | ✅ (defined) | `docker-compose.prod.yml` exposes only 80/443 |
 | Redis password / internal only | ✅ | Self-hosted Redis refuses to start without `REDIS_PASSWORD`; managed Redis recommended |
 | MongoDB auth + least-privilege user | ⚠️ | Atlas is the default (Q-11). **Self-hosted MongoDB profile has no auth yet** — add keyfile + app user before using `--profile selfhost` |
-| Healthchecks + restart policy | ✅ | All services except the worker (no HTTP port) |
+| Healthchecks + restart policy | ✅ | All services; the worker uses a heartbeat file |
 | Dependency audit | ✅ | `pnpm audit --prod`: no known vulnerabilities. Dev-only: 2 moderate (`minimatch` via Testcontainers) |
 | Payments, privacy, backups, monitoring, Lighthouse, AI evals | n/a | Later phases (T1.x, T3.x, T5.x) |
 
@@ -53,7 +53,7 @@ The foundation is in place and tested: monorepo, shared package, API foundation,
 **Before production**
 2. Public website CSP with nonces (T1.19).
 3. Self-hosted MongoDB auth (only if the client chooses self-hosting, Q-11).
-4. Worker healthcheck (e.g. a heartbeat key in Redis checked by a small script).
+4. ~~Worker healthcheck~~ — done: heartbeat file + `docker/worker-healthcheck.mjs`.
 
 ## Client questions still blocking later phases
 Q-01/Q-02 (payments), Q-04 (customer portal), Q-05 (contact + WhatsApp), Q-12 (brand), Q-15 (optional services).

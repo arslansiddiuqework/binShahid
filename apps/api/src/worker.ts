@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { Worker } from "bullmq";
 import { connectMongo } from "./config/db.ts";
 import { parseEnv } from "./config/env.ts";
@@ -6,6 +7,7 @@ import { bullConnection } from "./jobs/queues.ts";
 import { PROCESSORS } from "./jobs/processors/index.ts";
 
 /** Worker entrypoint (separate `worker` container, ADR-008). */
+export const HEARTBEAT_FILE = process.env.WORKER_HEARTBEAT_FILE ?? "/tmp/worker-heartbeat";
 const env = parseEnv();
 const logger = createLogger(env.LOG_LEVEL, env.NODE_ENV === "development").child({ service: "worker" });
 
@@ -19,8 +21,17 @@ async function main() {
   });
   logger.info({ queues: Object.keys(PROCESSORS) }, "worker started");
 
+  // Heartbeat for the container healthcheck (docker/worker-healthcheck.mjs): refreshed every 15 s
+  // while every worker is running.
+  const beat = () => {
+    if (workers.every((w) => w.isRunning())) writeFileSync(HEARTBEAT_FILE, String(Date.now()));
+  };
+  beat();
+  const heartbeat = setInterval(beat, 15_000);
+
   const shutdown = async (signal: string) => {
     logger.info({ signal }, "worker shutting down");
+    clearInterval(heartbeat);
     await Promise.all(workers.map((w) => w.close()));
     process.exit(0);
   };

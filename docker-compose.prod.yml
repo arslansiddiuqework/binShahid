@@ -30,7 +30,10 @@ services:
     command: ["node", "dist/worker.js"]
     depends_on: [api]
     healthcheck:
-      disable: true
+      test: ["CMD", "node", "/app/worker-healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   web:
     <<: *common

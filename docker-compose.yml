@@ -37,7 +37,7 @@ x-app-env: &app-env
 services:
   deps:
     <<: *node
-    command: pnpm install --frozen-lockfile
+    command: pnpm install --frozen-lockfile --store-dir /pnpm/store
     restart: "no"
 
   mongo:
@@ -96,6 +96,12 @@ services:
     command: pnpm --filter @binshahid/api dev:worker
     environment:
       <<: *app-env
+    healthcheck:
+      test: ["CMD", "node", "/app/docker/worker-healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     depends_on:
       deps: { condition: service_completed_successfully }
       mongo: { condition: service_healthy }
