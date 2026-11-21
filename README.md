@@ -14,7 +14,17 @@ Monorepo for **binshahidtrading.com**.
 
 **Stack:** Node.js + Express · React · MongoDB · Redis · Docker · TypeScript · pnpm workspaces
 
+**Run locally** (Node 26, pnpm 12):
+
+```bash
+pnpm install
+pnpm dev:web      # http://localhost:3000
+pnpm dev:api      # http://localhost:4000/v1/health
+pnpm dev:admin    # http://localhost:5173
+pnpm check        # typecheck + lint + tests
+```
+
 **New here?** Read `START_HERE.md`, then `PROMPTS.md`.
 The original scope PDF is in `docs/source/`.
 
-> The folders are empty on purpose. Claude Code creates the code, configs and Docker files in Phase 0 (see `docs/04-ROADMAP.md`) using the latest stable versions.
+> Docker files arrive in T0.11. Progress is tracked in `docs/PROGRESS.md`.

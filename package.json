@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev:web": "pnpm --filter @binshahid/web dev",
+    "dev:api": "pnpm --filter @binshahid/api dev",
+    "dev:admin": "pnpm --filter @binshahid/admin dev",
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
     "lint": "eslint .",

@@ -1,0 +1,7 @@
+{
+  "app": {
+    "title": "BinShahid Admin",
+    "subtitle": "Staff dashboard for the UAE and KSA platform",
+    "placeholder": "The admin shell (login, roles, sidebar) arrives in T0.14."
+  }
+}

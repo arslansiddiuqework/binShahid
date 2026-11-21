@@ -5,11 +5,17 @@
 
 ## Current status
 - **Phase:** 0 — Foundation
-- **Next task:** finish T0.01 (apps/api + apps/admin scaffolds), then T0.03 / T0.11
+- **Next task:** T0.02 (Tailwind + tokens in `apps/admin`; `apps/web` already has them)
 - **Built so far:** public website frontend in `apps/web` (preview mode, no API yet)
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-21 — T0.01 Monorepo scaffold complete
+- Done: `apps/api` (Express 5, TypeScript, ESM; `createApp()` + `server.ts` with graceful shutdown; `GET /v1/health`; standard `{ error: { code, message } }` 404/500 shape; tsup bundle to `dist/`), `apps/admin` (React 19 + Vite 8 SPA shell with i18n `en.json`, noindex). Root scripts `dev:web`, `dev:api`, `dev:admin`, `build`, `check`. pnpm 12 `allowBuilds` for esbuild.
+- Files: `apps/api/**`, `apps/admin/**`, `package.json`, `pnpm-workspace.yaml`, `.env.example` (`API_PORT`), `docs/02-ARCHITECTURE.md` (allowBuilds note)
+- Tests: `pnpm build` builds web, api and admin; `pnpm check` green (19 tests: shared 10, web 7, api 2). Built API served `GET /v1/health` → `{"status":"ok","service":"api","version":"0.1.0","markets":["AE","SA"]}`.
+- Notes / follow-ups: env validation with zod, pino, helmet, CORS and mongo hardening are T0.12; Docker files are T0.11; admin styling is T0.02/T0.14.
 
 ### 2026-11-21 — Public website frontend (owner-requested, ahead of roadmap order)
 - Done: `apps/web` built with React Router 8 (SSR), Tailwind 4, i18next, react-hook-form + zod. Theme "ink navy, saffron and sand" (Plus Jakarta Sans + Inter, self-hosted). Pages: Home, About Us, Wholesale catalogue (market gate, search, categories), product page (tiers, MOQ, add to RFQ), RFQ basket, RFQ submit (3 supply models), RFQ confirmation, 7 service pages (process steps, FAQs, disclaimers, service-specific forms), Contact / Request a Quote, enquiry confirmation, 4 draft legal pages, 404, robots.txt, sitemap.xml. Header with all 11 PAGE-06 labels (two-line wrap at 1280px, mobile sheet below), UAE/KSA selector (cookie), WhatsApp click-to-chat, chat widget shell (WhatsApp + lead form only, no AI answers yet), cookie banner, preview banner.

@@ -45,7 +45,7 @@ Versions were checked against npm, Docker Hub and endoflife.date on 21 Nov 2026.
 | Item | Version | Notes |
 |---|---|---|
 | Node.js | **26.x LTS** (`.nvmrc` = `26`, `engines.node` = `>=26`) | Active LTS, supported until Apr 2029. Docker base image `node:26-slim` (Debian, not Alpine, so the native modules argon2 and @react-pdf/renderer work) |
-| pnpm | **12.x** (`"packageManager": "pnpm@12.21.0"`) | Node 25+ no longer ships corepack, so Dockerfiles run `npm i -g pnpm@12`. List `argon2` in `onlyBuiltDependencies` in `pnpm-workspace.yaml` |
+| pnpm | **12.x** (`"packageManager": "pnpm@12.21.0"`) | Node 25+ no longer ships corepack, so Dockerfiles run `npm i -g pnpm@12`. Install scripts are blocked by default: allow them per package under `allowBuilds:` in `pnpm-workspace.yaml` (`esbuild` now; add `argon2` in T0.05) |
 | TypeScript | **6.0.x** (strict) | Not TS 7 yet, because typescript-eslint 8 supports only TypeScript `<6.1`. Revisit with an ADR when it supports 7 |
 | Modules | ESM everywhere (`"type": "module"`, `module`/`moduleResolution: nodenext` in api and shared, `bundler` in the Vite apps) | |
 | Build | `tsx` 4 for the API in dev (watch); `tsup` 9 to build `apps/api` (it bundles `packages/shared`); Vite for web/admin. `packages/shared` exports its TypeScript source directly (no build step) | Use `pnpm -r` for the workspace (no Turborepo) |

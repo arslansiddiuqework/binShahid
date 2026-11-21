@@ -8,7 +8,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 ---
 
 ## Phase 0 — Foundation & setup
-- [ ] **T0.01** Monorepo: pnpm workspaces with `apps/api` (Express 5 + TS), `apps/web` (React Router framework mode, SSR), `apps/admin` (React + Vite), `packages/shared`; ESLint, Prettier, strict TS, git. *Done when:* each app builds and `GET /v1/health` returns ok.
+- [x] **T0.01** Monorepo: pnpm workspaces with `apps/api` (Express 5 + TS), `apps/web` (React Router framework mode, SSR), `apps/admin` (React + Vite), `packages/shared`; ESLint, Prettier, strict TS, git. *Done when:* each app builds and `GET /v1/health` returns ok.
 - [ ] **T0.02** Tailwind + shadcn/ui + design tokens in `web` and `admin` (placeholder brand, Q-12). *Done when:* a sample page renders with the tokens in both apps.
 - [ ] **T0.03** Testing & CI: Vitest + Supertest (API against Docker Mongo/Redis or testcontainers), Playwright, root script `pnpm check` (typecheck, lint, unit). *Done when:* `pnpm check` passes.
 - [ ] **T0.04** CMS & settings foundation: `settings` model (site, country, feature flags, navigation, notifications, AI) with Redis cache; `media` upload (multer → S3 adapter, RustFS in dev, type/size limits); admin settings screens. *(TECH-03)*
