@@ -44,7 +44,7 @@ export default function About() {
                   </span>
                   <div>
                     <h3 className="font-bold">{v.title}</h3>
-                    <p className="mt-1 text-sm text-muted">{v.body}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{v.body}</p>
                   </div>
                 </div>
               );

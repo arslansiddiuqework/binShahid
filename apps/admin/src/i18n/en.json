@@ -2,6 +2,28 @@
   "app": {
     "title": "BinShahid Admin",
     "subtitle": "Staff dashboard for the UAE and KSA platform",
-    "placeholder": "The admin shell (login, roles, sidebar) arrives in T0.14."
+    "placeholder": "The admin shell (login, roles, sidebar) arrives in T0.14. This page previews the shared design tokens."
+  },
+  "tokens": {
+    "title": "Design tokens",
+    "brand": "Brand palette",
+    "semantic": "Semantic tokens",
+    "buttons": "Buttons",
+    "fields": "Form field",
+    "fieldLabel": "Search RFQs",
+    "fieldPlaceholder": "Reference, company or email",
+    "statuses": "RFQ statuses",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "outline": "Outline",
+    "ghost": "Ghost",
+    "destructive": "Destructive"
+  },
+  "rfqStatus": {
+    "new": "New",
+    "under_review": "Under Review",
+    "quotation_sent": "Quotation Sent",
+    "accepted": "Accepted",
+    "closed": "Closed"
   }
 }

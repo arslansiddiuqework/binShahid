@@ -80,11 +80,11 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
                 <label htmlFor="catalogue-q" className="sr-only">
                   {t("catalogue.search")}
                 </label>
-                <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+                <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                 <Input id="catalogue-q" name="q" type="search" defaultValue={q} placeholder={t("catalogue.search")} className="ps-10" />
               </Form>
               <nav aria-label={t("catalogue.categories")} className="rounded-card border border-sand-200 bg-white p-2 shadow-card">
-                <p className="flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider text-muted">
+                <p className="flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   <SlidersHorizontal className="size-3.5" aria-hidden="true" /> {t("catalogue.categories")}
                 </p>
                 <ul className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
@@ -99,7 +99,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
 
             <div className="flex flex-col gap-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm font-medium text-muted" aria-live="polite">
+                <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
                   {loading ? <Loader2 className="inline size-4 animate-spin" aria-hidden="true" /> : t("catalogue.results", { count: products.length })}
                 </p>
                 {(q || category) && (
@@ -111,7 +111,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
                 )}
               </div>
               {products.length === 0 ? (
-                <div className="rounded-card border border-dashed border-sand-300 bg-white p-10 text-center text-muted">{t("catalogue.empty")}</div>
+                <div className="rounded-card border border-dashed border-sand-300 bg-white p-10 text-center text-muted-foreground">{t("catalogue.empty")}</div>
               ) : (
                 <div className={cn("grid gap-5 sm:grid-cols-2 xl:grid-cols-3", loading && "opacity-60 transition")}>
                   {products.map((p) => (
@@ -141,7 +141,7 @@ function CategoryLink({ to, active, label, count }: { to: string; active: boolea
         aria-current={active ? "page" : undefined}
       >
         <span>{label}</span>
-        <span className={cn("rounded-full px-2 text-xs", active ? "bg-saffron-500 text-ink-900" : "bg-sand-100 text-muted")}>{count}</span>
+        <span className={cn("rounded-full px-2 text-xs", active ? "bg-saffron-500 text-ink-900" : "bg-sand-100 text-muted-foreground")}>{count}</span>
       </Link>
     </li>
   );

@@ -80,7 +80,7 @@ export function ChatWidget() {
                   {t("chat.greeting")}
                 </div>
                 <div>
-                  <p className="mb-2 text-xs font-semibold text-muted">{t("chat.topicsTitle")}</p>
+                  <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("chat.topicsTitle")}</p>
                   <div className="flex flex-wrap gap-2">
                     {topics.map((topic) => (
                       <Link
@@ -108,7 +108,7 @@ export function ChatWidget() {
                   setView("sent");
                 })}
               >
-                <button type="button" onClick={() => setView("home")} className="inline-flex w-fit items-center gap-1 text-xs font-medium text-muted hover:text-ink-900">
+                <button type="button" onClick={() => setView("home")} className="inline-flex w-fit items-center gap-1 text-xs font-medium text-muted-foreground hover:text-ink-900">
                   <ArrowLeft className="size-3.5 rtl:rotate-180" aria-hidden="true" /> {t("chat.back")}
                 </button>
                 <h3 className="font-display text-base font-bold">{t("chat.formTitle")}</h3>
@@ -191,7 +191,7 @@ export function ChatWidget() {
                 {t("chat.leaveDetails")}
               </Button>
             </div>
-            <p className="text-center text-[11px] leading-snug text-muted">{t("disclaimer.ai")}</p>
+            <p className="text-center text-[11px] leading-snug text-muted-foreground">{t("disclaimer.ai")}</p>
           </footer>
         </section>
       )}

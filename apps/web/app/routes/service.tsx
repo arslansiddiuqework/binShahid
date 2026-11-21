@@ -251,7 +251,7 @@ function ThreePlServices() {
           <li key={s} className="group flex flex-col gap-2 rounded-card border border-sand-200 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:border-saffron-200 hover:shadow-lift">
             <span className="font-display text-sm font-extrabold text-saffron-600">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="text-base font-bold">{t(`services.threePlServices.${s}`)}</h3>
-            <p className="text-sm text-muted">{t(`services.threePlServiceBodies.${s}`)}</p>
+            <p className="text-sm text-muted-foreground">{t(`services.threePlServiceBodies.${s}`)}</p>
           </li>
         ))}
       </ul>
@@ -270,7 +270,7 @@ function ThreePlPricing() {
             <CircleDollarSign className="size-6" aria-hidden="true" />
           </span>
           <h2 className="mt-4 text-2xl font-bold">{t("services.threePl.unitsTitle")}</h2>
-          <p className="mt-2 text-muted">{t("services.threePl.unitsBody")}</p>
+          <p className="mt-2 text-muted-foreground">{t("services.threePl.unitsBody")}</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {units.map((u) => (
               <li key={u} className="rounded-full bg-ink-50 px-3 py-1.5 text-sm font-medium text-ink-800">
@@ -321,7 +321,7 @@ function VaServices() {
               )}
             >
               <h3 className={cn("text-xl font-bold", i !== 0 && "text-white")}>{t(`services.va.packages.${m}.title`)}</h3>
-              <p className={cn("text-sm", i === 0 ? "text-muted" : "text-ink-200")}>{t(`services.va.packages.${m}.body`)}</p>
+              <p className={cn("text-sm", i === 0 ? "text-muted-foreground" : "text-ink-200")}>{t(`services.va.packages.${m}.body`)}</p>
               <p className={cn("font-display text-2xl font-extrabold", i === 0 ? "text-ink-900" : "text-saffron-400")}>{t("services.va.packagePrice")}</p>
               <ul className="flex flex-col gap-2.5">
                 {(t(`services.va.packages.${m}.items`, { returnObjects: true }) as string[]).map((item) => (

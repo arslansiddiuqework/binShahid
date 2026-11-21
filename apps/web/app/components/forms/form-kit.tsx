@@ -163,7 +163,7 @@ export function UploadField({ id, files, onChange }: { id: string; files: File[]
   return (
     <div className="flex flex-col gap-2">
       <span className="text-sm font-medium text-ink-900">
-        {t("forms.attachments")} <span className="font-normal text-muted">({t("common.optional")})</span>
+        {t("forms.attachments")} <span className="font-normal text-muted-foreground">({t("common.optional")})</span>
       </span>
       <label
         htmlFor={id}
@@ -173,7 +173,7 @@ export function UploadField({ id, files, onChange }: { id: string; files: File[]
           <Paperclip className="size-5" aria-hidden="true" />
         </span>
         <span className="text-sm font-semibold text-ink-900">{t("forms.attachmentsButton")}</span>
-        <span className="text-xs text-muted">{t("forms.attachmentsHint")}</span>
+        <span className="text-xs text-muted-foreground">{t("forms.attachmentsHint")}</span>
         <input
           ref={inputRef}
           id={id}
@@ -193,13 +193,13 @@ export function UploadField({ id, files, onChange }: { id: string; files: File[]
         <ul className="flex flex-col gap-1.5">
           {files.map((f, i) => (
             <li key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-xl border border-sand-200 bg-white px-3 py-2 text-sm">
-              <FileText className="size-4 text-muted" aria-hidden="true" />
+              <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
               <span className="flex-1 truncate">{f.name}</span>
-              <span className="text-xs text-muted">{Math.max(1, Math.round(f.size / 1024))} KB</span>
+              <span className="text-xs text-muted-foreground">{Math.max(1, Math.round(f.size / 1024))} KB</span>
               <button
                 type="button"
                 onClick={() => onChange(files.filter((_, j) => j !== i))}
-                className="rounded-full p-1 text-muted hover:bg-sand-100 hover:text-ink-900"
+                className="rounded-full p-1 text-muted-foreground hover:bg-sand-100 hover:text-ink-900"
                 aria-label={`${t("common.remove")} ${f.name}`}
               >
                 <X className="size-4" aria-hidden="true" />
@@ -216,7 +216,7 @@ export function UploadField({ id, files, onChange }: { id: string; files: File[]
 export function TurnstileSlot() {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 px-3.5 py-2.5 text-xs text-muted">
+    <div className="flex items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 px-3.5 py-2.5 text-xs text-muted-foreground">
       <ShieldCheck className="size-4 shrink-0 text-teal-600" aria-hidden="true" />
       <span>
         <span className="font-semibold text-ink-900">{t("forms.turnstile")}</span> · {t("forms.turnstileHint")}
@@ -252,7 +252,7 @@ export function FormCard({ id, title, intro, children }: { id?: string; title: s
     <div id={id} className="scroll-mt-32 rounded-[1.75rem] border border-sand-200 bg-white p-5 shadow-card sm:p-8">
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-saffron-700">{t("sections.formEyebrow")}</p>
       <h2 className="mt-2 text-2xl font-bold sm:text-[1.7rem]">{title}</h2>
-      {intro && <p className="mt-2 text-[15px] text-muted">{intro}</p>}
+      {intro && <p className="mt-2 text-[15px] text-muted-foreground">{intro}</p>}
       <div className="mt-6">{children}</div>
     </div>
   );

@@ -45,13 +45,13 @@ export function ProductCard({ product }: { product: PublicProduct }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[11px] text-muted">{product.sku}</span>
+          <span className="font-mono text-[11px] text-muted-foreground">{product.sku}</span>
           <StockBadge status={product.stockStatus} />
         </div>
         <h3 className="text-[15px] font-bold leading-snug text-ink-900 group-hover:text-saffron-700">{product.name}</h3>
         <div className="mt-auto flex items-end justify-between gap-2 border-t border-sand-200 pt-3">
           <div className="flex flex-col">
-            <span className="text-xs text-muted">{t("catalogue.moq", { moq: product.moq })}</span>
+            <span className="text-xs text-muted-foreground">{t("catalogue.moq", { moq: product.moq })}</span>
             <span className="font-display text-base font-extrabold text-ink-900">
               {from ? t("catalogue.fromPrice", { price: formatMoney(from.unitPriceMinor, product.currency) }) : t("catalogue.priceOnRequest")}
             </span>
@@ -75,7 +75,7 @@ export function CountryGate() {
         <Eyebrow>{t("country.gateEyebrow")}</Eyebrow>
       </div>
       <h2 className="mt-3 text-3xl font-extrabold">{t("country.gateTitle")}</h2>
-      <p className="mx-auto mt-3 max-w-xl text-muted">{t("country.gateBody")}</p>
+      <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{t("country.gateBody")}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {COUNTRIES.map((c) => (
           <button
@@ -87,7 +87,7 @@ export function CountryGate() {
           >
             <Flag country={c} className="h-9 w-14 rounded-md" />
             <span className="font-display text-lg font-extrabold text-ink-900">{t(`country.${c}_long`)}</span>
-            <span className="flex items-center gap-1.5 text-sm text-muted">
+            <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
               <Coins className="size-4" aria-hidden="true" /> {t("country.pickHint", { currency: COUNTRY_CURRENCY[c] })}
             </span>
             <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-saffron-500 group-hover:text-ink-900">

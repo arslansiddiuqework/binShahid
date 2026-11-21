@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+/* Shared design tokens (brand palette + shadcn semantic tokens): packages/shared/src/styles/theme.css */
+@import "@binshahid/shared/theme.css";

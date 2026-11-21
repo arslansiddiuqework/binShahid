@@ -48,7 +48,7 @@ export default function RfqBasket({ loaderData }: Route.ComponentProps) {
               <ClipboardList className="size-8" aria-hidden="true" />
             </span>
             <h2 className="text-2xl font-bold">{t("rfq.empty")}</h2>
-            <p className="text-muted">{t("rfq.emptyBody")}</p>
+            <p className="text-muted-foreground">{t("rfq.emptyBody")}</p>
             <Button asChild>
               <Link to={PATHS.wholesale}>{t("common.browseCatalogue")}</Link>
             </Button>
@@ -65,15 +65,15 @@ export default function RfqBasket({ loaderData }: Route.ComponentProps) {
                 <h2 className="text-lg font-bold">{t("rfq.summary")}</h2>
                 <dl className="mt-4 flex flex-col gap-3 text-sm">
                   <div className="flex justify-between">
-                    <dt className="text-muted">{t("rfq.product")}</dt>
+                    <dt className="text-muted-foreground">{t("rfq.product")}</dt>
                     <dd className="font-semibold">{t("rfq.lines", { count: basket.lines.length })}</dd>
                   </div>
                   <div className="flex items-baseline justify-between border-t border-sand-200 pt-3">
-                    <dt className="text-muted">{t("rfq.subtotal")}</dt>
+                    <dt className="text-muted-foreground">{t("rfq.subtotal")}</dt>
                     <dd className="font-display text-2xl font-extrabold text-ink-900">{currency ? formatMoney(subtotal, currency) : "—"}</dd>
                   </div>
                 </dl>
-                {unpriced && <p className="mt-2 text-xs text-muted">{t("rfq.subtotalNote")}</p>}
+                {unpriced && <p className="mt-2 text-xs text-muted-foreground">{t("rfq.subtotalNote")}</p>}
                 {hasErrors && (
                   <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
                     {t("rfq.fixErrors")}
@@ -115,9 +115,9 @@ function BasketRow({ r, country }: { r: ResolvedLine; country: "AE" | "SA" }) {
         ) : (
           <span className="font-bold text-ink-900">{line.sku}</span>
         )}
-        <span className="font-mono text-xs text-muted">{line.sku}</span>
+        <span className="font-mono text-xs text-muted-foreground">{line.sku}</span>
         {product && (
-          <span className="text-xs text-muted">
+          <span className="text-xs text-muted-foreground">
             {t("catalogue.moq", { moq: product.moq })} ·{" "}
             {r.unitPriceMinor !== null ? t("rfq.perUnit", { price: formatMoney(r.unitPriceMinor, product.currency) }) : t("catalogue.priceOnRequest")}
           </span>
@@ -144,7 +144,7 @@ function BasketRow({ r, country }: { r: ResolvedLine; country: "AE" | "SA" }) {
           <button
             type="button"
             onClick={() => basket.remove(line.productId)}
-            className="inline-flex size-10 items-center justify-center rounded-xl text-muted hover:bg-sand-100 hover:text-red-600"
+            className="inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-sand-100 hover:text-red-600"
             aria-label={`${t("common.remove")} ${product?.name ?? line.sku}`}
           >
             <Trash2 className="size-4" aria-hidden="true" />

@@ -58,7 +58,7 @@ export function CountrySelector({ tone = "dark" }: { tone?: "dark" | "light" }) 
       >
         {country ? <Flag country={country} /> : <Globe2 className="size-4" aria-hidden="true" />}
         <span className={cn(!country && "sr-only sm:not-sr-only")}>{country ? t(`country.${country}`) : t("country.notSet")}</span>
-        {country && <span className="hidden text-muted sm:inline">· {COUNTRY_CURRENCY[country]}</span>}
+        {country && <span className="hidden text-muted-foreground sm:inline">· {COUNTRY_CURRENCY[country]}</span>}
         <ChevronDown className="size-4 opacity-70" aria-hidden="true" />
       </DM.Trigger>
       <DM.Portal>
@@ -70,7 +70,7 @@ export function CountrySelector({ tone = "dark" }: { tone?: "dark" | "light" }) 
           <DM.Label className="px-3 pb-1 pt-2 font-display text-sm font-bold text-ink-900">
             {t("country.menuTitle")}
           </DM.Label>
-          <p className="px-3 pb-2 text-xs text-muted">{t("country.menuHint")}</p>
+          <p className="px-3 pb-2 text-xs text-muted-foreground">{t("country.menuHint")}</p>
           {COUNTRIES.map((c) => (
             <DM.Item
               key={c}
@@ -80,12 +80,12 @@ export function CountrySelector({ tone = "dark" }: { tone?: "dark" | "light" }) 
               <Flag country={c} />
               <span className="flex flex-1 flex-col">
                 <span className="font-semibold text-ink-900">{t(`country.${c}_long`)}</span>
-                <span className="text-xs text-muted">{t("country.pickHint", { currency: COUNTRY_CURRENCY[c] })}</span>
+                <span className="text-xs text-muted-foreground">{t("country.pickHint", { currency: COUNTRY_CURRENCY[c] })}</span>
               </span>
               {country === c && <Check className="size-4 text-teal-600" aria-hidden="true" />}
             </DM.Item>
           ))}
-          <p className="px-3 pb-1 pt-2 text-[11px] text-muted">{t("country.switchNote")}</p>
+          <p className="px-3 pb-1 pt-2 text-[11px] text-muted-foreground">{t("country.switchNote")}</p>
         </DM.Content>
       </DM.Portal>
     </DM.Root>

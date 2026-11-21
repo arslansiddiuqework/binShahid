@@ -63,7 +63,7 @@ export default function ProductPage({ loaderData }: Route.ComponentProps) {
         <Breadcrumbs items={crumbs} tone="dark" />
         <div className="mx-auto mt-10 max-w-xl rounded-card border border-sand-200 bg-white p-10 text-center shadow-card">
           <h1 className="text-2xl font-bold">{name}</h1>
-          <p className="mt-3 text-muted">{t("rfq.unavailable", { country: t(`country.${country}`) })}</p>
+          <p className="mt-3 text-muted-foreground">{t("rfq.unavailable", { country: t(`country.${country}`) })}</p>
           <Button asChild variant="navy" className="mt-6">
             <Link to={PATHS.wholesale}>{t("product.back")}</Link>
           </Button>
@@ -139,7 +139,7 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
               {product.priceTiers.length > 0 ? (
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-sand-200 text-xs text-muted">
+                    <tr className="border-b border-sand-200 text-xs text-muted-foreground">
                       <th scope="col" className="px-5 py-2.5 text-start font-medium">{t("product.tierQty")}</th>
                       <th scope="col" className="px-5 py-2.5 text-end font-medium">{t("product.tierPrice")}</th>
                     </tr>
@@ -192,12 +192,12 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
                   <ClipboardPlus aria-hidden="true" /> {existing ? t("product.updateBasket") : t("product.addToBasket")}
                 </Button>
               </div>
-              <p id="qty-msg" className={cn("text-xs", touched && error ? "font-medium text-red-600" : "text-muted")} role={touched && error ? "alert" : undefined}>
+              <p id="qty-msg" className={cn("text-xs", touched && error ? "font-medium text-red-600" : "text-muted-foreground")} role={touched && error ? "alert" : undefined}>
                 {touched && error ? t(error, { moq: product.moq }) : tier ? t("product.unitPriceAtQty", { price: formatMoney(tier.unitPriceMinor, product.currency) }) : t("product.moqUnits", { moq: product.moq })}
               </p>
               {estimate !== null && (
                 <p className="flex items-baseline justify-between border-t border-sand-300 pt-3 text-sm">
-                  <span className="text-muted">{t("product.estimate")}</span>
+                  <span className="text-muted-foreground">{t("product.estimate")}</span>
                   <span className="font-display text-xl font-extrabold text-ink-900">{formatMoney(estimate, product.currency)}</span>
                 </p>
               )}
@@ -222,7 +222,7 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
               <dl className="divide-y divide-sand-200 rounded-card border border-sand-200 bg-white">
                 {product.specifications.map((s) => (
                   <div key={s.key} className="grid grid-cols-[9rem_1fr] gap-3 px-4 py-3 text-sm">
-                    <dt className="text-muted">{s.key}</dt>
+                    <dt className="text-muted-foreground">{s.key}</dt>
                     <dd className="text-ink-900">{s.value}</dd>
                   </div>
                 ))}
@@ -241,7 +241,7 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
 function Spec({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-sand-200 bg-white px-4 py-3">
-      <dt className="text-xs text-muted">{label}</dt>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 text-sm font-semibold text-ink-900">{value}</dd>
     </div>
   );

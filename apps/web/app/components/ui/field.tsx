@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "~/lib/cn";
 
 const control =
-  "w-full rounded-xl border border-sand-300 bg-white px-3.5 text-[15px] text-ink-900 shadow-[inset_0_1px_1px_rgb(11_31_58/0.03)] transition placeholder:text-muted/70 hover:border-ink-300 focus:border-saffron-500 focus:outline-none focus:ring-4 focus:ring-saffron-200/60 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-100";
+  "w-full rounded-xl border border-sand-300 bg-white px-3.5 text-[15px] text-ink-900 shadow-[inset_0_1px_1px_rgb(11_31_58/0.03)] transition placeholder:text-muted-foreground/70 hover:border-ink-300 focus:border-saffron-500 focus:outline-none focus:ring-4 focus:ring-saffron-200/60 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-100";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(control, "h-11", className)} {...props} />;
@@ -45,11 +45,11 @@ export function Field({ id, label, error, hint, optional, className, children }:
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label htmlFor={id} className="text-sm font-medium text-ink-900">
         {label}
-        {optional && <span className="ms-1 font-normal text-muted">({t("common.optional")})</span>}
+        {optional && <span className="ms-1 font-normal text-muted-foreground">({t("common.optional")})</span>}
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-xs text-muted">
+        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
           {hint}
         </p>
       )}
@@ -92,7 +92,7 @@ export function Choice({ type, label, description, card, className, id, ...props
       />
       <span className="flex flex-col gap-0.5">
         <span className="font-medium">{label}</span>
-        {description && <span className="text-xs font-normal text-muted">{description}</span>}
+        {description && <span className="text-xs font-normal text-muted-foreground">{description}</span>}
       </span>
     </label>
   );

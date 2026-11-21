@@ -12,7 +12,7 @@ const badgeVariants = cva(
         saffron: "bg-saffron-100 text-saffron-700",
         teal: "bg-teal-50 text-teal-700",
         amber: "bg-amber-50 text-amber-800",
-        muted: "bg-ink-50 text-muted",
+        muted: "bg-ink-50 text-muted-foreground",
         red: "bg-red-50 text-red-700",
       },
     },

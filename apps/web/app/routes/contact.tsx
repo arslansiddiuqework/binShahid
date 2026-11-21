@@ -59,12 +59,12 @@ export default function Contact() {
                     <Flag country={c} className="mt-0.5" />
                     <span>
                       <span className="block font-semibold text-ink-900">{t(`country.${c}_long`)}</span>
-                      <span className="text-muted">{config.addresses[c]}</span>
+                      <span className="text-muted-foreground">{config.addresses[c]}</span>
                     </span>
                   </div>
                 ))}
               </div>
-              <div className="pattern-dots flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-sand-300 bg-sand-50 text-xs text-muted">
+              <div className="pattern-dots flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-sand-300 bg-sand-50 text-xs text-muted-foreground">
                 {t("contact.mapPlaceholder")}
               </div>
             </div>
@@ -83,7 +83,7 @@ function ContactRow({ icon, label, value }: { icon: React.ReactNode; label: stri
     <div className="flex items-start gap-3">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-saffron-50 text-saffron-700 ring-1 ring-saffron-200 [&_svg]:size-4.5">{icon}</span>
       <span className="flex flex-col">
-        <span className="text-xs text-muted">{label}</span>
+        <span className="text-xs text-muted-foreground">{label}</span>
         <span className="break-all font-semibold text-ink-900">{value}</span>
       </span>
     </div>

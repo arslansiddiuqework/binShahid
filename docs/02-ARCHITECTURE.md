@@ -145,6 +145,7 @@ binShahid/
 │     ├─ enums.ts                     # Country, Currency, SupplyModel, RfqStatus, PaymentStatus … (exact values)
 │     ├─ schemas/                     # zod: rfq, enquiries (per form type), quotation, invoice, rate-item, faq …
 │     ├─ money.ts                     # integer minor units, formatting, tier pricing
+│     ├─ styles/theme.css             # design tokens (brand palette + shadcn semantic tokens) for web & admin
 │     └─ types.ts
 ├─ apps/
 │  ├─ api/

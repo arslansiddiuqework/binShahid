@@ -44,7 +44,7 @@ export function SectionHeading({
     <div className={cn("flex max-w-2xl flex-col gap-3", align === "center" && "mx-auto items-center text-center", className)}>
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
       <Tag className={cn("text-3xl font-extrabold tracking-tight sm:text-4xl", tone === "light" && "text-white")}>{title}</Tag>
-      {body && <p className={cn("text-base leading-relaxed sm:text-lg", tone === "dark" ? "text-muted" : "text-ink-200")}>{body}</p>}
+      {body && <p className={cn("text-base leading-relaxed sm:text-lg", tone === "dark" ? "text-muted-foreground" : "text-ink-200")}>{body}</p>}
     </div>
   );
 }
@@ -58,7 +58,7 @@ export function Breadcrumbs({ items, tone = "light" }: { items: Crumb[]; tone?: 
   const { t } = useTranslation();
   return (
     <nav aria-label={t("product.breadcrumb")}>
-      <ol className={cn("flex flex-wrap items-center gap-1 text-xs", tone === "light" ? "text-ink-300" : "text-muted")}>
+      <ol className={cn("flex flex-wrap items-center gap-1 text-xs", tone === "light" ? "text-ink-300" : "text-muted-foreground")}>
         {items.map((item, i) => (
           <li key={`${item.label}-${i}`} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="size-3.5 opacity-60 rtl:rotate-180" aria-hidden="true" />}
@@ -158,7 +158,7 @@ export function ProcessSteps({ steps, title }: { steps: { title: string; body: s
             </span>
             <span className="sr-only">{t("common.step", { n: i + 1 })}</span>
             <h3 className="text-lg font-bold">{step.title}</h3>
-            <p className="text-sm leading-relaxed text-muted">{step.body}</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
           </li>
         ))}
       </ol>
@@ -173,7 +173,7 @@ export function FeatureCard({ icon, title, body, className }: { icon: ReactNode;
         {icon}
       </span>
       <h3 className="text-lg font-bold">{title}</h3>
-      <p className="text-sm leading-relaxed text-muted">{body}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
     </div>
   );
 }
@@ -185,7 +185,7 @@ export function FaqSection({ items, idPrefix }: { items: AccordionItem[]; idPref
     <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
       <div className="flex flex-col gap-5">
         <SectionHeading eyebrow={t("sections.faqEyebrow")} title={t("sections.faqTitle")} />
-        <p className="text-muted">{t("sections.faqMore")}</p>
+        <p className="text-muted-foreground">{t("sections.faqMore")}</p>
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="whatsapp">
             <a href={whatsappHref(config.whatsappNumber)} {...(config.whatsappNumber ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

@@ -7,7 +7,8 @@
     ".": "./src/index.ts",
     "./enums": "./src/enums.ts",
     "./money": "./src/money.ts",
-    "./schemas": "./src/schemas/index.ts"
+    "./schemas": "./src/schemas/index.ts",
+    "./theme.css": "./src/styles/theme.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

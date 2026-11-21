@@ -77,7 +77,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
     return (
       <Section>
         <div className="mx-auto max-w-lg rounded-[2rem] border border-sand-200 bg-white p-10 text-center shadow-card">
-          <p className="text-muted">{basket.lines.length === 0 ? t("rfq.noBasket") : t("rfq.fixErrors")}</p>
+          <p className="text-muted-foreground">{basket.lines.length === 0 ? t("rfq.noBasket") : t("rfq.fixErrors")}</p>
           <Button asChild className="mt-6">
             <Link to={basket.lines.length === 0 ? PATHS.wholesale : PATHS.rfq}>{basket.lines.length === 0 ? t("common.browseCatalogue") : t("rfq.editBasket")}</Link>
           </Button>
@@ -106,7 +106,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
             <input type="hidden" {...register("country")} />
             {/* Supply model — exactly three (CAT-06) */}
             <Fieldset legend={<span className="font-display text-base font-bold">{t("rfq.supplyModel")}</span>} error={errorAt(errors, "supplyModel")}>
-              <p className="-mt-1 text-xs text-muted">{t("rfq.supplyModelHint")}</p>
+              <p className="-mt-1 text-xs text-muted-foreground">{t("rfq.supplyModelHint")}</p>
               <div className="grid gap-3 sm:grid-cols-3">
                 {SUPPLY_MODELS.map((m) => {
                   const Icon = MODEL_ICONS[m];
@@ -126,7 +126,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                         <input id={`sm-${m}`} type="radio" value={m} className="size-4.5 accent-ink-900" {...register("supplyModel")} />
                       </span>
                       <span className="font-bold text-ink-900">{t(`rfq.supplyModels.${m}`)}</span>
-                      <span className="text-xs text-muted">{t(`rfq.supplyModelBodies.${m}`)}</span>
+                      <span className="text-xs text-muted-foreground">{t(`rfq.supplyModelBodies.${m}`)}</span>
                     </label>
                   );
                 })}
@@ -161,7 +161,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                   <li key={r.line.productId} className="flex items-start justify-between gap-3 py-3 text-sm">
                     <span className="flex flex-col">
                       <span className="font-medium text-ink-900">{r.product?.name}</span>
-                      <span className="font-mono text-xs text-muted">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {r.line.sku} × {r.line.qty.toLocaleString("en-US")}
                       </span>
                     </span>
@@ -172,7 +172,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                 ))}
               </ul>
               <p className="mt-2 flex items-baseline justify-between border-t border-sand-200 pt-3">
-                <span className="text-sm text-muted">{t("rfq.subtotal")}</span>
+                <span className="text-sm text-muted-foreground">{t("rfq.subtotal")}</span>
                 <span className="font-display text-xl font-extrabold">{currency ? formatMoney(subtotal, currency) : "—"}</span>
               </p>
             </div>

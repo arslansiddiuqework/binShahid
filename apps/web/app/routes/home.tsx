@@ -107,7 +107,7 @@ export default function Home() {
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
                   <h3 className={cn("text-xl font-bold", i === 0 && "text-white")}>{t(`home.models.${m}.title`)}</h3>
-                  <p className={cn("text-sm leading-relaxed", i === 0 ? "text-ink-200" : "text-muted")}>{t(`home.models.${m}.body`)}</p>
+                  <p className={cn("text-sm leading-relaxed", i === 0 ? "text-ink-200" : "text-muted-foreground")}>{t(`home.models.${m}.body`)}</p>
                 </div>
               </div>
             );
@@ -145,7 +145,7 @@ export default function Home() {
                 <Flag country={c} className="h-7 w-10 rounded-md" />
                 <div>
                   <p className="font-display text-xl font-extrabold text-ink-900">{t(`country.${c}_long`)}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+                  <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
                     <Coins className="size-4" aria-hidden="true" /> {t("country.pickHint", { currency: COUNTRY_CURRENCY[c] })}
                   </p>
                 </div>
@@ -199,7 +199,7 @@ export default function Home() {
                   </span>
                   <div>
                     <h3 className="font-bold">{w.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{w.body}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{w.body}</p>
                   </div>
                 </div>
               );
@@ -227,7 +227,7 @@ function ServiceTile({ to, icon, title, body, featured }: { to: string; icon: Re
       <span className="flex size-12 items-center justify-center rounded-2xl bg-ink-900 text-saffron-400 transition group-hover:scale-105 [&_svg]:size-6">{icon}</span>
       <div className="flex flex-1 flex-col gap-1.5">
         <h3 className="text-base font-bold">{title}</h3>
-        <p className="text-sm leading-relaxed text-muted">{body}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
       </div>
       <span className="inline-flex items-center gap-1 text-sm font-semibold text-saffron-700">
         {t("common.learnMore")}

@@ -172,7 +172,7 @@ export function FbaFbnForm({
           </Field>
         </div>
         <Fieldset legend={t("forms.products")} error={errorAt(errors, "lines")}>
-          <p className="-mt-1 text-xs text-muted">{t("forms.productsHint")}</p>
+          <p className="-mt-1 text-xs text-muted-foreground">{t("forms.productsHint")}</p>
           {products.length === 0 ? (
             <p className="rounded-xl bg-sand-100 px-4 py-3 text-sm text-body">{t("forms.noEligibleProducts")}</p>
           ) : (
@@ -196,7 +196,7 @@ export function FbaFbnForm({
                     type="button"
                     onClick={() => remove(i)}
                     disabled={fields.length === 1}
-                    className="mt-0.5 inline-flex size-10 items-center justify-center rounded-xl text-muted hover:bg-sand-100 hover:text-ink-900 disabled:opacity-30"
+                    className="mt-0.5 inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-sand-100 hover:text-ink-900 disabled:opacity-30"
                     aria-label={t("common.remove")}
                   >
                     <Trash2 className="size-4" aria-hidden="true" />

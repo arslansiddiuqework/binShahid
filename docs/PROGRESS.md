@@ -5,11 +5,17 @@
 
 ## Current status
 - **Phase:** 0 — Foundation
-- **Next task:** T0.02 (Tailwind + tokens in `apps/admin`; `apps/web` already has them)
+- **Next task:** T0.03 (testing & CI: Supertest against real Mongo/Redis, Playwright, CI workflow)
 - **Built so far:** public website frontend in `apps/web` (preview mode, no API yet)
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-21 — T0.02 Tailwind + shadcn/ui + design tokens
+- Done: design tokens moved to one shared file, `packages/shared/src/styles/theme.css` (brand palette + shadcn semantic tokens: background, foreground, primary, secondary, muted, accent, destructive, border, input, ring, radius). `apps/web` and `apps/admin` both import it. Web `text-muted` renamed to `text-muted-foreground` (shadcn naming; same colour). Tailwind 4 + fonts + Radix/cva/lucide set up in admin, `components.json` added to both apps for the shadcn CLI. Admin sample page shows palette, semantic tokens, buttons, a field and RFQ status chips.
+- Files: `packages/shared/src/styles/theme.css`, `packages/shared/package.json`, `apps/web/app/app.css`, `apps/web/components.json`, web components (class rename), `apps/admin/**`, docs
+- Tests: `pnpm check` green; both apps build. Browser: admin sample page renders the tokens with no console errors; website unchanged (body `rgb(250,247,242)`, muted text `rgb(91,101,118)`).
+- Notes: brand colours are still placeholders (Q-12) — change them in one place, `theme.css`.
 
 ### 2026-11-21 — T0.01 Monorepo scaffold complete
 - Done: `apps/api` (Express 5, TypeScript, ESM; `createApp()` + `server.ts` with graceful shutdown; `GET /v1/health`; standard `{ error: { code, message } }` 404/500 shape; tsup bundle to `dist/`), `apps/admin` (React 19 + Vite 8 SPA shell with i18n `en.json`, noindex). Root scripts `dev:web`, `dev:api`, `dev:admin`, `build`, `check`. pnpm 12 `allowBuilds` for esbuild.

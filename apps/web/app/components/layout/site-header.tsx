@@ -120,7 +120,7 @@ export function SiteHeader() {
               {NAV_ITEMS.filter((i) => !i.service).slice(0, 2).map((item) => (
                 <MobileItem key={item.key} to={item.to} label={t(`nav.${item.key}`)} />
               ))}
-              <li className="mt-3 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted">
+              <li className="mt-3 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t("nav.services")}
               </li>
               {NAV_ITEMS.filter((i) => i.service).map((item) => (

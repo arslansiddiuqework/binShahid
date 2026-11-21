@@ -23,7 +23,7 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
         <span className={cn("font-display text-[17px] font-extrabold tracking-tight", tone === "dark" ? "text-ink-900" : "text-white")}>
           {t("brand.first")} <span className="text-saffron-500">{t("brand.second")}</span>
         </span>
-        <span className={cn("mt-1 hidden text-[10.5px] font-medium tracking-wide sm:block", tone === "dark" ? "text-muted" : "text-ink-200")}>
+        <span className={cn("mt-1 hidden text-[10.5px] font-medium tracking-wide sm:block", tone === "dark" ? "text-muted-foreground" : "text-ink-200")}>
           {t("brand.tagline")}
         </span>
       </span>

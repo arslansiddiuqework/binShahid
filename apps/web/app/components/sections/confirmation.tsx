@@ -19,10 +19,10 @@ export function Confirmation({ title, body, reference, preview, status }: { titl
           </span>
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-saffron-700">{t("enquiry.eyebrow")}</p>
           <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{title}</h1>
-          <p className="mx-auto mt-3 max-w-lg text-muted">{body}</p>
+          <p className="mx-auto mt-3 max-w-lg text-muted-foreground">{body}</p>
           {reference && (
             <div className="mx-auto mt-6 inline-flex flex-col items-center gap-1 rounded-2xl border border-dashed border-saffron-400 bg-saffron-50 px-6 py-3">
-              <span className="text-xs text-muted">{t("enquiry.reference")}</span>
+              <span className="text-xs text-muted-foreground">{t("enquiry.reference")}</span>
               <span className="font-mono text-lg font-bold text-ink-900">{reference}</span>
               {status && <span className="text-xs font-semibold text-teal-700">{status}</span>}
             </div>
