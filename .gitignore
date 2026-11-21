@@ -13,3 +13,6 @@ test-results/
 .vscode/*
 !.vscode/extensions.json
 .claude/settings.local.json
+
+# Local-only test credentials created for development
+.dev-credentials.local

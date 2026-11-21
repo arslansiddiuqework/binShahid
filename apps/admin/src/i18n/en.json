@@ -81,14 +81,38 @@
       "vatNote": "VAT stays off until the client confirms VAT registration (Q-07)."
     },
     "flags": {
-      "customerPortal": { "label": "Customer portal", "help": "Customers can log in to see quotations, invoices and statements (Q-04)." },
-      "showPricesPublic": { "label": "Show prices publicly", "help": "Global switch; each product and market also has its own price setting (Q-14)." },
-      "offersCustomsBrokerage": { "label": "Customs brokerage offered", "help": "Only turn on if the service is actually provided (C-06, Q-15)." },
-      "offersInsurance": { "label": "Cargo insurance offered", "help": "Only turn on if the service is actually provided (C-06, Q-15)." },
-      "offersDoorToDoor": { "label": "Door-to-door delivery offered", "help": "Only turn on if the service is actually provided (C-06, Q-15)." },
-      "aiPricingAnswers": { "label": "AI answers with published rates", "help": "Phase 4. The assistant only quotes published, effective rates." },
-      "whatsappNotifications": { "label": "WhatsApp notifications", "help": "Phase 4. Needs the WhatsApp Business API." },
-      "arabicEnabled": { "label": "Arabic site", "help": "Optional Phase 4 add-on." }
+      "customerPortal": {
+        "label": "Customer portal",
+        "help": "Customers can log in to see quotations, invoices and statements (Q-04)."
+      },
+      "showPricesPublic": {
+        "label": "Show prices publicly",
+        "help": "Global switch; each product and market also has its own price setting (Q-14)."
+      },
+      "offersCustomsBrokerage": {
+        "label": "Customs brokerage offered",
+        "help": "Only turn on if the service is actually provided (C-06, Q-15)."
+      },
+      "offersInsurance": {
+        "label": "Cargo insurance offered",
+        "help": "Only turn on if the service is actually provided (C-06, Q-15)."
+      },
+      "offersDoorToDoor": {
+        "label": "Door-to-door delivery offered",
+        "help": "Only turn on if the service is actually provided (C-06, Q-15)."
+      },
+      "aiPricingAnswers": {
+        "label": "AI answers with published rates",
+        "help": "Phase 4. The assistant only quotes published, effective rates."
+      },
+      "whatsappNotifications": {
+        "label": "WhatsApp notifications",
+        "help": "Phase 4. Needs the WhatsApp Business API."
+      },
+      "arabicEnabled": {
+        "label": "Arabic site",
+        "help": "Optional Phase 4 add-on."
+      }
     },
     "nav": {
       "label": "Link text",
@@ -103,7 +127,8 @@
         "enquiry.new": "New service enquiry",
         "lead.new": "New chatbot lead",
         "payment.updated": "Payment update"
-      }
+      },
+      "placeholder": "sales@binshahidtrading.com"
     },
     "ai": {
       "enabled": "Assistant enabled",
@@ -160,7 +185,8 @@
     "disable": "Turn off 2FA",
     "disableHint": "Enter a current code to turn 2FA off.",
     "enabled": "Two-factor authentication is now on.",
-    "disabled": "Two-factor authentication is now off."
+    "disabled": "Two-factor authentication is now off.",
+    "required": "Your role requires two-factor authentication. Set it up to continue using the admin panel."
   },
   "table": {
     "empty": "Nothing to show yet.",
@@ -181,6 +207,10 @@
     "tooLong": "This is too long.",
     "totp": "Enter the 6-digit code.",
     "invalidChoice": "Choose one of the options.",
-    "minOne": "Choose at least one option."
+    "minOne": "Choose at least one option.",
+    "url": "Enter a full URL starting with https://"
+  },
+  "common": {
+    "loading": "Loading"
   }
 }

@@ -23,11 +23,11 @@ export type FeatureFlags = z.infer<typeof featureFlagsSchema>;
 export const siteSettingsSchema = z.object({
   companyName: text(120),
   logoMediaId: z.string().max(64).optional(),
-  contactEmail: z.email().or(z.literal("")),
+  contactEmail: z.email({ error: "validation.email" }).or(z.literal("")),
   phone,
   whatsappNumber: z.string().regex(/^\d{0,15}$/, { error: "validation.phone" }),
   addresses: z.object({ AE: text(300), SA: text(300) }),
-  social: z.object({ linkedin: z.url().or(z.literal("")), instagram: z.url().or(z.literal("")) }),
+  social: z.object({ linkedin: z.url({ error: "validation.url" }).or(z.literal("")), instagram: z.url({ error: "validation.url" }).or(z.literal("")) }),
   defaultSeo: z.object({ title: text(70), description: text(160) }),
   analytics: z.object({ ga4Id: text(30) }),
 });
@@ -52,10 +52,10 @@ export type CountrySettings = z.infer<typeof countrySettingsSchema>;
 
 export const notificationSettingsSchema = z.object({
   recipients: z.object({
-    "rfq.new": z.object({ emails: z.array(z.email()).max(10), whatsapp: z.array(phone).max(5) }),
-    "enquiry.new": z.object({ emails: z.array(z.email()).max(10), whatsapp: z.array(phone).max(5) }),
-    "lead.new": z.object({ emails: z.array(z.email()).max(10), whatsapp: z.array(phone).max(5) }),
-    "payment.updated": z.object({ emails: z.array(z.email()).max(10), whatsapp: z.array(phone).max(5) }),
+    "rfq.new": z.object({ emails: z.array(z.email({ error: "validation.email" })).max(10), whatsapp: z.array(phone).max(5) }),
+    "enquiry.new": z.object({ emails: z.array(z.email({ error: "validation.email" })).max(10), whatsapp: z.array(phone).max(5) }),
+    "lead.new": z.object({ emails: z.array(z.email({ error: "validation.email" })).max(10), whatsapp: z.array(phone).max(5) }),
+    "payment.updated": z.object({ emails: z.array(z.email({ error: "validation.email" })).max(10), whatsapp: z.array(phone).max(5) }),
   }),
 });
 export type NotificationSettings = z.infer<typeof notificationSettingsSchema>;

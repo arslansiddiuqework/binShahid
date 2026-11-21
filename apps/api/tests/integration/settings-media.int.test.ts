@@ -14,7 +14,7 @@ import { MediaModel } from "../../src/modules/media/media.model.ts";
 import { defaultSettings } from "../../src/modules/settings/settings.defaults.ts";
 import { SettingsModel } from "../../src/modules/settings/settings.model.ts";
 import { createSettingsService, type SettingsService } from "../../src/modules/settings/settings.service.ts";
-import { loginAs } from "../helpers/admin-session.ts";
+import { createAdminWith2fa, loginAs } from "../helpers/admin-session.ts";
 import { connectTestDb, disconnectTestDb } from "../helpers/db.ts";
 
 const PASSWORD = "correct horse battery staple";
@@ -22,6 +22,10 @@ const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a
 let redis: RedisClient;
 let app: ReturnType<typeof createApp>;
 let settings: SettingsService;
+type Session = Awaited<ReturnType<typeof loginAs>>;
+let sup: Session;
+let editor: Session;
+let sales: Session;
 const storage = createMockStorageProvider();
 
 beforeAll(async () => {
@@ -34,9 +38,12 @@ beforeAll(async () => {
   settings = createSettingsService(createCache(redis), defaultSettings(env));
   app = createApp({ env, logger: createLogger("silent"), redis, cache: createCache(redis), settings, adapters: { ...createMockAdapters(), storage } });
   const auth = createAuthService({ totpKey: Buffer.alloc(32).toString("base64") });
-  await auth.createAdmin({ name: "Super", email: "super@example.com", password: PASSWORD, roles: ["super_admin"] });
+  const { secret } = await createAdminWith2fa(auth, { name: "Super", email: "super@example.com", password: PASSWORD, roles: ["super_admin"] });
   await auth.createAdmin({ name: "Editor", email: "editor@example.com", password: PASSWORD, roles: ["content_editor"] });
   await auth.createAdmin({ name: "Sales", email: "sales@example.com", password: PASSWORD, roles: ["sales"] });
+  sup = await loginAs(app, "super@example.com", PASSWORD, secret);
+  editor = await loginAs(app, "editor@example.com", PASSWORD);
+  sales = await loginAs(app, "sales@example.com", PASSWORD);
 });
 
 afterAll(async () => {
@@ -60,7 +67,7 @@ describe("settings (T0.04, TECH-03)", () => {
     await redis.del("cache:settings:site-settings");
     await settings.get("site-settings");
     expect(await redis.exists("cache:settings:site-settings")).toBe(1);
-    const { agent, csrf } = await loginAs(app, "editor@example.com", PASSWORD);
+    const { agent, csrf } = editor;
     const current = await settings.get("site-settings");
     await agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", csrf).send({ ...current, phone: "+971 4 000 0000" }).expect(200);
     expect(await redis.exists("cache:settings:site-settings")).toBe(0);
@@ -68,24 +75,21 @@ describe("settings (T0.04, TECH-03)", () => {
   });
 
   it("validates values with the shared schema", async () => {
-    const { agent, csrf } = await loginAs(app, "super@example.com", PASSWORD);
+    const { agent, csrf } = sup;
     const res = await agent.put("/v1/admin/settings/feature-flags").set("x-csrf-token", csrf).send({ customerPortal: "yes" });
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe("validation_error");
   });
 
   it("lets content editors edit site settings but not feature flags", async () => {
-    const editor = await loginAs(app, "editor@example.com", PASSWORD);
-    const flags = await settings.get("feature-flags");
+        const flags = await settings.get("feature-flags");
     await editor.agent.put("/v1/admin/settings/feature-flags").set("x-csrf-token", editor.csrf).send(flags).expect(403);
-    const sup = await loginAs(app, "super@example.com", PASSWORD);
-    await sup.agent.put("/v1/admin/settings/feature-flags").set("x-csrf-token", sup.csrf).send({ ...flags, offersDoorToDoor: true }).expect(200);
+        await sup.agent.put("/v1/admin/settings/feature-flags").set("x-csrf-token", sup.csrf).send({ ...flags, offersDoorToDoor: true }).expect(200);
     expect((await settings.get("feature-flags")).offersDoorToDoor).toBe(true);
   });
 
   it("rejects unknown settings keys", async () => {
-    const sup = await loginAs(app, "super@example.com", PASSWORD);
-    await sup.agent.put("/v1/admin/settings/secret-stuff").set("x-csrf-token", sup.csrf).send({}).expect(400);
+        await sup.agent.put("/v1/admin/settings/secret-stuff").set("x-csrf-token", sup.csrf).send({}).expect(400);
   });
 
   it("exposes only safe public settings", async () => {
@@ -98,7 +102,7 @@ describe("settings (T0.04, TECH-03)", () => {
 
 describe("media uploads (T0.04)", () => {
   it("uploads an image with alt text to storage", async () => {
-    const { agent, csrf } = await loginAs(app, "editor@example.com", PASSWORD);
+    const { agent, csrf } = editor;
     const res = await agent
       .post("/v1/admin/media")
       .set("x-csrf-token", csrf)
@@ -114,13 +118,13 @@ describe("media uploads (T0.04)", () => {
   });
 
   it("requires alt text", async () => {
-    const { agent, csrf } = await loginAs(app, "editor@example.com", PASSWORD);
+    const { agent, csrf } = editor;
     const res = await agent.post("/v1/admin/media").set("x-csrf-token", csrf).attach("file", PNG, { filename: "a.png", contentType: "image/png" });
     expect(res.status).toBe(400);
   });
 
   it("rejects files that only pretend to be images", async () => {
-    const { agent, csrf } = await loginAs(app, "editor@example.com", PASSWORD);
+    const { agent, csrf } = editor;
     const res = await agent
       .post("/v1/admin/media")
       .set("x-csrf-token", csrf)
@@ -131,7 +135,7 @@ describe("media uploads (T0.04)", () => {
   });
 
   it("rejects files over 10 MB", async () => {
-    const { agent, csrf } = await loginAs(app, "editor@example.com", PASSWORD);
+    const { agent, csrf } = editor;
     const big = Buffer.concat([PNG, Buffer.alloc(10 * 1024 * 1024)]);
     const res = await agent.post("/v1/admin/media").set("x-csrf-token", csrf).field("alt", "big").attach("file", big, { filename: "big.png", contentType: "image/png" });
     expect(res.status).toBe(400);
@@ -139,7 +143,7 @@ describe("media uploads (T0.04)", () => {
   });
 
   it("doesn't let sales staff manage media", async () => {
-    const { agent } = await loginAs(app, "sales@example.com", PASSWORD);
+    const { agent } = sales;
     await agent.get("/v1/admin/media").expect(403);
   });
 });

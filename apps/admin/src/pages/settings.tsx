@@ -44,7 +44,7 @@ export function SettingsPage() {
           </button>
         ))}
       </div>
-      {isLoading && <Loader2 className="size-5 animate-spin text-muted-foreground" aria-label="Loading" />}
+      {isLoading && <Loader2 className="size-5 animate-spin text-muted-foreground" aria-label={t("common.loading")} />}
       {error && <Alert tone="error">{t(errorKey(error))}</Alert>}
       {data && (
         <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
@@ -192,7 +192,7 @@ function NotifyFields({ register }: { register: Reg }) {
       <p className="text-sm text-muted-foreground">{t("settings.notify.help")}</p>
       {EVENTS.map((e) => (
         <Field key={e} id={`n-${e}`} label={t(`settings.notify.events.${e}`)}>
-          <Input id={`n-${e}`} placeholder="sales@binshahidtrading.com" {...register(`recipients.${e}.emails`, { setValueAs: toList })} />
+          <Input id={`n-${e}`} placeholder={t("settings.notify.placeholder")} {...register(`recipients.${e}.emails`, { setValueAs: toList })} />
         </Field>
       ))}
     </>

@@ -7,7 +7,7 @@ import { Button } from "~/components/ui/button";
 import { Alert, Card, PageHeader } from "~/components/ui/card";
 import { Field, Input } from "~/components/ui/field";
 import { api, ApiError, errorKey } from "~/lib/api";
-import { ME_KEY, useMe } from "~/lib/auth";
+import { ME_KEY, mustEnrolTotp, useMe } from "~/lib/auth";
 
 /** TOTP 2FA setup and removal for the signed-in admin (SEC-01). */
 export function SecurityPage() {
@@ -47,6 +47,11 @@ export function SecurityPage() {
   return (
     <>
       <PageHeader title={t("security.title")} />
+      {mustEnrolTotp(me) && (
+        <Alert tone="warning" className="mb-5 max-w-2xl">
+          {t("security.required")}
+        </Alert>
+      )}
       <Card className="max-w-2xl">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           {me.totpEnabled ? <ShieldCheck className="size-5 text-success" aria-hidden="true" /> : <ShieldOff className="size-5 text-saffron-700" aria-hidden="true" />}

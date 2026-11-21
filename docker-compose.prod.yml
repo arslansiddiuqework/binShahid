@@ -66,7 +66,11 @@ services:
     profiles: [selfhost]
     image: redis:8-alpine
     restart: unless-stopped
-    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:-}"]
+    env_file:
+      - path: .env.production
+        required: true
+    # Password comes from .env.production inside the container; refuses to start without one.
+    command: ["sh", "-c", "[ -n \"$$REDIS_PASSWORD\" ] || { echo 'REDIS_PASSWORD is required'; exit 1; }; exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
     volumes: [redis_data:/data]
 
 volumes:

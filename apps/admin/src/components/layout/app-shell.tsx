@@ -3,7 +3,7 @@ import { NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-route
 import { useTranslation } from "react-i18next";
 import { Loader2, LogOut, Menu, X } from "lucide-react";
 import { Button } from "~/components/ui/button";
-import { hasRole, useLogout, useMe } from "~/lib/auth";
+import { hasRole, mustEnrolTotp, useLogout, useMe } from "~/lib/auth";
 import { cn } from "~/lib/cn";
 import { NAV } from "~/lib/nav";
 
@@ -19,13 +19,15 @@ export function AppShell() {
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" aria-label="Loading" />
+        <Loader2 className="size-6 animate-spin text-muted-foreground" aria-label={t("common.loading")} />
       </div>
     );
   }
   if (!me) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  const enrolling = mustEnrolTotp(me);
+  if (enrolling && location.pathname !== "/security") return <Navigate to="/security" replace />;
 
-  const items = NAV.filter((i) => i.roles.length === 0 || hasRole(me, i.roles));
+  const items = enrolling ? NAV.filter((i) => i.to === "/security") : NAV.filter((i) => i.roles.length === 0 || hasRole(me, i.roles));
 
   const nav = (
     <nav aria-label={t("nav.main")} className="flex flex-1 flex-col gap-1">

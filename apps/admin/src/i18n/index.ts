@@ -13,4 +13,12 @@ if (!i18n.isInitialized) {
   });
 }
 
+/** Keep <html lang/dir> in sync so Arabic (RTL) works when it's added (PAGE-05, T0.06). */
+function syncDocument(lng: string) {
+  document.documentElement.lang = lng;
+  document.documentElement.dir = i18n.dir(lng);
+}
+syncDocument(i18n.language);
+i18n.on("languageChanged", syncDocument);
+
 export default i18n;

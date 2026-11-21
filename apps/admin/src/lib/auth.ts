@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { AdminRole } from "@binshahid/shared/enums";
+import { TOTP_REQUIRED_ROLES, type AdminRole } from "@binshahid/shared/enums";
 import { api, ApiError, setCsrfToken } from "./api";
 
 export interface AdminUser {
@@ -59,4 +59,9 @@ export function hasRole(user: AdminUser | null | undefined, roles: readonly Admi
   if (!user) return false;
   if (user.roles.includes("super_admin")) return true;
   return roles.length === 0 ? false : roles.some((r) => user.roles.includes(r));
+}
+
+/** super_admin and accounts must set up 2FA before using anything else (matches the API rule). */
+export function mustEnrolTotp(user: AdminUser | null | undefined): boolean {
+  return !!user && !user.totpEnabled && user.roles.some((r) => TOTP_REQUIRED_ROLES.includes(r));
 }

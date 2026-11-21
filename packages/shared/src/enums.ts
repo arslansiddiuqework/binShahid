@@ -109,3 +109,6 @@ export type LeadSource = (typeof LEAD_SOURCES)[number];
 /** Admin roles (docs/00-SCOPE-ANALYSIS.md §3, SEC-02). super_admin can do everything. */
 export const ADMIN_ROLES = ["super_admin", "sales", "accounts", "operations", "content_editor"] as const;
 export type AdminRole = (typeof ADMIN_ROLES)[number];
+
+/** Roles that must turn on two-factor authentication (docs/08-SECURITY-CHECKLIST.md). */
+export const TOTP_REQUIRED_ROLES: readonly AdminRole[] = ["super_admin", "accounts"];

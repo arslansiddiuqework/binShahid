@@ -11,6 +11,12 @@
 
 ## Log
 
+### 2026-11-22 — Admin app verified against the live API; T0.04, T0.05, T0.06, T0.10, T0.14 done
+- Done: admin SPA tested in the browser against the API + MongoDB 9.0 (replica set) + Redis 8 in Docker: sign-in, role-based menu (content editor vs super admin), settings validation + save, read-only flags for non-editors, forced 2FA enrolment for super_admin/accounts (QR + manual key), admin users table. 2FA now **required** for super_admin and accounts (API returns `totp_enrollment_required`; UI routes to Account security). Per-account login lockout (10 failed per email / 15 min) on top of the per-IP limit. Admin i18n test + `<html dir>` sync (T0.06). `docs/DEPLOY.md` staging/production guide (T0.10); `create-admin` included in the API production bundle. Docker host ports configurable (`WEB_PORT`, `ADMIN_PORT`, `API_HOST_PORT`, `MONGO_HOST_PORT`, `REDIS_HOST_PORT`) because 27017 and 5173 are used by other projects on this machine. Self-hosted Redis refuses to start without `REDIS_PASSWORD`.
+- Tests: `pnpm check` green (unit: shared 10, web 7, admin 3, api 35); integration 31/31; `pnpm audit --prod` clean (2 moderate in dev-only Testcontainers → minimatch).
+- Local test accounts: `.dev-credentials.local` (git-ignored) — dev super admin (2FA on, secret included) and dev content editor.
+- Pending: dev image build (pnpm 12's native binary crashed with exit 139 in `node:26-slim`; investigating), production image builds (T0.11, T0.15), Phase 0 review document.
+
 ### 2026-11-21 — WIP: admin app shell, Docker dev + prod files (not yet verified end to end)
 - Done (code, typecheck/lint/build green): admin SPA (login with 2FA step, role-based sidebar, CSRF-aware API client, DataTable on TanStack Table v9, settings screens for all 6 keys, media library, admin users, 2FA setup with QR); `docker-compose.yml` (mongo rs0 auto-init, redis, RustFS, Mailpit, api, worker, web, admin; localhost-only ports); production Dockerfiles (multi-stage, non-root), `docker/Caddyfile` (HTTPS + security headers, admin served same-origin with /v1 proxy), `docker-compose.prod.yml` (validated with `docker compose config`).
 - Not yet verified: `docker compose up` (image pulls still running on a slow connection), admin app against the live API, production image builds. T0.04/T0.05/T0.06/T0.11/T0.14/T0.15 stay unticked until verified.

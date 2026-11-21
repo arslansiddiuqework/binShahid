@@ -9,12 +9,14 @@ import type { RedisClient } from "../../src/config/redis.ts";
 import { createApp } from "../../src/app.ts";
 import { AdminModel } from "../../src/modules/admins/admin.model.ts";
 import { createAuthService } from "../../src/modules/auth/auth.service.ts";
+import { createAdminWith2fa, loginAs } from "../helpers/admin-session.ts";
 import { connectTestDb, disconnectTestDb } from "../helpers/db.ts";
 
 const TOTP_KEY = randomBytes(32).toString("base64");
 const PASSWORD = "correct horse battery staple";
 let redis: RedisClient;
 let app: ReturnType<typeof createApp>;
+let superSecret: string;
 const service = createAuthService({ totpKey: TOTP_KEY });
 
 async function agentWithCsrf() {
@@ -39,7 +41,7 @@ beforeAll(async () => {
   await redis.connect();
   const env = parseEnv({ NODE_ENV: "test", TOTP_ENCRYPTION_KEY: TOTP_KEY });
   app = createApp({ env, logger: createLogger("silent"), redis });
-  await service.createAdmin({ name: "Super", email: "super@example.com", password: PASSWORD, roles: ["super_admin"] });
+  ({ secret: superSecret } = await createAdminWith2fa(service, { name: "Super", email: "super@example.com", password: PASSWORD, roles: ["super_admin"] }));
   await service.createAdmin({ name: "Sales", email: "sales@example.com", password: PASSWORD, roles: ["sales"] });
   const disabled = await service.createAdmin({ name: "Off", email: "off@example.com", password: PASSWORD, roles: ["sales"] });
   disabled.status = "disabled";
@@ -58,9 +60,9 @@ afterAll(async () => {
 
 describe("admin login (T0.05, SEC-01)", () => {
   it("logs in with CSRF, returns the admin without secrets, and sets a safe cookie", async () => {
-    const { agent, res } = await login("super@example.com");
+    const { agent, res } = await login("sales@example.com");
     expect(res.status).toBe(200);
-    expect(res.body.admin).toMatchObject({ email: "super@example.com", roles: ["super_admin"] });
+    expect(res.body.admin).toMatchObject({ email: "sales@example.com", roles: ["sales"] });
     expect(res.body.admin.passwordHash).toBeUndefined();
     expect(res.body.csrfToken).toBeTruthy();
     const cookie = String(res.headers["set-cookie"]);
@@ -70,7 +72,7 @@ describe("admin login (T0.05, SEC-01)", () => {
     expect(cookie).toMatch(/Path=\/v1\/admin/);
 
     const me = await agent.get("/v1/admin/auth/me").expect(200);
-    expect(me.body.admin.email).toBe("super@example.com");
+    expect(me.body.admin.email).toBe("sales@example.com");
 
     const keys: string[] = [];
     for await (const k of redis.scanIterator({ MATCH: "sess:admin:*" })) keys.push(...k);
@@ -78,13 +80,13 @@ describe("admin login (T0.05, SEC-01)", () => {
   });
 
   it("rejects login without a CSRF token", async () => {
-    const res = await request(app).post("/v1/admin/auth/login").send({ email: "super@example.com", password: PASSWORD });
+    const res = await request(app).post("/v1/admin/auth/login").send({ email: "sales@example.com", password: PASSWORD });
     expect(res.status).toBe(403);
     expect(res.body.error.code).toBe("csrf_invalid");
   });
 
   it("gives the same error for a wrong password and an unknown email", async () => {
-    const wrong = await login("super@example.com", "wrong password!!");
+    const wrong = await login("sales@example.com", "wrong password!!");
     const unknown = await login("nobody@example.com");
     expect(wrong.res.status).toBe(401);
     expect(unknown.res.status).toBe(401);
@@ -104,14 +106,14 @@ describe("admin login (T0.05, SEC-01)", () => {
   });
 
   it("logs out and destroys the session", async () => {
-    const { agent, res } = await login("super@example.com");
+    const { agent, res } = await login("sales@example.com");
     const csrf = res.body.csrfToken as string;
     await agent.post("/v1/admin/auth/logout").set("x-csrf-token", csrf).expect(204);
     await agent.get("/v1/admin/auth/me").expect(401);
   });
 
   it("requires CSRF on state-changing requests after login", async () => {
-    const { agent } = await login("super@example.com");
+    const { agent } = await login("sales@example.com");
     const res = await agent.post("/v1/admin/auth/logout");
     expect(res.status).toBe(403);
   });
@@ -119,7 +121,7 @@ describe("admin login (T0.05, SEC-01)", () => {
 
 describe("roles on real routes", () => {
   it("only super_admin can list admins", async () => {
-    const sup = await login("super@example.com");
+    const sup = await loginAs(app, "super@example.com", PASSWORD, superSecret);
     const list = await sup.agent.get("/v1/admin/admins").expect(200);
     expect(list.body.items.map((a: { email: string }) => a.email)).toContain("sales@example.com");
     expect(JSON.stringify(list.body)).not.toMatch(/passwordHash|totpSecret/);
@@ -137,6 +139,33 @@ describe("roles on real routes", () => {
     await agent.get("/v1/admin/auth/me").expect(200);
     await AdminModel.updateOne({ _id: admin._id }, { status: "disabled" });
     await agent.get("/v1/admin/auth/me").expect(401);
+  });
+});
+
+describe("required 2FA and account lockout (docs/08-SECURITY-CHECKLIST.md)", () => {
+  it("makes a super admin without 2FA set it up before using anything else", async () => {
+    await service.createAdmin({ name: "New super", email: "newsuper@example.com", password: PASSWORD, roles: ["super_admin"] });
+    const { agent, res } = await login("newsuper@example.com");
+    expect(res.status).toBe(200);
+    const csrf = res.body.csrfToken as string;
+    await agent.get("/v1/admin/auth/me").expect(200);
+    const blocked = await agent.get("/v1/admin/admins");
+    expect(blocked.status).toBe(403);
+    expect(blocked.body.error.code).toBe("totp_enrollment_required");
+    await agent.post("/v1/admin/auth/2fa/setup").set("x-csrf-token", csrf).expect(200);
+  });
+
+  it("doesn't require 2FA for roles outside super_admin / accounts", async () => {
+    const { agent } = await login("sales@example.com");
+    await agent.get("/v1/admin/settings").expect(200);
+  });
+
+  it("counts failed logins per account across IPs", async () => {
+    for (let i = 0; i < 3; i++) await login("sales@example.com", "wrong password!!");
+    const keys: string[] = [];
+    for await (const k of redis.scanIterator({ MATCH: "rl:loginAccount:*" })) keys.push(...k);
+    expect(keys).toContain("rl:loginAccount:acct:sales@example.com");
+    expect(Number(await redis.get("rl:loginAccount:acct:sales@example.com"))).toBe(3);
   });
 });
 

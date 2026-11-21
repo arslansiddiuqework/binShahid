@@ -1,7 +1,9 @@
 import type { RequestHandler } from "express";
 import "express-session";
-import type { AdminRole } from "@binshahid/shared/enums";
-import { forbidden, unauthorized } from "../lib/errors.ts";
+import { TOTP_REQUIRED_ROLES, type AdminRole } from "@binshahid/shared/enums";
+import { AppError, forbidden, unauthorized } from "../lib/errors.ts";
+
+const forbiddenWithCode = (code: string, message: string) => new AppError(403, code, message);
 
 declare module "express-session" {
   interface SessionData {
@@ -10,7 +12,11 @@ declare module "express-session" {
   }
 }
 
-export type FindActiveAdmin = (id: string) => Promise<{ roles: string[] } | null>;
+export type FindActiveAdmin = (id: string) => Promise<{ roles: string[]; totpEnabled?: boolean | null } | null>;
+
+
+/** Routes an admin who still has to set up 2FA may use. */
+const ENROLMENT_PATHS = new Set(["/auth/me", "/auth/logout", "/auth/2fa/setup", "/auth/2fa/enable"]);
 
 /**
  * Requires an admin session and re-checks the admin on every request, so disabling an admin or
@@ -27,6 +33,10 @@ export function requireAdmin(findActive: FindActiveAdmin, cookieName: string): R
       return next(unauthorized());
     }
     req.session.roles = admin.roles as AdminRole[];
+    const mustEnrol = !admin.totpEnabled && admin.roles.some((r) => TOTP_REQUIRED_ROLES.includes(r as AdminRole));
+    if (mustEnrol && !ENROLMENT_PATHS.has(req.path)) {
+      return next(forbiddenWithCode("totp_enrollment_required", "Set up two-factor authentication to continue"));
+    }
     next();
   };
 }
