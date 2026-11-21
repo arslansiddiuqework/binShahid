@@ -1,5 +1,6 @@
 import { Schema, model, type InferSchemaType, type HydratedDocument } from "mongoose";
 import { ADMIN_ROLES } from "@binshahid/shared/enums";
+import { applyJson } from "../../lib/serialize.ts";
 
 /** `admins` collection (docs/03-DATA-MODEL.md). passwordHash = argon2id; TOTP secret encrypted. */
 const adminSchema = new Schema(
@@ -22,17 +23,7 @@ const adminSchema = new Schema(
 adminSchema.index({ email: 1 }, { unique: true });
 
 /** Admin-safe JSON: never includes hashes or secrets. */
-adminSchema.set("toJSON", {
-  transform: (_doc, ret: Record<string, unknown>) => {
-    delete ret.passwordHash;
-    delete ret.totpSecretEnc;
-    delete ret.totpPendingEnc;
-    delete ret.__v;
-    ret.id = String(ret._id);
-    delete ret._id;
-    return ret;
-  },
-});
+applyJson(adminSchema, ["passwordHash", "totpSecretEnc", "totpPendingEnc", "totpLastStep"]);
 
 export type Admin = InferSchemaType<typeof adminSchema>;
 export type AdminDoc = HydratedDocument<Admin>;

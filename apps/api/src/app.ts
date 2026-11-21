@@ -10,7 +10,14 @@ import { requireAdmin } from "./middleware/auth.ts";
 import { csrfProtection } from "./middleware/csrf.ts";
 import { rateLimiter } from "./middleware/rate-limit.ts";
 import { adminSession } from "./middleware/session.ts";
+import { createMockAdapters, type Adapters } from "./adapters/index.ts";
+import { noCache, type Cache } from "./lib/cache.ts";
 import { adminsRoutes } from "./modules/admins/admins.routes.ts";
+import { createMediaService } from "./modules/media/media.service.ts";
+import { mediaRoutes } from "./modules/media/media.routes.ts";
+import { defaultSettings } from "./modules/settings/settings.defaults.ts";
+import { createSettingsService, type SettingsService } from "./modules/settings/settings.service.ts";
+import { settingsAdminRoutes, settingsPublicRoutes } from "./modules/settings/settings.routes.ts";
 import { authRoutes } from "./modules/auth/auth.routes.ts";
 import { createAuthService } from "./modules/auth/auth.service.ts";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.ts";
@@ -29,6 +36,9 @@ export interface AppDeps {
   checks?: Record<string, ReadinessCheck>;
   /** Sessions and rate limits use Redis when given; otherwise in-memory (unit tests). */
   redis?: RedisClient;
+  cache?: Cache;
+  adapters?: Adapters;
+  settings?: SettingsService;
 }
 
 /**
@@ -36,7 +46,9 @@ export interface AppDeps {
  * Order: request id + logging → security headers → CORS → body parsing → operator-key guard
  * → /v1 routes → 404 → error handler.
  */
-export function createApp({ env, logger, checks = {}, redis }: AppDeps): Express {
+export function createApp({ env, logger, checks = {}, redis, cache = noCache, adapters = createMockAdapters(), settings }: AppDeps): Express {
+  const settingsService = settings ?? createSettingsService(cache, defaultSettings(env));
+  const mediaService = createMediaService(adapters.storage);
   const app = express();
   app.disable("x-powered-by");
   if (env.NODE_ENV === "production") app.set("trust proxy", 1); // behind Caddy
@@ -80,7 +92,14 @@ export function createApp({ env, logger, checks = {}, redis }: AppDeps): Express
   admin.use(requireAdmin(authService.findActive, env.ADMIN_SESSION_COOKIE));
   admin.use(auth.privateRouter);
   admin.use(adminsRoutes());
+  admin.use(settingsAdminRoutes(settingsService));
+  admin.use(mediaRoutes(mediaService));
   v1.use("/admin", admin);
+
+  // /v1/public/*: no session; read-only published data.
+  const pub = express.Router();
+  pub.use(settingsPublicRoutes(settingsService));
+  v1.use("/public", pub);
 
   app.use("/v1", v1);
 

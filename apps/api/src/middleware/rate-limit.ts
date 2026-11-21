@@ -5,7 +5,8 @@ import { tooManyRequests } from "../lib/errors.ts";
 
 /** Presets from docs/08-SECURITY-CHECKLIST.md: login, forms, chat, webhooks. */
 export const RATE_LIMITS = {
-  login: { windowMs: 15 * 60_000, limit: 5 },
+  /** Counts failed logins only (successful ones are skipped), so busy teams aren't locked out. */
+  login: { windowMs: 15 * 60_000, limit: 5, skipSuccessfulRequests: true },
   forms: { windowMs: 10 * 60_000, limit: 10 },
   chat: { windowMs: 10 * 60_000, limit: 30 },
   webhook: { windowMs: 60_000, limit: 120 },
@@ -22,6 +23,7 @@ export function rateLimiter(name: RateLimitName, redis?: RedisClient, overrides:
   return rateLimit({
     windowMs: preset.windowMs,
     limit: preset.limit,
+    skipSuccessfulRequests: "skipSuccessfulRequests" in preset ? preset.skipSuccessfulRequests : false,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     ...(redis
