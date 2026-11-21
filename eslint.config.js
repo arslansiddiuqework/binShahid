@@ -27,6 +27,11 @@ export default tseslint.config(
     },
   },
   {
+    // Plain Node scripts (e.g. docker/worker-healthcheck.mjs).
+    files: ["**/*.{js,mjs,cjs}"],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
     // The content-lint test itself has to mention the banned words.
     files: ["**/tests/**", "**/*.test.ts"],
     rules: { "no-restricted-syntax": "off" },
