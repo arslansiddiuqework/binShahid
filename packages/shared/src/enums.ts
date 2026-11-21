@@ -105,3 +105,7 @@ export type PlStage = (typeof PL_STAGES)[number];
 /** Lead sources. */
 export const LEAD_SOURCES = ["chatbot", "form", "whatsapp"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
+
+/** Admin roles (docs/00-SCOPE-ANALYSIS.md §3, SEC-02). super_admin can do everything. */
+export const ADMIN_ROLES = ["super_admin", "sales", "accounts", "operations", "content_editor"] as const;
+export type AdminRole = (typeof ADMIN_ROLES)[number];

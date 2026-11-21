@@ -2,7 +2,7 @@ import { defineConfig } from "tsup";
 
 /** Bundles the API (and the workspace `@binshahid/shared` source) into dist/. */
 export default defineConfig({
-  entry: ["src/server.ts"],
+  entry: ["src/server.ts", "src/worker.ts"],
   format: ["esm"],
   platform: "node",
   target: "node26",

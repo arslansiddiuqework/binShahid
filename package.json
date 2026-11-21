@@ -11,14 +11,18 @@
     "dev:api": "pnpm --filter @binshahid/api dev",
     "dev:admin": "pnpm --filter @binshahid/admin dev",
     "build": "pnpm -r run build",
-    "typecheck": "pnpm -r run typecheck",
+    "typecheck": "pnpm -r run typecheck && pnpm typecheck:e2e",
     "lint": "eslint .",
     "test": "pnpm -r run test",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:integration": "pnpm --filter @binshahid/api test:integration",
+    "test:e2e": "playwright test",
+    "typecheck:e2e": "tsc -p tsconfig.e2e.json"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",

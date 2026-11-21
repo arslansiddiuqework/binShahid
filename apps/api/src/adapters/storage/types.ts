@@ -1,0 +1,14 @@
+/** S3-compatible object storage: RustFS in dev, R2/S3 in production (ADR-010). */
+export interface StoredObject {
+  key: string;
+  size: number;
+  contentType: string;
+}
+
+export interface StorageProvider {
+  id: string;
+  put(key: string, body: Buffer, contentType: string): Promise<StoredObject>;
+  /** Short-lived URL for downloads; buckets stay private. */
+  getSignedUrl(key: string, expiresInSeconds?: number): Promise<string>;
+  delete(key: string): Promise<void>;
+}

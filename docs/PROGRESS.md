@@ -11,6 +11,17 @@
 
 ## Log
 
+### 2026-11-21 — T0.10 (env), T0.12 API foundation, T0.13 Redis, T0.07 adapters, T0.05 auth API
+- Done:
+  - **T0.10 (partly):** zod-validated env at startup (`config/env.ts`); errors list variable names only; production requires secrets + CORS origins. README/staging skeleton still pending (with T0.15).
+  - **T0.12:** pino logs with redaction, request ids, helmet, CORS allow-list (web + admin), `rejectOperatorKeys` + Mongoose `sanitizeFilter`/`strictQuery`, `validate()` → `req.validated`, standard error shape (incl. validation details, CSRF, malformed JSON), pagination (max 100) + allow-listed sort, OpenAPI 3.1 at `/v1/openapi.json`, `/v1/health/ready`.
+  - **T0.13:** node-redis client, JSON cache with prefix invalidation, Redis-backed rate limits (login/forms/chat/webhook), six BullMQ queues with retries + `worker.ts` (ioredis inside BullMQ only).
+  - **T0.07:** adapter interfaces + mocks for payments (HMAC-signed mock webhooks), email (SMTP/Mailpit, Resend, mock), WhatsApp, CRM, AI, storage (S3/RustFS); `docs/INTEGRATIONS.md`.
+  - **T0.05 (API side):** `admins` model (argon2id, encrypted TOTP secret, replay-protected TOTP), Redis sessions (`sess:admin:*`, httpOnly/SameSite=Lax/Path=/v1/admin), csrf-sync, login rate limit, session regeneration on login, `requireAdmin` (re-checks admin each request) and `requireRole`. Admin login screen comes with T0.14.
+  - **T0.03 (integration part):** Testcontainers (MongoDB 9.0 replica set + Redis 8), GitHub Actions workflow; Playwright installed, E2E run pending (browser download).
+- Tests: `pnpm check` green — 49 unit tests (shared 10, web 7, api 32). `pnpm test:integration` — 17 tests against real MongoDB + Redis (transactions/rollback/atomic counters, cache, BullMQ processing + retry, login/logout/CSRF/rate limit/disabled admin/role checks/2FA with replay protection).
+- Notes: pnpm 12 blocks install scripts — allowed `esbuild`, `argon2`; explicitly blocked optional ones (`cpu-features`, `protobufjs`, `ssh2`, `msgpackr-extract`). Docker CLI lives at `/Applications/Docker.app/Contents/Resources/bin` (not on PATH by default); Testcontainers needs `DOCKER_HOST=unix://$HOME/.docker/run/docker.sock` locally.
+
 ### 2026-11-21 — T0.02 Tailwind + shadcn/ui + design tokens
 - Done: design tokens moved to one shared file, `packages/shared/src/styles/theme.css` (brand palette + shadcn semantic tokens: background, foreground, primary, secondary, muted, accent, destructive, border, input, ring, radius). `apps/web` and `apps/admin` both import it. Web `text-muted` renamed to `text-muted-foreground` (shadcn naming; same colour). Tailwind 4 + fonts + Radix/cva/lucide set up in admin, `components.json` added to both apps for the shadcn CLI. Admin sample page shows palette, semantic tokens, buttons, a field and RFQ status chips.
 - Files: `packages/shared/src/styles/theme.css`, `packages/shared/package.json`, `apps/web/app/app.css`, `apps/web/components.json`, web components (class rename), `apps/admin/**`, docs

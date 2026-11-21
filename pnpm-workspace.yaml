@@ -5,3 +5,9 @@ packages:
 # Packages allowed to run install scripts (pnpm 11+ blocks them by default).
 allowBuilds:
   esbuild: true
+  argon2: true # native password hashing (T0.05)
+  # Testcontainers' Docker client: optional native accelerators / version check — not needed.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
+  msgpackr-extract: false # optional native speed-up for BullMQ; JS fallback is used

@@ -1,37 +1,90 @@
-import express, { type ErrorRequestHandler, type Express } from "express";
-import { COUNTRIES } from "@binshahid/shared/enums";
+import { randomUUID } from "node:crypto";
+import cors from "cors";
+import express, { type Express } from "express";
+import helmet from "helmet";
+import { pinoHttp } from "pino-http";
+import type { Logger } from "pino";
+import type { Env } from "./config/env.ts";
+import type { RedisClient } from "./config/redis.ts";
+import { requireAdmin } from "./middleware/auth.ts";
+import { csrfProtection } from "./middleware/csrf.ts";
+import { rateLimiter } from "./middleware/rate-limit.ts";
+import { adminSession } from "./middleware/session.ts";
+import { adminsRoutes } from "./modules/admins/admins.routes.ts";
+import { authRoutes } from "./modules/auth/auth.routes.ts";
+import { createAuthService } from "./modules/auth/auth.service.ts";
+import { errorHandler, notFoundHandler } from "./middleware/error-handler.ts";
+import { rejectOperatorKeys } from "./middleware/reject-operator-keys.ts";
+import { healthRouter, type ReadinessCheck } from "./modules/health/health.routes.ts";
+import { buildOpenApiDocument } from "./openapi/registry.ts";
 
-export const API_VERSION = "0.1.0";
+export { API_VERSION } from "./version.ts";
+
+/** Development-only TOTP key (32 zero bytes). Production requires TOTP_ENCRYPTION_KEY (env.ts). */
+const DEV_TOTP_KEY = Buffer.alloc(32).toString("base64");
+
+export interface AppDeps {
+  env: Env;
+  logger: Logger;
+  checks?: Record<string, ReadinessCheck>;
+  /** Sessions and rate limits use Redis when given; otherwise in-memory (unit tests). */
+  redis?: RedisClient;
+}
 
 /**
- * Builds the Express app without listening, so tests can use it with Supertest.
- * Security middleware, validation, sessions and module routers arrive in T0.05 / T0.12.
+ * Builds the Express app without listening, so tests can drive it with Supertest (T0.12).
+ * Order: request id + logging → security headers → CORS → body parsing → operator-key guard
+ * → /v1 routes → 404 → error handler.
  */
-export function createApp(): Express {
+export function createApp({ env, logger, checks = {}, redis }: AppDeps): Express {
   const app = express();
   app.disable("x-powered-by");
+  if (env.NODE_ENV === "production") app.set("trust proxy", 1); // behind Caddy
+
+  app.use(
+    pinoHttp({
+      logger,
+      genReqId: (req, res) => {
+        const incoming = req.headers["x-request-id"];
+        const id = typeof incoming === "string" && /^[\w-]{1,64}$/.test(incoming) ? incoming : randomUUID();
+        res.setHeader("x-request-id", id);
+        return id;
+      },
+      autoLogging: { ignore: (req) => req.url === "/v1/health" },
+    }),
+  );
+  app.use(helmet());
+  app.use(
+    cors({
+      // Only the web and admin origins may call the API with cookies (docs/08-SECURITY-CHECKLIST.md).
+      origin: (origin, cb) => cb(null, !origin || env.CORS_ORIGINS.includes(origin)),
+      credentials: true,
+      maxAge: 600,
+    }),
+  );
   app.use(express.json({ limit: "100kb" }));
+  app.use(rejectOperatorKeys);
 
   const v1 = express.Router();
-
-  /** Liveness check used by Docker healthchecks and monitoring. */
-  v1.get("/health", (_req, res) => {
-    res.json({ status: "ok", service: "api", version: API_VERSION, markets: COUNTRIES });
+  v1.use(healthRouter(checks));
+  v1.get("/openapi.json", (_req, res) => {
+    res.json(buildOpenApiDocument());
   });
+  // /v1/admin/*: session → CSRF → public auth routes → requireAdmin → role-checked routes.
+  const authService = createAuthService({ totpKey: env.TOTP_ENCRYPTION_KEY ?? DEV_TOTP_KEY });
+  const auth = authRoutes(authService, env.ADMIN_SESSION_COOKIE, rateLimiter("login", redis));
+  const admin = express.Router();
+  admin.use(adminSession(env, redis));
+  admin.use(csrfProtection);
+  admin.use(auth.publicRouter);
+  admin.use(requireAdmin(authService.findActive, env.ADMIN_SESSION_COOKIE));
+  admin.use(auth.privateRouter);
+  admin.use(adminsRoutes());
+  v1.use("/admin", admin);
 
   app.use("/v1", v1);
 
-  // Unknown routes: standard error shape { error: { code, message } } (docs/02-ARCHITECTURE.md §4).
-  app.use((_req, res) => {
-    res.status(404).json({ error: { code: "not_found", message: "Route not found" } });
-  });
-
-  const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
-    const status = typeof err?.status === "number" && err.status >= 400 && err.status < 600 ? err.status : 500;
-    const message = status < 500 && err instanceof Error ? err.message : "Internal server error";
-    res.status(status).json({ error: { code: status < 500 ? "bad_request" : "internal_error", message } });
-  };
+  app.use(notFoundHandler);
   app.use(errorHandler);
-
   return app;
 }

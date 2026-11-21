@@ -14,13 +14,13 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T0.04** CMS & settings foundation: `settings` model (site, country, feature flags, navigation, notifications, AI) with Redis cache; `media` upload (multer → S3 adapter, RustFS in dev, type/size limits); admin settings screens. *(TECH-03)*
 - [ ] **T0.05** Auth & RBAC: `admins` model, argon2, express-session + connect-redis, CSRF, login rate limit, TOTP 2FA, `requireRole` middleware, admin login screen; tests for every role. *(SEC-01, SEC-02)*
 - [ ] **T0.06** i18n: i18next in `web` and `admin` (`en` only), RTL-safe layout utilities, `i18n/en.json`. *(PAGE-05)*
-- [ ] **T0.07** Adapter interfaces + mocks: `PaymentProvider`, `EmailProvider`, `WhatsAppProvider`, `CrmProvider`, `AiProvider`, `StorageProvider`; write `docs/INTEGRATIONS.md` (keys, fees, sandbox notes). *(INT-01, PAY-09)*
+- [x] **T0.07** Adapter interfaces + mocks: `PaymentProvider`, `EmailProvider`, `WhatsAppProvider`, `CrmProvider`, `AiProvider`, `StorageProvider`; write `docs/INTEGRATIONS.md` (keys, fees, sandbox notes). *(INT-01, PAY-09)*
 - [x] **T0.08** Content lint test: fails if "GCC" or "guarantee(d)" appear in UI strings or seed data (allow-list for disclaimers that say "do not guarantee"). *(CTRY-01, PL-03)*
 - [ ] **T0.09** Seed script with **clearly-marked placeholder** data (prefix `[PLACEHOLDER]`) + first super-admin creation script. *(OUT-04)*
 - [ ] **T0.10** `.env.example` (zod-validated config at startup), README, staging deploy skeleton.
 - [ ] **T0.11** Docker dev environment: `docker-compose.yml` with mongo (single-node replica set `rs0` + init), redis, api, worker, web, admin, storage (RustFS), mailpit; healthchecks; `pnpm docker:up`. *Done when:* `docker compose up` brings everything up and a transaction test passes against Mongo.
-- [ ] **T0.12** API foundation: config, pino logging, helmet, CORS (web/admin origins only), Mongoose `sanitizeFilter` + `rejectOperatorKeys` middleware, `validate(zod)` middleware, error format, pagination helper, OpenAPI generation.
-- [ ] **T0.13** Redis foundation: rate-limit middleware, cache helper with clearing on update, BullMQ queues + `worker.ts` entrypoint with a sample job.
+- [x] **T0.12** API foundation: config, pino logging, helmet, CORS (web/admin origins only), Mongoose `sanitizeFilter` + `rejectOperatorKeys` middleware, `validate(zod)` middleware, error format, pagination helper, OpenAPI generation.
+- [x] **T0.13** Redis foundation: rate-limit middleware, cache helper with clearing on update, BullMQ queues + `worker.ts` entrypoint with a sample job.
 - [ ] **T0.14** Admin app shell: layout, sidebar by role, login/logout/2FA, TanStack Query API client with CSRF, generic data table + form components (reused by every admin screen).
 - [ ] **T0.15** Production Docker: multi-stage Dockerfiles (non-root), `docker-compose.prod.yml`, Caddyfile (HTTPS for web/admin/api subdomains). *Done when:* the prod compose stack runs locally.
 
