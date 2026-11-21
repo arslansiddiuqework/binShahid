@@ -14,6 +14,10 @@ const logger = createLogger(env.LOG_LEVEL, env.NODE_ENV === "development");
 async function main() {
   await connectMongo(env.MONGO_URI, logger);
   const redis = await connectRedis(env.REDIS_URL, logger);
+  const adapters = createAdapters(env);
+  if (env.NODE_ENV === "development") {
+    await adapters.storage.ensureBucket?.().catch((err: unknown) => logger.warn({ err }, "could not create storage bucket"));
+  }
   const cache = createCache(redis);
   const settings = createSettingsService(cache, defaultSettings(env));
   const created = await settings.ensureDefaults();
@@ -24,7 +28,7 @@ async function main() {
     redis,
     cache,
     settings,
-    adapters: createAdapters(env),
+    adapters,
     checks: { mongo: mongoReady, redis: redisReady(redis) },
   });
   const server = app.listen(env.API_PORT, () => logger.info(`api listening on :${env.API_PORT}/v1`));

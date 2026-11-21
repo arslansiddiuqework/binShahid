@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "seed": "tsx src/seed/seed.ts",
-    "create-admin": "tsx src/seed/create-admin.ts"
+    "create-admin": "tsx src/seed/create-admin.ts",
+    "dev:worker": "tsx watch src/worker.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { COUNTRIES } from "../enums.ts";
+import { COUNTRIES, type AdminRole } from "../enums.ts";
 
 /**
  * Settings documents (docs/03-DATA-MODEL.md "Settings"). One document per key in the `settings`
@@ -85,6 +85,16 @@ export const SETTINGS_SCHEMAS = {
 } as const;
 export type SettingsKey = keyof typeof SETTINGS_SCHEMAS;
 export const SETTINGS_KEYS = Object.keys(SETTINGS_SCHEMAS) as SettingsKey[];
+
+/** Roles allowed to edit each settings key (super_admin can edit all). Used by API and admin UI. */
+export const SETTINGS_EDITORS: Record<SettingsKey, AdminRole[]> = {
+  "site-settings": ["content_editor"],
+  navigation: ["content_editor"],
+  "country-settings": [],
+  "feature-flags": [],
+  "notification-settings": [],
+  "ai-settings": [],
+};
 export type SettingsValue<K extends SettingsKey> = z.infer<(typeof SETTINGS_SCHEMAS)[K]>;
 
 /** Upload rules for admin media (product images and documents). */

@@ -1,0 +1,76 @@
+# Production stack (T0.15): docker compose -f docker-compose.prod.yml up -d --build
+# Secrets live in .env.production (never committed). Only Caddy publishes ports (80/443).
+# MongoDB/Redis default to managed services (Q-11); to self-host add `--profile selfhost`.
+name: binshahid-prod
+
+x-common: &common
+  restart: unless-stopped
+  env_file:
+    - path: .env.production
+      required: true
+  environment:
+    NODE_ENV: production
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  api:
+    <<: *common
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    image: binshahid-api:latest
+    expose: ["4000"]
+
+  worker:
+    <<: *common
+    image: binshahid-api:latest
+    command: ["node", "dist/worker.js"]
+    depends_on: [api]
+    healthcheck:
+      disable: true
+
+  web:
+    <<: *common
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    image: binshahid-web:latest
+    expose: ["3000"]
+
+  caddy:
+    build: { context: ., dockerfile: docker/caddy.Dockerfile }
+    image: binshahid-caddy:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env.production
+        required: true
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: [caddy_data:/data, caddy_config:/config]
+    depends_on: [api, web]
+
+  mongo:
+    profiles: [selfhost]
+    image: mongo:9.0
+    restart: unless-stopped
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo_data:/data/db
+      - ./docker/mongo-init-replset.sh:/usr/local/bin/mongo-init-replset.sh:ro
+    healthcheck:
+      test: ["CMD", "sh", "/usr/local/bin/mongo-init-replset.sh"]
+      interval: 10s
+      retries: 20
+
+  redis:
+    profiles: [selfhost]
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:-}"]
+    volumes: [redis_data:/data]
+
+volumes:
+  caddy_data:
+  caddy_config:
+  mongo_data:
+  redis_data:

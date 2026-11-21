@@ -20,7 +20,10 @@
     "test:e2e": "playwright test",
     "typecheck:e2e": "tsc -p tsconfig.e2e.json",
     "seed": "pnpm --filter @binshahid/api seed",
-    "create-admin": "pnpm --filter @binshahid/api create-admin"
+    "create-admin": "pnpm --filter @binshahid/api create-admin",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose stop",
+    "docker:logs": "docker compose logs -f api worker"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,20 +1,9 @@
 import { Router } from "express";
 import { z } from "zod";
-import { SETTINGS_KEYS, type SettingsKey } from "@binshahid/shared/schemas";
-import type { AdminRole } from "@binshahid/shared/enums";
+import { SETTINGS_EDITORS, SETTINGS_KEYS, type SettingsKey } from "@binshahid/shared/schemas";
 import { requireRole } from "../../middleware/auth.ts";
 import { validate } from "../../middleware/validate.ts";
 import type { SettingsService } from "./settings.service.ts";
-
-/** Who may edit which settings key (SEC-02). super_admin can edit everything. */
-export const SETTINGS_EDITORS: Record<SettingsKey, AdminRole[]> = {
-  "site-settings": ["content_editor"],
-  navigation: ["content_editor"],
-  "country-settings": [],
-  "feature-flags": [],
-  "notification-settings": [],
-  "ai-settings": [],
-};
 
 const keyParams = z.object({ key: z.enum(SETTINGS_KEYS) });
 

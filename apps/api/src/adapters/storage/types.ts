@@ -11,4 +11,6 @@ export interface StorageProvider {
   /** Short-lived URL for downloads; buckets stay private. */
   getSignedUrl(key: string, expiresInSeconds?: number): Promise<string>;
   delete(key: string): Promise<void>;
+  /** Creates the bucket if it doesn't exist (local RustFS only; production buckets are provisioned). */
+  ensureBucket?(): Promise<void>;
 }

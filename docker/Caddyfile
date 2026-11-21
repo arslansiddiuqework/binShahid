@@ -1,0 +1,51 @@
+# Production reverse proxy (T0.15). Caddy obtains and renews TLS certificates automatically.
+# Domains come from env: WEB_DOMAIN, ADMIN_DOMAIN, API_DOMAIN, ACME_EMAIL.
+{
+	email {$ACME_EMAIL}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}
+
+www.{$WEB_DOMAIN} {
+	redir https://{$WEB_DOMAIN}{uri} permanent
+}
+
+{$WEB_DOMAIN} {
+	import security_headers
+	header X-Frame-Options "SAMEORIGIN"
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+{$ADMIN_DOMAIN} {
+	import security_headers
+	header {
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+	}
+	encode zstd gzip
+	# Same-origin API for the admin SPA, so the session cookie and CSRF stay first-party.
+	handle /v1/* {
+		reverse_proxy api:4000
+	}
+	handle {
+		root * /srv/admin
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+{$API_DOMAIN} {
+	import security_headers
+	encode zstd gzip
+	reverse_proxy api:4000
+}

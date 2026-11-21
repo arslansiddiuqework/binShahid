@@ -1,29 +1,186 @@
 {
   "app": {
     "title": "BinShahid Admin",
-    "subtitle": "Staff dashboard for the UAE and KSA platform",
-    "placeholder": "The admin shell (login, roles, sidebar) arrives in T0.14. This page previews the shared design tokens."
+    "subtitle": "Staff dashboard · UAE and KSA"
   },
-  "tokens": {
-    "title": "Design tokens",
-    "brand": "Brand palette",
-    "semantic": "Semantic tokens",
-    "buttons": "Buttons",
-    "fields": "Form field",
-    "fieldLabel": "Search RFQs",
-    "fieldPlaceholder": "Reference, company or email",
-    "statuses": "RFQ statuses",
-    "primary": "Primary",
-    "secondary": "Secondary",
-    "outline": "Outline",
-    "ghost": "Ghost",
-    "destructive": "Destructive"
+  "nav": {
+    "main": "Admin navigation",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "media": "Media library",
+    "admins": "Admin users",
+    "security": "Account security",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "comingSoon": "More sections arrive in later phases: content, products, RFQs, quotations, invoices, payments, customers and reports."
   },
-  "rfqStatus": {
-    "new": "New",
-    "under_review": "Under Review",
-    "quotation_sent": "Quotation Sent",
-    "accepted": "Accepted",
-    "closed": "Closed"
+  "auth": {
+    "signInTitle": "Sign in to the admin panel",
+    "signInBody": "Staff accounts only. Ask a super admin if you need access.",
+    "email": "Email",
+    "password": "Password",
+    "totp": "Authentication code",
+    "totpHint": "Enter the 6-digit code from your authenticator app.",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {{name}}",
+    "sessionExpired": "Your session has ended. Sign in again."
+  },
+  "roles": {
+    "super_admin": "Super admin",
+    "sales": "Sales",
+    "accounts": "Accounts",
+    "operations": "Operations",
+    "content_editor": "Content editor"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {{name}}",
+    "body": "This is the admin foundation. RFQ, quotation and lead widgets arrive in Phase 2 (T2.11).",
+    "cards": {
+      "settings": "Site settings, markets, feature flags and notifications.",
+      "media": "Upload product images and documents with alt text.",
+      "admins": "Staff accounts and roles.",
+      "security": "Turn on two-factor authentication for your account."
+    },
+    "twofaWarning": "Two-factor authentication is off for your account. Turn it on in Account security."
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "Changes take effect on the website within a few minutes.",
+    "readOnly": "You can view these settings but only a super admin can change them.",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "tabs": {
+      "site-settings": "Site",
+      "country-settings": "Markets & VAT",
+      "feature-flags": "Feature flags",
+      "navigation": "Footer links",
+      "notification-settings": "Notifications",
+      "ai-settings": "AI assistant"
+    },
+    "site": {
+      "companyName": "Company name",
+      "contactEmail": "Contact email",
+      "phone": "Phone",
+      "whatsappNumber": "WhatsApp number (digits only, with country code)",
+      "addressAE": "Address — UAE",
+      "addressSA": "Address — KSA",
+      "linkedin": "LinkedIn URL",
+      "instagram": "Instagram URL",
+      "seoTitle": "Default SEO title",
+      "seoDescription": "Default SEO description",
+      "ga4Id": "Google Analytics 4 ID"
+    },
+    "country": {
+      "enabled": "Market enabled",
+      "vatEnabled": "Show VAT on quotations and invoices",
+      "vatRate": "VAT rate (%)",
+      "vatNote": "VAT stays off until the client confirms VAT registration (Q-07)."
+    },
+    "flags": {
+      "customerPortal": { "label": "Customer portal", "help": "Customers can log in to see quotations, invoices and statements (Q-04)." },
+      "showPricesPublic": { "label": "Show prices publicly", "help": "Global switch; each product and market also has its own price setting (Q-14)." },
+      "offersCustomsBrokerage": { "label": "Customs brokerage offered", "help": "Only turn on if the service is actually provided (C-06, Q-15)." },
+      "offersInsurance": { "label": "Cargo insurance offered", "help": "Only turn on if the service is actually provided (C-06, Q-15)." },
+      "offersDoorToDoor": { "label": "Door-to-door delivery offered", "help": "Only turn on if the service is actually provided (C-06, Q-15)." },
+      "aiPricingAnswers": { "label": "AI answers with published rates", "help": "Phase 4. The assistant only quotes published, effective rates." },
+      "whatsappNotifications": { "label": "WhatsApp notifications", "help": "Phase 4. Needs the WhatsApp Business API." },
+      "arabicEnabled": { "label": "Arabic site", "help": "Optional Phase 4 add-on." }
+    },
+    "nav": {
+      "label": "Link text",
+      "href": "Path (for example /legal/terms)",
+      "add": "Add link",
+      "remove": "Remove link"
+    },
+    "notify": {
+      "help": "Comma-separated email addresses for each event (Q-05).",
+      "events": {
+        "rfq.new": "New RFQ",
+        "enquiry.new": "New service enquiry",
+        "lead.new": "New chatbot lead",
+        "payment.updated": "Payment update"
+      }
+    },
+    "ai": {
+      "enabled": "Assistant enabled",
+      "model": "Model",
+      "monthlyBudgetUsd": "Monthly budget (USD)",
+      "maxMessagesPerSession": "Max messages per conversation",
+      "handoffMessage": "Handoff message",
+      "disclaimer": "Disclaimer shown in the chat"
+    }
+  },
+  "media": {
+    "title": "Media library",
+    "intro": "JPG, PNG, WEBP, PDF or XLSX up to 10 MB. Alt text is required.",
+    "file": "File",
+    "alt": "Alt text",
+    "altHint": "Describe the image for people who can't see it.",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "empty": "No files uploaded yet.",
+    "filename": "File",
+    "type": "Type",
+    "size": "Size",
+    "uploaded": "Uploaded",
+    "open": "Open",
+    "delete": "Delete",
+    "confirmDelete": "Delete this file? This can't be undone."
+  },
+  "admins": {
+    "title": "Admin users",
+    "intro": "Create new admins with `pnpm create-admin` for now; user management screens come later.",
+    "name": "Name",
+    "email": "Email",
+    "roles": "Roles",
+    "status": "Status",
+    "twofa": "2FA",
+    "lastLogin": "Last sign-in",
+    "on": "On",
+    "off": "Off",
+    "never": "Never",
+    "active": "Active",
+    "disabled": "Disabled"
+  },
+  "security": {
+    "title": "Account security",
+    "twofaTitle": "Two-factor authentication",
+    "twofaOn": "Two-factor authentication is on.",
+    "twofaOff": "Two-factor authentication is off. Turn it on to protect your account.",
+    "start": "Set up 2FA",
+    "scan": "Scan this QR code with an authenticator app, or enter the key manually.",
+    "manualKey": "Manual key",
+    "qrAlt": "QR code for your authenticator app",
+    "confirmCode": "Code from the app",
+    "enable": "Turn on 2FA",
+    "disable": "Turn off 2FA",
+    "disableHint": "Enter a current code to turn 2FA off.",
+    "enabled": "Two-factor authentication is now on.",
+    "disabled": "Two-factor authentication is now off."
+  },
+  "table": {
+    "empty": "Nothing to show yet.",
+    "sortAsc": "Sorted ascending",
+    "sortDesc": "Sorted descending"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "network": "Can't reach the server. Check your connection.",
+    "forbidden": "You don't have permission to do this.",
+    "notFound": "Page not found",
+    "back": "Back to dashboard"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "phone": "Enter digits only, including the country code.",
+    "tooLong": "This is too long.",
+    "totp": "Enter the 6-digit code.",
+    "invalidChoice": "Choose one of the options.",
+    "minOne": "Choose at least one option."
   }
 }

@@ -11,6 +11,10 @@
 
 ## Log
 
+### 2026-11-21 — WIP: admin app shell, Docker dev + prod files (not yet verified end to end)
+- Done (code, typecheck/lint/build green): admin SPA (login with 2FA step, role-based sidebar, CSRF-aware API client, DataTable on TanStack Table v9, settings screens for all 6 keys, media library, admin users, 2FA setup with QR); `docker-compose.yml` (mongo rs0 auto-init, redis, RustFS, Mailpit, api, worker, web, admin; localhost-only ports); production Dockerfiles (multi-stage, non-root), `docker/Caddyfile` (HTTPS + security headers, admin served same-origin with /v1 proxy), `docker-compose.prod.yml` (validated with `docker compose config`).
+- Not yet verified: `docker compose up` (image pulls still running on a slow connection), admin app against the live API, production image builds. T0.04/T0.05/T0.06/T0.11/T0.14/T0.15 stay unticked until verified.
+
 ### 2026-11-21 — T0.03 testing & CI complete, T0.04 settings/media, T0.09 seed + create-admin
 - Done: Playwright E2E (12 pages, nav labels, 404, full RFQ flow, CHN-04 flags) at 375/768/1280; E2E typecheck in `pnpm check`. T0.04 API (settings store + cache + per-key roles + public subset; media uploads with byte-level type check and required alt text). T0.09 `pnpm seed` (settings defaults + `[PLACEHOLDER]` company details, refuses production, idempotent) and `pnpm create-admin` (hidden password prompt or `CREATE_ADMIN_PASSWORD`, argon2id, lower-cased email).
 - Tests: `pnpm check` green (unit: shared 10, web 7, api 35); `pnpm test:integration` 28/28; `pnpm test:e2e` 48/48. Seed and create-admin run against a temporary MongoDB 9.0 replica set: defaults once, re-run unchanged, duplicate and short-password rejected, production seed refused.

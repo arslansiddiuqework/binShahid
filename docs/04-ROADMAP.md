@@ -11,7 +11,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [x] **T0.01** Monorepo: pnpm workspaces with `apps/api` (Express 5 + TS), `apps/web` (React Router framework mode, SSR), `apps/admin` (React + Vite), `packages/shared`; ESLint, Prettier, strict TS, git. *Done when:* each app builds and `GET /v1/health` returns ok.
 - [x] **T0.02** Tailwind + shadcn/ui + design tokens in `web` and `admin` (placeholder brand, Q-12). *Done when:* a sample page renders with the tokens in both apps.
 - [x] **T0.03** Testing & CI: Vitest + Supertest (API against Docker Mongo/Redis or testcontainers), Playwright, root script `pnpm check` (typecheck, lint, unit). *Done when:* `pnpm check` passes.
-- [x] **T0.04** CMS & settings foundation: `settings` model (site, country, feature flags, navigation, notifications, AI) with Redis cache; `media` upload (multer → S3 adapter, RustFS in dev, type/size limits); admin settings screens. *(TECH-03)*
+- [ ] **T0.04** CMS & settings foundation: `settings` model (site, country, feature flags, navigation, notifications, AI) with Redis cache; `media` upload (multer → S3 adapter, RustFS in dev, type/size limits); admin settings screens. *(TECH-03)*
 - [ ] **T0.05** Auth & RBAC: `admins` model, argon2, express-session + connect-redis, CSRF, login rate limit, TOTP 2FA, `requireRole` middleware, admin login screen; tests for every role. *(SEC-01, SEC-02)*
 - [ ] **T0.06** i18n: i18next in `web` and `admin` (`en` only), RTL-safe layout utilities, `i18n/en.json`. *(PAGE-05)*
 - [x] **T0.07** Adapter interfaces + mocks: `PaymentProvider`, `EmailProvider`, `WhatsAppProvider`, `CrmProvider`, `AiProvider`, `StorageProvider`; write `docs/INTEGRATIONS.md` (keys, fees, sandbox notes). *(INT-01, PAY-09)*
