@@ -11,6 +11,11 @@
 
 ## Log
 
+### 2026-11-21 — T0.03 testing & CI complete, T0.04 settings/media, T0.09 seed + create-admin
+- Done: Playwright E2E (12 pages, nav labels, 404, full RFQ flow, CHN-04 flags) at 375/768/1280; E2E typecheck in `pnpm check`. T0.04 API (settings store + cache + per-key roles + public subset; media uploads with byte-level type check and required alt text). T0.09 `pnpm seed` (settings defaults + `[PLACEHOLDER]` company details, refuses production, idempotent) and `pnpm create-admin` (hidden password prompt or `CREATE_ADMIN_PASSWORD`, argon2id, lower-cased email).
+- Tests: `pnpm check` green (unit: shared 10, web 7, api 35); `pnpm test:integration` 28/28; `pnpm test:e2e` 48/48. Seed and create-admin run against a temporary MongoDB 9.0 replica set: defaults once, re-run unchanged, duplicate and short-password rejected, production seed refused.
+- Notes: T0.04's admin settings screens and T0.05's login screen land with the admin shell (T0.14). Catalogue/FAQ/rate-card placeholders are seeded by T2.02/T1.04/T4.01.
+
 ### 2026-11-21 — T0.10 (env), T0.12 API foundation, T0.13 Redis, T0.07 adapters, T0.05 auth API
 - Done:
   - **T0.10 (partly):** zod-validated env at startup (`config/env.ts`); errors list variable names only; production requires secrets + CORS origins. README/staging skeleton still pending (with T0.15).
