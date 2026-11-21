@@ -35,7 +35,7 @@ export function ChatWidget() {
   const form = useForm<z.input<typeof chatLeadSchema>, unknown, z.output<typeof chatLeadSchema>>({
     resolver: zodResolver(chatLeadSchema),
     mode: "onTouched",
-    defaultValues: { name: "", company: "", country: country ?? undefined, email: "", whatsapp: "", service: "general", details: "", consent: false as unknown as true },
+    defaultValues: { name: "", company: "", country: country ?? undefined, email: "", whatsapp: "", service: "general", quantity: "", details: "", consent: false as unknown as true },
   });
   const { register, handleSubmit, formState, reset } = form;
   const { errors, isSubmitting } = formState;
@@ -142,6 +142,9 @@ export function ChatWidget() {
                 <Field id="lead-email" label={t("forms.email")} error={errorAt(errors, "email")}>
                   <Input id="lead-email" type="email" autoComplete="email" {...register("email")} {...aria(errors, "email", "lead-email")} />
                 </Field>
+                <Field id="lead-qty" label={t("forms.quantity")} optional>
+                  <Input id="lead-qty" placeholder={t("chat.quantityPlaceholder")} {...register("quantity")} />
+                </Field>
                 <Field id="lead-wa" label={t("forms.whatsapp")} optional>
                   <Input id="lead-wa" type="tel" {...register("whatsapp")} />
                 </Field>
@@ -181,7 +184,7 @@ export function ChatWidget() {
             <div className="grid grid-cols-2 gap-2">
               <Button asChild variant="whatsapp" size="sm">
                 <a href={wa} {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  <MessageCircle aria-hidden="true" /> WhatsApp
+                  <MessageCircle aria-hidden="true" /> {t("chat.whatsappShort")}
                 </a>
               </Button>
               <Button variant="outline" size="sm" onClick={() => setView("form")}>

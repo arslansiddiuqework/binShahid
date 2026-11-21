@@ -48,7 +48,7 @@ export function CountrySelector({ tone = "dark" }: { tone?: "dark" | "light" }) 
     <DM.Root>
       <DM.Trigger
         className={cn(
-          "inline-flex h-10 items-center gap-2 rounded-full border px-3 text-sm font-semibold transition",
+          "inline-flex h-10 items-center gap-1.5 rounded-full border px-2.5 text-sm font-semibold transition sm:gap-2 sm:px-3",
           tone === "dark"
             ? "border-sand-300 bg-white text-ink-900 hover:border-ink-300"
             : "border-white/20 bg-white/5 text-white hover:bg-white/10",
@@ -57,7 +57,7 @@ export function CountrySelector({ tone = "dark" }: { tone?: "dark" | "light" }) 
         aria-label={`${t("country.label")}: ${country ? t(`country.${country}`) : t("country.notSet")}`}
       >
         {country ? <Flag country={country} /> : <Globe2 className="size-4" aria-hidden="true" />}
-        <span>{country ? t(`country.${country}`) : t("country.notSet")}</span>
+        <span className={cn(!country && "sr-only sm:not-sr-only")}>{country ? t(`country.${country}`) : t("country.notSet")}</span>
         {country && <span className="hidden text-muted sm:inline">· {COUNTRY_CURRENCY[country]}</span>}
         <ChevronDown className="size-4 opacity-70" aria-hidden="true" />
       </DM.Trigger>

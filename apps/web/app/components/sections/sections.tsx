@@ -184,7 +184,7 @@ export function FaqSection({ items, idPrefix }: { items: AccordionItem[]; idPref
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
       <div className="flex flex-col gap-5">
-        <SectionHeading eyebrow="FAQ" title={t("sections.faqTitle")} />
+        <SectionHeading eyebrow={t("sections.faqEyebrow")} title={t("sections.faqTitle")} />
         <p className="text-muted">{t("sections.faqMore")}</p>
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="whatsapp">

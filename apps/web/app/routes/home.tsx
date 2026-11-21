@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BadgeCheck, Boxes, Coins, Handshake, MapPinned, MessageCircle, PackageCheck, Store } from "lucide-react";
+import { ArrowRight, BadgeCheck, MessageSquareQuote, Boxes, Coins, Handshake, MapPinned, MessageCircle, PackageCheck, Store } from "lucide-react";
 import { COUNTRIES, COUNTRY_CURRENCY, SUPPLY_MODELS } from "@binshahid/shared/enums";
 import type { Route } from "./+types/home";
 import i18n from "~/i18n";
@@ -118,11 +118,12 @@ export default function Home() {
       {/* Services grid */}
       <Section tone="white">
         <SectionHeading align="center" eyebrow={t("home.servicesEyebrow")} title={t("home.servicesTitle")} body={t("home.servicesBody")} />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <ServiceTile to={PATHS.wholesale} icon={<WHOLESALE_ICON aria-hidden="true" />} title={t("services.wholesale.cardTitle")} body={t("services.wholesale.cardBody")} featured />
           {SERVICES.map((s) => (
             <ServiceTile key={s.key} to={s.path} icon={<s.icon aria-hidden="true" />} title={t(`services.${s.key}.cardTitle`)} body={t(`services.${s.key}.cardBody`)} />
           ))}
+          <ServiceTile to={PATHS.contact} icon={<MessageSquareQuote aria-hidden="true" />} title={t("nav.contact")} body={t("home.quoteTileBody")} />
         </div>
       </Section>
 

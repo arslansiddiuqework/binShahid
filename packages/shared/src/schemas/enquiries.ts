@@ -123,6 +123,7 @@ export const chatLeadSchema = z.object({
   email: z.email({ error: msg.email }),
   whatsapp: optionalText(25),
   service: z.enum(SERVICE_FORM_TYPES, { error: msg.invalidChoice }),
+  quantity: optionalText(120),
   details: requiredText(2000),
   consent: consentSchema,
 });

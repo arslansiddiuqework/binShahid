@@ -191,7 +191,8 @@
     "ctaBody": "Tell us what you need and where. Our team will review it and reply with next steps.",
     "ctaPrimary": "Request a quote",
     "ctaSecondary": "Chat on WhatsApp",
-    "chinaLabel": "China"
+    "chinaLabel": "China",
+    "quoteTileBody": "Not sure which service fits? Tell us what you need and we'll advise."
   },
   "about": {
     "metaTitle": "About BinShahid Trading",
@@ -773,7 +774,8 @@
     "faqTitle": "Frequently asked questions",
     "faqMore": "Have another question? Ask our team on WhatsApp or send an enquiry.",
     "processEyebrow": "Process",
-    "formEyebrow": "Enquiry"
+    "formEyebrow": "Enquiry",
+    "faqEyebrow": "FAQ"
   },
   "forms": {
     "contactTitle": "Your contact details",
@@ -1098,7 +1100,9 @@
     "submit": "Send to our team",
     "sent": "Thanks — our team will contact you.",
     "sentPreview": "Preview only — this message wasn't sent because forms aren't connected yet.",
-    "back": "Back"
+    "back": "Back",
+    "whatsappShort": "WhatsApp",
+    "quantityPlaceholder": "Approximate quantity"
   },
   "cookies": {
     "title": "Cookies",

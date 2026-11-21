@@ -21,7 +21,7 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | PAGE-05 | MUST | P1 | English launch; Arabic later | All strings via i18n; layout uses logical CSS (start/end) so `dir="rtl"` works; CMS localization enabled with `en` only |
 | PAGE-06 | MUST | P1 | Main navigation, exactly: Home, About Us, Wholesale Products, Amazon FBA, Noon FBN, China Sourcing & Logistics, 3PL, Virtual Assistant, Amazon Private Label, Noon Private Label & Brand Support, Contact / Request a Quote | Nav labels match exactly; mobile menu; grouped "Services" dropdown allowed on small screens but labels unchanged |
 | PAGE-07 | SHOULD | P1 | Legal pages: Terms, Privacy, Cookies, Payment & Refund terms | Linked in footer; CMS-editable |
-| PAGE-08 | SHOULD | P1 | Home page | Hero, services grid (9), country selector CTA, how-it-works, trust/capabilities, WhatsApp CTA, enquiry CTA |
+| PAGE-08 | SHOULD | P1 | Home page | Hero, services grid (9 tiles: Wholesale Products, the 7 service pages, and Contact / Request a Quote), country selector CTA, how-it-works, trust/capabilities, WhatsApp CTA, enquiry CTA |
 
 ## 2. Markets & country settings (PDF §2)
 

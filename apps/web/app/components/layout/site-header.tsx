@@ -60,9 +60,7 @@ export function SiteHeader() {
       <div className="container-page flex h-[72px] items-center gap-3">
         <Logo />
         <div className="ms-auto flex items-center gap-2">
-          <div className="hidden sm:block">
-            <CountrySelector />
-          </div>
+          <CountrySelector />
           <BasketLink />
           <a
             href={wa}

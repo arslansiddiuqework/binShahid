@@ -18,7 +18,7 @@ These come straight from the scope PDF. They apply to page copy, seed data, emai
 | C-12 | Never invent rates, stock, customs charges, delivery timelines, approvals or availability — in copy or AI. | §11 |
 | C-13 | Placeholder content must start with `[PLACEHOLDER]` and must never reach production. | §15 |
 
-## Standard disclaimer snippets (store in `messages/en.json`)
+## Standard disclaimer snippets (stored in `apps/web/app/i18n/en.json` under `disclaimer.*`)
 - **Indicative price:** "Prices shown are indicative and subject to confirmation in your final quotation."
 - **Marketplace:** "Marketplace requirements, approvals and operational acceptance remain subject to Amazon and Noon rules."
 - **Private label:** "We do not guarantee brand registry, listing approval or launch outcomes; these decisions are made by the relevant marketplace and authorities."

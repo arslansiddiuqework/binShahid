@@ -48,7 +48,7 @@ Versions were checked against npm, Docker Hub and endoflife.date on 21 Nov 2026.
 | pnpm | **12.x** (`"packageManager": "pnpm@12.21.0"`) | Node 25+ no longer ships corepack, so Dockerfiles run `npm i -g pnpm@12`. List `argon2` in `onlyBuiltDependencies` in `pnpm-workspace.yaml` |
 | TypeScript | **6.0.x** (strict) | Not TS 7 yet, because typescript-eslint 8 supports only TypeScript `<6.1`. Revisit with an ADR when it supports 7 |
 | Modules | ESM everywhere (`"type": "module"`, `module`/`moduleResolution: nodenext` in api and shared, `bundler` in the Vite apps) | |
-| Build | `tsx` 4 for the API in dev (watch); `tsup` 9 to build `packages/shared` and `apps/api`; Vite for web/admin | Use `pnpm -r` for the workspace (no Turborepo) |
+| Build | `tsx` 4 for the API in dev (watch); `tsup` 9 to build `apps/api` (it bundles `packages/shared`); Vite for web/admin. `packages/shared` exports its TypeScript source directly (no build step) | Use `pnpm -r` for the workspace (no Turborepo) |
 | Lint / format | ESLint 10 (flat config) + typescript-eslint 8 + Prettier 3 | |
 
 **Backend (`apps/api`)**
@@ -171,8 +171,8 @@ binShahid/
 │  ├─ web/                            # React Router framework mode (SSR)
 │  │  ├─ Dockerfile
 │  │  └─ app/
-│  │     ├─ routes/                   # home, about, 9 service pages, catalogue, product, rfq, contact, legal, account/*
-│  │     ├─ components/  lib/api.ts  i18n/en.json
+│  │     ├─ routes/                   # home, about, catalogue, product, 7 service pages (one template), rfq, contact, legal, account/*
+│  │     ├─ components/  content/  lib/  i18n/en.json   # see apps/web/README.md
 │  └─ admin/                          # React + Vite SPA
 │     ├─ Dockerfile
 │     └─ src/

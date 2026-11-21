@@ -17,5 +17,5 @@ Claude Code: **do not guess answers to these.** Build around them (adapters, con
 | Q-11 | Hosting preference & who owns accounts (domain DNS, VPS provider, MongoDB Atlas or self-hosted, managed Redis, email) | Gap | Deploy | Docker on a VPS + MongoDB Atlas + managed Redis, all accounts owned by the client | |
 | Q-12 | Brand assets: logo, colours, fonts, photos, founder bio/photo, company address, licence no. | Gap | P1 design/content | Neutral placeholder brand, marked TODO | |
 | Q-13 | Show stock as numbers or just status? | Gap G-07 | P2 | Status only | |
-| Q-14 | Are prices visible to anonymous visitors, or only after login/approval? | Gap (§3 "where enabled") | P2 | Per product/country toggle; default hidden ("Price on request") | |
+| Q-14 | Are prices visible to anonymous visitors, or only after login/approval? | Gap (§3 "where enabled") | P2 | Per product/country toggle; default hidden ("Price on request"). New products default to `showPrice=false`; some `[PLACEHOLDER]` demo products show dummy prices only to preview the tier table | |
 | Q-15 | Which services are actually offered today (customs brokerage, insurance, door-to-door)? | PDF §5 | P1 content | All three **OFF** | |
