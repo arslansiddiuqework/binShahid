@@ -1,0 +1,148 @@
+import { Form, Link, useNavigation, useSearchParams } from "react-router";
+import { useTranslation } from "react-i18next";
+import { Loader2, Search, SlidersHorizontal, X } from "lucide-react";
+import { COUNTRY_CURRENCY } from "@binshahid/shared/enums";
+import type { Route } from "./+types/catalogue";
+import i18n from "~/i18n";
+import { Flag } from "~/components/layout/country-selector";
+import { CountryGate, ProductCard } from "~/components/sections/catalogue-bits";
+import { CtaBand, Disclaimer, PageHero, Section } from "~/components/sections/sections";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/field";
+import { CATEGORIES, listProducts } from "~/lib/catalogue.server";
+import { getPublicConfig } from "~/lib/config.server";
+import { getCountry } from "~/lib/country.server";
+import { cn } from "~/lib/cn";
+import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { PATHS } from "~/lib/site";
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const country = await getCountry(request);
+  const url = new URL(request.url);
+  // Allow-listed filters only: category must be a known slug; q is plain text.
+  const categoryParam = url.searchParams.get("category");
+  const category = CATEGORIES.some((c) => c.slug === categoryParam) ? categoryParam : null;
+  const q = (url.searchParams.get("q") ?? "").slice(0, 100);
+  if (!country) return { country: null, products: [], categories: CATEGORIES, category, q, total: 0 };
+  const { flags } = getPublicConfig();
+  const products = listProducts({ country, category, q, showPricesPublic: flags.showPricesPublic });
+  const all = listProducts({ country, showPricesPublic: false });
+  const categories = CATEGORIES.map((c) => ({ ...c, count: all.filter((p) => p.category.slug === c.slug).length })).filter((c) => c.count > 0);
+  return { country, products, categories, category, q, total: all.length };
+}
+
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({ title: i18n.t("catalogue.metaTitle"), description: i18n.t("catalogue.metaDescription"), path: PATHS.wholesale, siteUrl: rootSiteUrl(matches) });
+}
+
+export default function Catalogue({ loaderData }: Route.ComponentProps) {
+  const { t } = useTranslation();
+  const { country, products, categories, category, q, total } = loaderData;
+  const navigation = useNavigation();
+  const [params] = useSearchParams();
+  const loading = navigation.state === "loading" && navigation.location?.pathname === PATHS.wholesale;
+  const how = t("catalogue.how", { returnObjects: true }) as string[];
+
+  const catHref = (slug: string | null) => {
+    const next = new URLSearchParams(params);
+    if (slug) next.set("category", slug);
+    else next.delete("category");
+    const s = next.toString();
+    return s ? `?${s}` : PATHS.wholesale;
+  };
+
+  return (
+    <>
+      <PageHero crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.wholesale") }]} eyebrow={t("catalogue.eyebrow")} title={t("catalogue.title")} intro={t("catalogue.intro")}>
+        {country && (
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-ink-100">
+            <Flag country={country} /> {t("country.current", { country: t(`country.${country}`), currency: COUNTRY_CURRENCY[country] })}
+          </p>
+        )}
+        <ol className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {how.map((s, i) => (
+            <li key={s} className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-3 text-xs text-ink-200">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-saffron-500 font-bold text-ink-900">{i + 1}</span>
+              {s}
+            </li>
+          ))}
+        </ol>
+      </PageHero>
+
+      <Section className="!pt-10">
+        {!country ? (
+          <CountryGate />
+        ) : (
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
+            <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-40 lg:self-start">
+              <Form method="get" role="search" className="relative">
+                {category && <input type="hidden" name="category" value={category} />}
+                <label htmlFor="catalogue-q" className="sr-only">
+                  {t("catalogue.search")}
+                </label>
+                <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+                <Input id="catalogue-q" name="q" type="search" defaultValue={q} placeholder={t("catalogue.search")} className="ps-10" />
+              </Form>
+              <nav aria-label={t("catalogue.categories")} className="rounded-card border border-sand-200 bg-white p-2 shadow-card">
+                <p className="flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider text-muted">
+                  <SlidersHorizontal className="size-3.5" aria-hidden="true" /> {t("catalogue.categories")}
+                </p>
+                <ul className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+                  <CategoryLink to={catHref(null)} active={!category} label={t("catalogue.allCategories")} count={total} />
+                  {categories.map((c) => (
+                    <CategoryLink key={c.slug} to={catHref(c.slug)} active={category === c.slug} label={c.name} count={"count" in c ? (c.count as number) : 0} />
+                  ))}
+                </ul>
+              </nav>
+              <Disclaimer className="text-xs">{t("disclaimer.indicativePrice")}</Disclaimer>
+            </aside>
+
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm font-medium text-muted" aria-live="polite">
+                  {loading ? <Loader2 className="inline size-4 animate-spin" aria-hidden="true" /> : t("catalogue.results", { count: products.length })}
+                </p>
+                {(q || category) && (
+                  <Button asChild variant="outline" size="sm">
+                    <Link to={PATHS.wholesale}>
+                      <X aria-hidden="true" /> {t("catalogue.clearFilters")}
+                    </Link>
+                  </Button>
+                )}
+              </div>
+              {products.length === 0 ? (
+                <div className="rounded-card border border-dashed border-sand-300 bg-white p-10 text-center text-muted">{t("catalogue.empty")}</div>
+              ) : (
+                <div className={cn("grid gap-5 sm:grid-cols-2 xl:grid-cols-3", loading && "opacity-60 transition")}>
+                  {products.map((p) => (
+                    <ProductCard key={p.id} product={p} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </Section>
+      <CtaBand />
+    </>
+  );
+}
+
+function CategoryLink({ to, active, label, count }: { to: string; active: boolean; label: string; count: number }) {
+  return (
+    <li className="shrink-0">
+      <Link
+        to={to}
+        preventScrollReset
+        className={cn(
+          "flex items-center justify-between gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-sm transition lg:whitespace-normal",
+          active ? "bg-ink-900 font-semibold text-white" : "text-ink-900 hover:bg-sand-100",
+        )}
+        aria-current={active ? "page" : undefined}
+      >
+        <span>{label}</span>
+        <span className={cn("rounded-full px-2 text-xs", active ? "bg-saffron-500 text-ink-900" : "bg-sand-100 text-muted")}>{count}</span>
+      </Link>
+    </li>
+  );
+}

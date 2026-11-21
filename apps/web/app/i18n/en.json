@@ -1,0 +1,1119 @@
+{
+  "brand": {
+    "name": "BinShahid Trading",
+    "first": "BinShahid",
+    "second": "Trading",
+    "tagline": "B2B trading partner for the UAE and KSA",
+    "logoAlt": "BinShahid Trading home"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "wholesale": "Wholesale Products",
+    "amazonFba": "Amazon FBA",
+    "noonFbn": "Noon FBN",
+    "china": "China Sourcing & Logistics",
+    "threePl": "3PL",
+    "va": "Virtual Assistant",
+    "amazonPl": "Amazon Private Label",
+    "noonPl": "Noon Private Label & Brand Support",
+    "contact": "Contact / Request a Quote",
+    "services": "Services",
+    "main": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content"
+  },
+  "header": {
+    "requestQuote": "Request a quote",
+    "basket": "RFQ basket",
+    "basketCount_one": "{{count}} product in your RFQ basket",
+    "basketCount_other": "{{count}} products in your RFQ basket",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "country": {
+    "label": "Market",
+    "AE": "UAE",
+    "SA": "KSA",
+    "AE_long": "United Arab Emirates",
+    "SA_long": "Kingdom of Saudi Arabia",
+    "currency_AE": "AED",
+    "currency_SA": "SAR",
+    "notSet": "Choose market",
+    "menuTitle": "Choose your market",
+    "menuHint": "Availability, MOQs, prices and currency follow your market.",
+    "gateEyebrow": "Before you browse",
+    "gateTitle": "Which market are you buying for?",
+    "gateBody": "We serve the UAE and KSA. Product availability, minimum order quantities, prices and currency depend on your market.",
+    "pick": "Browse for {{country}}",
+    "pickHint": "Prices in {{currency}}",
+    "switchNote": "Your RFQ basket is kept separately for each market.",
+    "current": "Showing {{country}} catalogue · prices in {{currency}}",
+    "change": "Change market"
+  },
+  "common": {
+    "learnMore": "Learn more",
+    "requestQuote": "Request a quote",
+    "browseCatalogue": "Browse wholesale catalogue",
+    "viewService": "Explore {{service}}",
+    "enquireNow": "Send an enquiry",
+    "talkToTeam": "Talk to our team",
+    "backHome": "Back to home",
+    "optional": "optional",
+    "required": "required",
+    "step": "Step {{n}}",
+    "or": "or",
+    "close": "Close",
+    "remove": "Remove",
+    "placeholderImage": "Image to be supplied",
+    "previewBanner": "Preview site — forms are not connected yet, so submissions are not sent to the team.",
+    "comingSoon": "Coming soon"
+  },
+  "disclaimer": {
+    "title": "Please note",
+    "indicativePrice": "Prices shown are indicative and subject to confirmation in your final quotation.",
+    "marketplace": "Marketplace requirements, approvals and operational acceptance remain subject to Amazon and Noon rules.",
+    "privateLabel": "We do not guarantee brand registry, listing approval or launch outcomes; these decisions are made by the relevant marketplace and authorities.",
+    "ledger": "This account record is for business record-keeping and reconciliation and is not a banking service.",
+    "payments": "Payments are processed securely by our payment provider. We do not store your card details.",
+    "ai": "Our assistant answers from approved information only. For custom quotes, our team will contact you.",
+    "rates": "We show rates only once they're approved and published. Your exact price depends on your volumes and requirements, so we confirm it in a quotation.",
+    "services": "We advertise only services provided by BinShahid Trading or authorised partners. Scope is confirmed in your quotation."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "phone": "Enter a valid phone number, including the country code.",
+    "tooLong": "This is too long.",
+    "consent": "Please confirm you agree so we can contact you.",
+    "positiveInt": "Enter a whole number greater than zero.",
+    "minOne": "Choose at least one option.",
+    "invalidChoice": "Choose one of the options.",
+    "belowMoq": "Minimum order quantity is {{moq}}.",
+    "fileType": "Only PDF, JPG, PNG and XLSX files are allowed.",
+    "fileSize": "Each file must be 10 MB or smaller.",
+    "fileCount": "You can attach up to {{max}} files.",
+    "formErrors": "Please check the highlighted fields."
+  },
+  "home": {
+    "metaTitle": "BinShahid Trading — Wholesale, Amazon FBA, Noon FBN and sourcing for the UAE and KSA",
+    "metaDescription": "B2B trading partner for the UAE and KSA: wholesale supply, Amazon FBA and Noon FBN preparation, China sourcing and logistics, 3PL, virtual assistant and private label support.",
+    "heroEyebrow": "B2B trading for the UAE and KSA",
+    "heroTitle": "Wholesale supply, marketplace fulfilment and sourcing — with one trading partner",
+    "heroBody": "Browse our wholesale catalogue for your market, request quotations in AED or SAR, and get support for Amazon FBA, Noon FBN, China sourcing, 3PL and marketplace operations.",
+    "heroPrimary": "Browse wholesale catalogue",
+    "heroSecondary": "Request a quote",
+    "heroWhatsapp": "Chat on WhatsApp",
+    "heroArtAlt": "Illustration of trade routes from China to the UAE and KSA",
+    "factsLabel": "At a glance",
+    "facts": [
+      {
+        "value": "2",
+        "label": "Markets: UAE and KSA"
+      },
+      {
+        "value": "3",
+        "label": "Supply models"
+      },
+      {
+        "value": "10",
+        "label": "3PL services"
+      },
+      {
+        "value": "AED · SAR",
+        "label": "Quotations in local currency"
+      }
+    ],
+    "modelsEyebrow": "How we supply",
+    "modelsTitle": "Three supply models, chosen per request",
+    "modelsBody": "Every RFQ uses one supply model. We don't offer single-order fulfilment or a public checkout — every order is quoted.",
+    "models": {
+      "wholesale": {
+        "title": "Wholesale Supply",
+        "body": "Bulk supply of catalogue products to your business, with quantity-based pricing tiers."
+      },
+      "amazon_fba": {
+        "title": "Amazon FBA",
+        "body": "Eligible products prepared and labelled for Amazon fulfilment, subject to Amazon rules."
+      },
+      "noon_fbn": {
+        "title": "Noon FBN",
+        "body": "Eligible products prepared for Fulfilled by Noon, subject to Noon rules."
+      }
+    },
+    "servicesEyebrow": "What we do",
+    "servicesTitle": "Services for traders and marketplace sellers",
+    "servicesBody": "From wholesale stock to sourcing, warehousing and marketplace operations — enquire about one service or combine several.",
+    "countryEyebrow": "Two markets",
+    "countryTitle": "Built for the UAE and KSA",
+    "countryBody": "Choose your market to see the products available there, with minimum order quantities and indicative prices in your currency.",
+    "howEyebrow": "How it works",
+    "howTitle": "From enquiry to supply in four clear steps",
+    "how": [
+      {
+        "title": "Browse or enquire",
+        "body": "Add products to your RFQ basket, or send an enquiry for any service."
+      },
+      {
+        "title": "We review",
+        "body": "Our team reviews your requirements and asks for anything missing."
+      },
+      {
+        "title": "Receive your quotation",
+        "body": "You get an itemised quotation in AED or SAR to review and accept."
+      },
+      {
+        "title": "Supply and support",
+        "body": "Once accepted, we arrange supply and keep you updated on progress."
+      }
+    ],
+    "whyEyebrow": "Why BinShahid",
+    "whyTitle": "A trading partner that keeps things clear",
+    "why": [
+      {
+        "title": "Local markets, local currency",
+        "body": "Catalogues, MOQs and quotations set up separately for the UAE and KSA."
+      },
+      {
+        "title": "Quoted, never guessed",
+        "body": "Prices on the site are indicative. Your final price is confirmed in writing."
+      },
+      {
+        "title": "One partner, many services",
+        "body": "Wholesale, marketplace preparation, sourcing, 3PL and VA support in one place."
+      },
+      {
+        "title": "People you can reach",
+        "body": "Talk to our team on WhatsApp, by email or through any enquiry form."
+      }
+    ],
+    "ctaTitle": "Have a requirement in mind?",
+    "ctaBody": "Tell us what you need and where. Our team will review it and reply with next steps.",
+    "ctaPrimary": "Request a quote",
+    "ctaSecondary": "Chat on WhatsApp",
+    "chinaLabel": "China"
+  },
+  "about": {
+    "metaTitle": "About BinShahid Trading",
+    "metaDescription": "Company profile, founder introduction and business capabilities of BinShahid Trading, serving businesses in the UAE and KSA.",
+    "eyebrow": "About us",
+    "title": "A B2B trading company focused on the UAE and KSA",
+    "intro": "[PLACEHOLDER] Company profile to be supplied by BinShahid Trading. Introduce the company, its history and the businesses it serves.",
+    "profileTitle": "Company profile",
+    "profileBody": [
+      "[PLACEHOLDER] Paragraph about who BinShahid Trading is and what it does.",
+      "[PLACEHOLDER] Paragraph about the customers and markets it serves in the UAE and KSA."
+    ],
+    "founderEyebrow": "Founder",
+    "founderName": "[PLACEHOLDER] Founder name",
+    "founderRole": "[PLACEHOLDER] Founder & Managing Director",
+    "founderBio": "[PLACEHOLDER] Founder introduction and background to be supplied by the client.",
+    "founderPhotoAlt": "Founder photo to be supplied",
+    "capabilitiesEyebrow": "Capabilities",
+    "capabilitiesTitle": "What we can help with",
+    "capabilities": [
+      "Wholesale supply of catalogue products for the UAE and KSA",
+      "Preparation of eligible products for Amazon FBA and Noon FBN",
+      "Product and supplier sourcing in China, with logistics to the UAE or KSA",
+      "Third-party logistics: warehousing, receiving, labelling, pick and pack",
+      "Virtual assistant support for Amazon and Noon stores",
+      "Private label support for Amazon and Noon sellers"
+    ],
+    "marketsTitle": "Markets we serve",
+    "marketsBody": "We work with businesses in two markets only: the United Arab Emirates and the Kingdom of Saudi Arabia.",
+    "valuesTitle": "How we work",
+    "values": [
+      {
+        "title": "Clarity",
+        "body": "Itemised quotations and written confirmation before work starts."
+      },
+      {
+        "title": "Accountability",
+        "body": "Every request is tracked from New to Closed by our team."
+      },
+      {
+        "title": "Honesty",
+        "body": "We only offer services we or our authorised partners provide."
+      }
+    ]
+  },
+  "services": {
+    "wholesale": {
+      "cardTitle": "Wholesale Products",
+      "cardBody": "Country-specific catalogue with MOQs, quantity tiers and RFQ basket."
+    },
+    "amazonFba": {
+      "metaTitle": "Amazon FBA preparation and supply | BinShahid Trading",
+      "metaDescription": "Request eligible products for Amazon FBA in the UAE or KSA, with preparation such as labelling, FNSKU barcodes, polybagging and bundling.",
+      "cardTitle": "Amazon FBA",
+      "cardBody": "Eligible products prepared and labelled for Amazon fulfilment.",
+      "eyebrow": "Amazon FBA",
+      "title": "Supply and preparation for Amazon FBA",
+      "intro": "Choose eligible products from our catalogue and tell us your destination market and preparation needs. We review your request and send a quotation before any supply is confirmed.",
+      "highlightsTitle": "What's included",
+      "highlights": [
+        {
+          "title": "Eligible products only",
+          "body": "Request from products marked as FBA-eligible in our catalogue."
+        },
+        {
+          "title": "Preparation options",
+          "body": "Labelling, FNSKU barcodes, polybagging, bundling and repacking on request."
+        },
+        {
+          "title": "UAE or KSA destination",
+          "body": "Tell us which Amazon marketplace you're sending to."
+        },
+        {
+          "title": "Quoted first",
+          "body": "Every request is reviewed and quoted. Nothing is confirmed automatically."
+        }
+      ],
+      "processTitle": "How an FBA request works",
+      "process": [
+        {
+          "title": "Choose products",
+          "body": "Select eligible products and enter quantities."
+        },
+        {
+          "title": "Tell us your prep needs",
+          "body": "Pick the preparation you need and add any notes."
+        },
+        {
+          "title": "Review and quotation",
+          "body": "Our team checks the details and sends a quotation."
+        },
+        {
+          "title": "Preparation and dispatch",
+          "body": "After acceptance, we prepare and coordinate the shipment."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which products can I request for FBA?",
+          "a": "Only products marked FBA-eligible in our catalogue for your market. If you need something else, send a general enquiry and our team will advise."
+        },
+        {
+          "q": "Can you secure Amazon approval for my products?",
+          "a": "No. Requirements, approvals and acceptance are decided by Amazon under its rules. We help prepare products to the requirements you share with us."
+        },
+        {
+          "q": "How is the price worked out?",
+          "a": "We send an itemised quotation based on the products, quantities and preparation you request."
+        }
+      ],
+      "formTitle": "Request products for Amazon FBA",
+      "formIntro": "Fields marked as required help us quote accurately."
+    },
+    "noonFbn": {
+      "metaTitle": "Noon FBN preparation and supply | BinShahid Trading",
+      "metaDescription": "Request eligible products for Fulfilled by Noon (FBN) in the UAE or KSA, with labelling, barcode, polybag and bundling preparation.",
+      "cardTitle": "Noon FBN",
+      "cardBody": "Eligible products prepared for Fulfilled by Noon.",
+      "eyebrow": "Noon FBN",
+      "title": "Supply and preparation for Noon FBN",
+      "intro": "Request FBN-eligible products for the UAE or KSA and tell us how they should be prepared. Our team reviews every request and sends a quotation first.",
+      "highlightsTitle": "What's included",
+      "highlights": [
+        {
+          "title": "FBN-eligible products",
+          "body": "Choose from products marked as eligible for Noon FBN."
+        },
+        {
+          "title": "Preparation on request",
+          "body": "Labelling, barcodes, polybagging, bundling and repacking."
+        },
+        {
+          "title": "UAE or KSA",
+          "body": "Send to the Noon marketplace you sell on."
+        },
+        {
+          "title": "Reviewed by our team",
+          "body": "No automatic confirmation — every request is quoted."
+        }
+      ],
+      "processTitle": "How an FBN request works",
+      "process": [
+        {
+          "title": "Choose products",
+          "body": "Select FBN-eligible products and quantities."
+        },
+        {
+          "title": "Share prep requirements",
+          "body": "Tell us the preparation Noon requires for your listing."
+        },
+        {
+          "title": "Review and quotation",
+          "body": "We confirm the details and send a quotation."
+        },
+        {
+          "title": "Preparation and dispatch",
+          "body": "After acceptance, we prepare and coordinate delivery to Noon."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which products can I request for FBN?",
+          "a": "Products marked FBN-eligible in our catalogue for your market."
+        },
+        {
+          "q": "Will Noon accept my shipment?",
+          "a": "Acceptance is decided by Noon under its rules. We prepare products to the requirements you share with us."
+        },
+        {
+          "q": "Can I combine FBN with wholesale supply?",
+          "a": "Each RFQ uses one supply model. You can send separate requests for Noon FBN and Wholesale Supply."
+        }
+      ],
+      "formTitle": "Request products for Noon FBN",
+      "formIntro": "Fields marked as required help us quote accurately."
+    },
+    "china": {
+      "metaTitle": "China sourcing and logistics to the UAE and KSA | BinShahid Trading",
+      "metaDescription": "Product and supplier sourcing in China with logistics to the UAE or KSA by sea, air or express courier. Request an itemised quotation.",
+      "cardTitle": "China Sourcing & Logistics",
+      "cardBody": "Product and supplier sourcing in China, shipped to the UAE or KSA.",
+      "eyebrow": "China sourcing & logistics",
+      "title": "Source in China. Ship to the UAE or KSA.",
+      "intro": "Tell us what you're looking for — or which supplier you already use — and where it needs to go. We send an itemised quotation that separates product, freight and destination costs.",
+      "highlightsTitle": "What we can help with",
+      "highlights": [
+        {
+          "title": "Product and supplier sourcing",
+          "body": "Find products and suppliers, or work with a supplier you already know."
+        },
+        {
+          "title": "Sea, air or express",
+          "body": "Choose a shipping method, or let us recommend one."
+        },
+        {
+          "title": "UAE or KSA destination",
+          "body": "Tell us the destination — a warehouse, port or address — and we'll quote the options available."
+        },
+        {
+          "title": "Itemised quotations",
+          "body": "Product cost, China local charges, freight and destination charges listed separately."
+        }
+      ],
+      "customs": {
+        "title": "Customs brokerage",
+        "body": "Customs clearance support through our authorised partners."
+      },
+      "insurance": {
+        "title": "Cargo insurance",
+        "body": "Optional insurance can be added to your quotation."
+      },
+      "doorToDoor": {
+        "title": "Door-to-door delivery",
+        "body": "Final delivery to your address can be included."
+      },
+      "quoteLinesTitle": "What your quotation can include",
+      "quoteLines": [
+        "Product cost",
+        "China local charges",
+        "Freight",
+        "Destination charges",
+        "Duties and taxes"
+      ],
+      "quoteLineInsurance": "Insurance (optional)",
+      "quoteLineFinalDelivery": "Final delivery",
+      "processTitle": "How sourcing works",
+      "process": [
+        {
+          "title": "Share your requirement",
+          "body": "Product type, quantities, cartons, dimensions and weight."
+        },
+        {
+          "title": "Sourcing and checks",
+          "body": "We look for suitable products or contact your supplier."
+        },
+        {
+          "title": "Itemised quotation",
+          "body": "You receive a quotation with each cost line shown."
+        },
+        {
+          "title": "Shipping to UAE or KSA",
+          "body": "After acceptance, we coordinate shipping to your destination."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I need to know the supplier?",
+          "a": "No. If you already have a supplier, share their details. If not, describe the product and we'll look for options."
+        },
+        {
+          "q": "How long will shipping take?",
+          "a": "It depends on the method, route and season. We confirm the expected timing in your quotation rather than estimating here."
+        },
+        {
+          "q": "Are duties and taxes included?",
+          "a": "Where they apply, duties and taxes are shown as a separate line in your quotation."
+        }
+      ],
+      "formTitle": "Request China sourcing and logistics",
+      "formIntro": "Approximate figures are fine — we'll confirm details with you."
+    },
+    "threePl": {
+      "metaTitle": "3PL warehousing and fulfilment services | BinShahid Trading",
+      "metaDescription": "Third-party logistics in the UAE and KSA: warehousing, storage, inbound receiving, inventory handling, pick and pack, labelling, FNSKU, bundling and repacking.",
+      "cardTitle": "3PL",
+      "cardBody": "Warehousing, receiving, labelling, pick and pack, and dispatch coordination.",
+      "eyebrow": "Third-party logistics",
+      "title": "Warehousing and fulfilment support, quoted for your volumes",
+      "intro": "Store and handle your stock with us. Tell us your products, monthly volumes and the services you need, and we'll send a quotation for your requirements.",
+      "servicesTitle": "Our 3PL services",
+      "unitsTitle": "How 3PL services are priced",
+      "unitsBody": "Depending on the service, rates can be per unit, per order, per carton, per pallet, per CBM, per shipment or per month. Minimum charges and conditions may apply.",
+      "units": [
+        "Per unit",
+        "Per order",
+        "Per carton",
+        "Per pallet",
+        "Per CBM",
+        "Per shipment",
+        "Per month"
+      ],
+      "ratesTitle": "Rates",
+      "ratesEmpty": "Published rates will appear here once approved. Until then, request a custom quote and we'll price your requirement.",
+      "ratesCta": "Request custom quote",
+      "processTitle": "How onboarding works",
+      "process": [
+        {
+          "title": "Tell us your requirement",
+          "body": "Products, monthly volume and the services you need."
+        },
+        {
+          "title": "Quotation",
+          "body": "We send a quotation with the units and conditions that apply."
+        },
+        {
+          "title": "Inbound receiving",
+          "body": "After acceptance, we receive your stock and record it."
+        },
+        {
+          "title": "Ongoing operations",
+          "body": "Storage, pick and pack and dispatch coordination as agreed."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I see my stock levels?",
+          "a": "Our team keeps records of inbound receipts, stock movements and dispatches, and can share them with you on request."
+        },
+        {
+          "q": "Is there a minimum volume?",
+          "a": "Minimum charges may apply to some services. They are shown in your quotation."
+        },
+        {
+          "q": "Which countries do you cover?",
+          "a": "We support customers in the UAE and KSA."
+        }
+      ],
+      "formTitle": "Request a 3PL quotation",
+      "formIntro": "Share approximate volumes — we'll confirm the details with you."
+    },
+    "va": {
+      "metaTitle": "Virtual assistant for Amazon and Noon sellers | BinShahid Trading",
+      "metaDescription": "Virtual assistant support for Amazon and Noon: account support, listing creation and optimisation, SEO content, catalogue management, store operations and customer support.",
+      "cardTitle": "Virtual Assistant",
+      "cardBody": "Amazon and Noon account, listing and store operations support.",
+      "eyebrow": "Virtual assistant",
+      "title": "Marketplace support for your Amazon and Noon stores",
+      "intro": "Hand day-to-day marketplace work to our team — from listings and content to catalogue updates and customer messages.",
+      "servicesTitle": "What our VAs handle",
+      "packagesTitle": "Ways to work with us",
+      "packagesBody": "Choose a monthly package, pay per listing, or scope a custom project. Package details and prices are confirmed in your quotation.",
+      "packages": {
+        "monthly": {
+          "title": "Monthly package",
+          "body": "Ongoing support each month for an agreed set of tasks.",
+          "items": [
+            "Agreed monthly task scope",
+            "Regular progress updates",
+            "Amazon and/or Noon"
+          ]
+        },
+        "per_listing": {
+          "title": "Per listing",
+          "body": "Pay for each listing created or optimised.",
+          "items": [
+            "Listing creation or optimisation",
+            "SEO-focused content",
+            "Good for one-off batches"
+          ]
+        },
+        "custom_project": {
+          "title": "Custom project",
+          "body": "A scoped project for a specific goal.",
+          "items": [
+            "Defined scope and deliverables",
+            "Catalogue clean-ups or migrations",
+            "Quoted per project"
+          ]
+        }
+      },
+      "packagePrice": "Price on request",
+      "packageCta": "Ask about this option",
+      "processTitle": "How we get started",
+      "process": [
+        {
+          "title": "Tell us about your store",
+          "body": "Marketplaces, number of SKUs and the help you need."
+        },
+        {
+          "title": "Proposal and quotation",
+          "body": "We recommend a package and send a quotation."
+        },
+        {
+          "title": "Onboarding",
+          "body": "We agree access, priorities and how we'll report progress."
+        },
+        {
+          "title": "Ongoing support",
+          "body": "Your VA works through the agreed tasks."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you work on Amazon and Noon?",
+          "a": "Yes. We support Amazon and Noon stores in the UAE and KSA."
+        },
+        {
+          "q": "Can you improve existing listings?",
+          "a": "Yes. Listing optimisation and SEO content are part of our VA services."
+        },
+        {
+          "q": "Will optimised listings rank higher?",
+          "a": "Ranking depends on each marketplace's systems. We focus on accurate, well-structured content."
+        }
+      ],
+      "formTitle": "Request virtual assistant support",
+      "formIntro": "Tell us a little about your store."
+    },
+    "amazonPl": {
+      "metaTitle": "Amazon private label support | BinShahid Trading",
+      "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging coordination and launch preparation as agreed.",
+      "cardTitle": "Amazon Private Label",
+      "cardBody": "From product research to launch preparation, as agreed.",
+      "eyebrow": "Amazon private label",
+      "title": "Build your own brand on Amazon",
+      "intro": "We support private label projects from research to launch preparation. The scope is agreed with you and confirmed in your quotation.",
+      "highlightsTitle": "How we support your project",
+      "highlights": [
+        {
+          "title": "Product research",
+          "body": "Explore product ideas and categories with our team."
+        },
+        {
+          "title": "Supplier coordination",
+          "body": "Coordinate with suppliers on samples and production."
+        },
+        {
+          "title": "Brand positioning",
+          "body": "Shape how your brand is presented to customers."
+        },
+        {
+          "title": "Listing content",
+          "body": "Titles, bullet points, descriptions and images briefs."
+        },
+        {
+          "title": "Packaging coordination",
+          "body": "Coordinate packaging and labels with your supplier."
+        },
+        {
+          "title": "Launch preparation",
+          "body": "Prepare listings and stock for launch, as agreed."
+        }
+      ],
+      "processTitle": "Project stages",
+      "process": [
+        {
+          "title": "Discovery",
+          "body": "Your idea, target market and budget range."
+        },
+        {
+          "title": "Proposal",
+          "body": "We agree scope and send a quotation."
+        },
+        {
+          "title": "Development",
+          "body": "Research, suppliers, branding and content."
+        },
+        {
+          "title": "Launch preparation",
+          "body": "Listings and stock readied for Amazon."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you get my brand registered?",
+          "a": "Brand registry is decided by Amazon and the relevant authorities. We can help you prepare, but the outcome is theirs to decide."
+        },
+        {
+          "q": "Do I need a product idea first?",
+          "a": "No. You can start with a category or goal and we'll research options with you."
+        },
+        {
+          "q": "What does it cost?",
+          "a": "Private label projects are quoted after we agree the scope."
+        }
+      ],
+      "formTitle": "Start an Amazon private label enquiry",
+      "formIntro": "Share where you are today — an idea is enough."
+    },
+    "noonPl": {
+      "metaTitle": "Noon private label and brand support | BinShahid Trading",
+      "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging and label coordination, and guidance on Noon brand requirements.",
+      "cardTitle": "Noon Private Label & Brand Support",
+      "cardBody": "Listing, brand presentation and packaging support for Noon.",
+      "eyebrow": "Noon private label & brand support",
+      "title": "Present your brand on Noon with confidence",
+      "intro": "Get help preparing your brand and listings for Noon, from catalogue content to packaging and label coordination.",
+      "highlightsTitle": "How we support your brand",
+      "highlights": [
+        {
+          "title": "Listing preparation",
+          "body": "Prepare product listings for the Noon marketplace."
+        },
+        {
+          "title": "Brand presentation",
+          "body": "Consistent brand content across your catalogue."
+        },
+        {
+          "title": "Catalogue content",
+          "body": "Titles, attributes and descriptions for each product."
+        },
+        {
+          "title": "Packaging and labels",
+          "body": "Coordinate packaging and label details with suppliers."
+        },
+        {
+          "title": "Brand requirement guidance",
+          "body": "Guidance on Noon brand requirements you'll need to meet."
+        }
+      ],
+      "processTitle": "Project stages",
+      "process": [
+        {
+          "title": "Discovery",
+          "body": "Your brand, products and target market."
+        },
+        {
+          "title": "Proposal",
+          "body": "We agree the scope and send a quotation."
+        },
+        {
+          "title": "Preparation",
+          "body": "Content, brand presentation and packaging coordination."
+        },
+        {
+          "title": "Ready for Noon",
+          "body": "Listings prepared for submission, as agreed."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will Noon approve my brand?",
+          "a": "Approvals are decided by Noon under its rules. We help you understand and prepare for its brand requirements."
+        },
+        {
+          "q": "Can you help with packaging?",
+          "a": "Yes. We coordinate packaging and label details with your supplier."
+        },
+        {
+          "q": "Do you work with brands in both markets?",
+          "a": "Yes, we support sellers in the UAE and KSA."
+        }
+      ],
+      "formTitle": "Start a Noon private label enquiry",
+      "formIntro": "Share where you are today — an idea is enough."
+    },
+    "threePlServices": {
+      "warehousing": "Warehousing",
+      "storage": "Storage",
+      "inbound_receiving": "Inbound receiving",
+      "inventory_handling": "Inventory handling",
+      "pick_pack": "Pick and pack",
+      "dispatch_coordination": "Dispatch coordination",
+      "labelling": "Labelling",
+      "fnsku_labelling": "Barcode / FNSKU labelling",
+      "bundling_kitting": "Bundling and kitting",
+      "repacking": "Repacking"
+    },
+    "threePlServiceBodies": {
+      "warehousing": "Secure space for your stock.",
+      "storage": "Pallet, carton or shelf storage.",
+      "inbound_receiving": "Unloading, counting and recording deliveries.",
+      "inventory_handling": "Stock checks, moves and adjustments.",
+      "pick_pack": "Orders picked and packed to your spec.",
+      "dispatch_coordination": "Handover to couriers and carriers.",
+      "labelling": "Product and carton labels applied.",
+      "fnsku_labelling": "Marketplace barcodes and FNSKUs.",
+      "bundling_kitting": "Sets and bundles assembled.",
+      "repacking": "Repacking into new cartons or polybags."
+    },
+    "vaServices": {
+      "account_support": "Amazon and Noon account support",
+      "listing_creation": "Listing creation and optimisation",
+      "seo_content": "SEO content",
+      "catalogue_management": "Catalogue management",
+      "store_operations": "Store operations",
+      "customer_order_support": "Customer and order support"
+    },
+    "vaServiceBodies": {
+      "account_support": "Help with seller account tasks and settings.",
+      "listing_creation": "New listings and improvements to existing ones.",
+      "seo_content": "Keyword-aware titles, bullets and descriptions.",
+      "catalogue_management": "Updates, variations and catalogue clean-ups.",
+      "store_operations": "Day-to-day tasks that keep your store running.",
+      "customer_order_support": "Replies to customer messages and order queries."
+    }
+  },
+  "sections": {
+    "faqTitle": "Frequently asked questions",
+    "faqMore": "Have another question? Ask our team on WhatsApp or send an enquiry.",
+    "processEyebrow": "Process",
+    "formEyebrow": "Enquiry"
+  },
+  "forms": {
+    "contactTitle": "Your contact details",
+    "requestTitle": "Your requirement",
+    "name": "Full name",
+    "company": "Company name",
+    "country": "Country",
+    "countryPlaceholder": "Select country",
+    "email": "Business email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp number",
+    "whatsappHint": "If different from your phone number.",
+    "phonePlaceholder": "+971 50 000 0000",
+    "emailPlaceholder": "name@company.com",
+    "consent": "I agree that BinShahid Trading may contact me about this enquiry and process my details as described in the Privacy Policy.",
+    "privacyLink": "Privacy Policy",
+    "attachments": "Attachments",
+    "attachmentsHint": "PDF, JPG, PNG or XLSX, up to 10 MB each, max 5 files.",
+    "attachmentsButton": "Add files",
+    "attachmentsNone": "No files attached",
+    "turnstile": "Spam protection",
+    "turnstileHint": "Spam protection will load here once it's configured.",
+    "submit": "Send enquiry",
+    "submitting": "Sending…",
+    "selectPlaceholder": "Select an option",
+    "service": "Service you're interested in",
+    "message": "How can we help?",
+    "messagePlaceholder": "Products, quantities, destination and anything else we should know.",
+    "notes": "Additional notes",
+    "marketplace": "Marketplace",
+    "marketplaces": "Marketplaces",
+    "destinationCountry": "Destination country",
+    "products": "Products and quantities",
+    "productsHint": "Only products eligible for this marketplace in the selected country are listed.",
+    "productSelect": "Product",
+    "productSelectPlaceholder": "Select a product",
+    "quantity": "Quantity",
+    "addProduct": "Add another product",
+    "noEligibleProducts": "No eligible products are listed for this market yet. Send a general enquiry and our team will help.",
+    "prepRequirements": "Preparation requirements",
+    "prepNotes": "Preparation notes",
+    "productType": "Product type",
+    "productTypePlaceholder": "What are you looking to source?",
+    "supplierKnown": "I already have a supplier",
+    "supplierName": "Supplier name",
+    "originCity": "Supplier or origin city",
+    "destinationCity": "Destination city",
+    "destinationType": "Destination type",
+    "destinationDetail": "Warehouse, port or address details",
+    "cartons": "Number of cartons",
+    "dimensions": "Carton dimensions (L × W × H)",
+    "length": "Length",
+    "width": "Width",
+    "height": "Height",
+    "unit": "Unit",
+    "grossWeight": "Total gross weight (kg)",
+    "shippingMethod": "Preferred shipping method",
+    "insuranceRequested": "Include optional insurance in my quotation",
+    "warehouseCountry": "Warehouse country",
+    "productsSkus": "Products / SKUs",
+    "productsSkusPlaceholder": "What will we store and handle?",
+    "monthlyVolume": "Monthly volume",
+    "volumeUnit": "Volume unit",
+    "servicesNeeded": "Services needed",
+    "startDate": "Preferred start date",
+    "listingsCount": "Number of SKUs / listings",
+    "preferredPackage": "Preferred package",
+    "productIdea": "Product idea or category",
+    "targetCountry": "Target country",
+    "budgetRange": "Budget range",
+    "budgetRangePlaceholder": "An approximate range helps us plan",
+    "stage": "Where are you today?",
+    "options": {
+      "marketplace": {
+        "amazon": "Amazon",
+        "noon": "Noon"
+      },
+      "prep": {
+        "labelling": "Labelling",
+        "fnsku_barcode": "FNSKU / barcode",
+        "polybag": "Polybagging",
+        "bundling_kitting": "Bundling / kitting",
+        "repacking": "Repacking",
+        "other": "Other"
+      },
+      "shipping": {
+        "sea": "Sea freight",
+        "air": "Air freight",
+        "express": "Express courier",
+        "not_sure": "Not sure — please advise"
+      },
+      "destinationType": {
+        "warehouse": "Warehouse",
+        "port": "Port",
+        "address": "Address"
+      },
+      "unit": {
+        "cm": "cm",
+        "in": "in"
+      },
+      "volumeUnit": {
+        "units": "Units",
+        "cartons": "Cartons",
+        "pallets": "Pallets"
+      },
+      "stage": {
+        "idea": "I have an idea",
+        "sourcing": "Looking for suppliers",
+        "product_ready": "Product is ready",
+        "already_selling": "Already selling"
+      },
+      "service": {
+        "general": "General / not sure",
+        "fba_fbn": "Amazon FBA or Noon FBN",
+        "china": "China sourcing & logistics",
+        "3pl": "3PL",
+        "va": "Virtual assistant",
+        "private_label_amazon": "Amazon private label",
+        "private_label_noon": "Noon private label & brand support"
+      },
+      "vaPackage": {
+        "monthly": "Monthly package",
+        "per_listing": "Per listing",
+        "custom_project": "Custom project",
+        "not_sure": "Not sure yet"
+      }
+    }
+  },
+  "enquiry": {
+    "metaTitle": "Enquiry received | BinShahid Trading",
+    "eyebrow": "Thank you",
+    "title": "We've received your enquiry",
+    "body": "Our team will review your details and contact you. Please keep your reference number for any follow-up.",
+    "reference": "Reference",
+    "previewNote": "This is a preview reference. Forms aren't connected yet, so the team hasn't received this enquiry.",
+    "nextTitle": "What happens next",
+    "next": [
+      "We review your requirement and may ask a few questions.",
+      "You receive a quotation or proposal by email.",
+      "Once you accept, we confirm next steps with you."
+    ],
+    "browse": "Browse wholesale catalogue"
+  },
+  "contact": {
+    "metaTitle": "Contact BinShahid Trading / Request a Quote",
+    "metaDescription": "Contact BinShahid Trading by WhatsApp, email or phone, or request a quotation for wholesale supply, FBA, FBN, sourcing, 3PL, VA or private label.",
+    "eyebrow": "Contact / Request a Quote",
+    "title": "Let's talk about your requirement",
+    "intro": "Send us a message or request a quote. For quick questions, WhatsApp is the fastest way to reach our team.",
+    "detailsTitle": "Contact details",
+    "whatsapp": "WhatsApp",
+    "whatsappCta": "Start a WhatsApp chat",
+    "whatsappPending": "WhatsApp number coming soon",
+    "email": "Email",
+    "phone": "Phone",
+    "addresses": "Offices",
+    "mapPlaceholder": "Map to be added",
+    "formTitle": "Request a quote",
+    "formIntro": "Tell us what you need and we'll reply with next steps."
+  },
+  "catalogue": {
+    "metaTitle": "Wholesale products catalogue | BinShahid Trading",
+    "metaDescription": "Browse wholesale products available in the UAE or KSA with minimum order quantities and indicative tier pricing. Add products to your RFQ basket.",
+    "eyebrow": "Wholesale products",
+    "title": "Wholesale catalogue",
+    "intro": "Browse products available in your market, check minimum order quantities and add them to your RFQ basket.",
+    "search": "Search by name or SKU",
+    "searchButton": "Search",
+    "allCategories": "All categories",
+    "categories": "Categories",
+    "results_one": "{{count}} product",
+    "results_other": "{{count}} products",
+    "empty": "No products match your search in this market.",
+    "clearFilters": "Clear filters",
+    "moq": "MOQ {{moq}}",
+    "fromPrice": "From {{price}}",
+    "priceOnRequest": "Price on request",
+    "view": "View product",
+    "fba": "FBA eligible",
+    "fbn": "FBN eligible",
+    "stock": {
+      "in_stock": "In stock",
+      "limited": "Limited stock",
+      "on_request": "On request",
+      "out_of_stock": "Out of stock"
+    },
+    "howTitle": "How wholesale ordering works",
+    "how": [
+      "Choose your market and browse the catalogue.",
+      "Add products and quantities to your RFQ basket.",
+      "Submit your RFQ with your preferred supply model.",
+      "Receive a quotation to review and accept."
+    ]
+  },
+  "product": {
+    "sku": "SKU",
+    "availability": "Availability",
+    "moq": "Minimum order",
+    "moqUnits": "{{moq}} units",
+    "category": "Category",
+    "specifications": "Specifications",
+    "description": "Description",
+    "tiersTitle": "Quantity pricing",
+    "tierQty": "Quantity",
+    "tierPrice": "Unit price",
+    "tierFrom": "{{qty}}+",
+    "quantity": "Quantity",
+    "addToBasket": "Add to RFQ basket",
+    "updateBasket": "Update RFQ basket",
+    "added": "Added to your RFQ basket",
+    "viewBasket": "View RFQ basket",
+    "estimate": "Indicative line value",
+    "unitPriceAtQty": "{{price}} per unit at this quantity",
+    "marketplaceEligibility": "Marketplace eligibility",
+    "breadcrumb": "Breadcrumb",
+    "back": "Back to catalogue",
+    "imageAlt": "{{name}} — image to be supplied",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
+  },
+  "rfq": {
+    "metaTitle": "Your RFQ basket | BinShahid Trading",
+    "eyebrow": "Request for quotation",
+    "title": "Your RFQ basket",
+    "intro": "Review quantities, then submit your RFQ. This isn't a checkout — our team reviews every request and sends a quotation.",
+    "empty": "Your RFQ basket is empty",
+    "emptyBody": "Browse the catalogue and add products with the quantities you need.",
+    "product": "Product",
+    "quantity": "Quantity",
+    "unitPrice": "Indicative unit price",
+    "lineTotal": "Indicative value",
+    "subtotal": "Indicative total",
+    "subtotalNote": "Products with prices on request are not included.",
+    "continue": "Continue to your details",
+    "keepBrowsing": "Add more products",
+    "unavailable": "Not available in {{country}}",
+    "fixErrors": "Fix the highlighted quantities to continue.",
+    "summary": "Summary",
+    "lines_one": "{{count}} product",
+    "lines_other": "{{count}} products",
+    "submitTitle": "Submit your RFQ",
+    "submitIntro": "Choose one supply model and share your details.",
+    "supplyModel": "Supply model",
+    "supplyModelHint": "Each RFQ uses one supply model.",
+    "supplyModels": {
+      "wholesale": "Wholesale Supply",
+      "amazon_fba": "Amazon FBA",
+      "noon_fbn": "Noon FBN"
+    },
+    "supplyModelBodies": {
+      "wholesale": "Bulk supply delivered to your business.",
+      "amazon_fba": "Prepared for Amazon fulfilment.",
+      "noon_fbn": "Prepared for Fulfilled by Noon."
+    },
+    "notes": "Notes for our team",
+    "submit": "Submit RFQ",
+    "editBasket": "Edit basket",
+    "confirmTitle": "Your RFQ has been submitted",
+    "confirmBody": "Our sales team will review your RFQ and send a quotation. Keep your reference number for any follow-up.",
+    "statusNew": "Status: New",
+    "noBasket": "Your basket is empty. Add products before submitting an RFQ.",
+    "perUnit": "{{price}} per unit"
+  },
+  "legal": {
+    "draft": "Draft",
+    "draftNote": "This page is a draft and will be reviewed before launch.",
+    "updated": "Last updated: [PLACEHOLDER]",
+    "pages": {
+      "terms": {
+        "title": "Terms of Use",
+        "body": [
+          "[PLACEHOLDER] Terms of use to be supplied and approved by BinShahid Trading's legal adviser."
+        ]
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "body": [
+          "[PLACEHOLDER] Privacy policy to be supplied. It must cover what we collect through forms and chat, why, how long we keep it (Q-09) and how to contact us."
+        ]
+      },
+      "cookies": {
+        "title": "Cookie Policy",
+        "body": [
+          "[PLACEHOLDER] Cookie policy to be supplied. Essential cookies: market selection and cookie consent. Analytics cookies load only with consent."
+        ]
+      },
+      "payment-refund": {
+        "title": "Payment & Refund Terms",
+        "body": [
+          "[PLACEHOLDER] Payment and refund terms to be supplied. Online payments are only for approved quotations and invoices, processed by our payment provider."
+        ]
+      }
+    }
+  },
+  "footer": {
+    "about": "B2B trading for businesses in the UAE and KSA: wholesale supply, marketplace preparation, sourcing, 3PL and marketplace support.",
+    "services": "Services",
+    "company": "Company",
+    "legal": "Legal",
+    "contact": "Contact",
+    "markets": "Markets served: UAE and KSA",
+    "rights": "© {{year}} BinShahid Trading. All rights reserved.",
+    "cookieSettings": "Cookie settings"
+  },
+  "chat": {
+    "open": "Open chat assistant",
+    "close": "Close chat",
+    "title": "BinShahid assistant",
+    "status": "Our team usually replies on WhatsApp",
+    "greeting": "Hello! Our AI assistant is being set up. In the meantime, our team is happy to help on WhatsApp, or you can leave your details below.",
+    "whatsapp": "Chat with our team on WhatsApp",
+    "leaveDetails": "Leave your details",
+    "topicsTitle": "Popular topics",
+    "topics": {
+      "wholesale": "Wholesale and MOQs",
+      "fba": "Amazon FBA / Noon FBN",
+      "china": "China sourcing",
+      "threePl": "3PL services"
+    },
+    "formTitle": "Leave your details",
+    "details": "What do you need?",
+    "submit": "Send to our team",
+    "sent": "Thanks — our team will contact you.",
+    "sentPreview": "Preview only — this message wasn't sent because forms aren't connected yet.",
+    "back": "Back"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "body": "We use essential cookies to remember your market. With your consent, we'll also use analytics cookies to improve the site.",
+    "accept": "Accept analytics",
+    "reject": "Essential only",
+    "policy": "Cookie Policy"
+  },
+  "notFound": {
+    "metaTitle": "Page not found | BinShahid Trading",
+    "title": "We couldn't find that page",
+    "body": "The page may have moved. Try one of these instead."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "Please try again. If the problem continues, contact our team."
+  }
+}

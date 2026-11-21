@@ -1,0 +1,50 @@
+# PROGRESS — living status log
+
+> Claude Code updates this file at the end of **every** task and every session. Newest entry on top.
+> A new session should read this file first to know where things stand.
+
+## Current status
+- **Phase:** 0 — Foundation
+- **Next task:** finish T0.01 (apps/api + apps/admin scaffolds), then T0.03 / T0.11
+- **Built so far:** public website frontend in `apps/web` (preview mode, no API yet)
+- **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
+
+## Log
+
+### 2026-11-21 — Public website frontend (owner-requested, ahead of roadmap order)
+- Done: `apps/web` built with React Router 8 (SSR), Tailwind 4, i18next, react-hook-form + zod. Theme "ink navy, saffron and sand" (Plus Jakarta Sans + Inter, self-hosted). Pages: Home, About Us, Wholesale catalogue (market gate, search, categories), product page (tiers, MOQ, add to RFQ), RFQ basket, RFQ submit (3 supply models), RFQ confirmation, 7 service pages (process steps, FAQs, disclaimers, service-specific forms), Contact / Request a Quote, enquiry confirmation, 4 draft legal pages, 404, robots.txt, sitemap.xml. Header with all 11 PAGE-06 labels (two-line wrap at 1280px, mobile sheet below), UAE/KSA selector (cookie), WhatsApp click-to-chat, chat widget shell (WhatsApp + lead form only, no AI answers yet), cookie banner, preview banner.
+- Also: monorepo root (pnpm 12, TS 6.0, ESLint 10 flat config, Prettier), `packages/shared` (enums, money, zod schemas + tests), git initialised. Root `pnpm check` works.
+- Files: `apps/web/**`, `packages/shared/**`, root `package.json`, `tsconfig.base.json`, `eslint.config.js`, `.prettierrc.json`, `.nvmrc`, `.env.example` (web vars), `.claude/launch.json`
+- Tests: `pnpm check` green — typecheck (shared + web), lint, 17 tests (money, schemas, content lint for GCC/guarantee/Shopify/flag-gated services/placeholders/nav labels, i18n key coverage). Browser checks at 375 / 768 / 1280: no horizontal overflow on any page; MOQ validation, tier pricing, basket, RFQ validation + submit, market switching, mobile menu and chat widget verified.
+- Notes / follow-ups:
+  - Forms run in **preview mode**: nothing is sent; references are `PREVIEW-…`. Wire to `/v1/public/*` in T1.07 / T2.06.
+  - Catalogue is `[PLACEHOLDER]` mock data in `apps/web/app/lib/catalogue.server.ts` until the products API (T2.02).
+  - RFQ basket is browser-only (localStorage, one per market) until T2.05 adds server persistence.
+  - Turnstile, analytics, real images/logo (Q-12), WhatsApp number (Q-05), contact details still pending.
+  - Lighthouse not run yet (T1.18). Docker files not created yet (T0.11).
+  - Dev server: run `pnpm dev:web` (Node 26 via nvm). The `.claude/launch.json` preview attaches to http://localhost:3000.
+
+### 2026-11-21 — Stack finalised (ADR-010)
+- Done: locked every stack component to a major version after checking npm, Docker Hub and endoflife.date; settled the remaining open choices (Caddy, Resend+SMTP, Testcontainers, GitHub Actions); replaced MinIO with RustFS for dev S3 (MinIO no longer publishes Docker images); replaced express-mongo-sanitize (doesn't work with Express 5) with Mongoose `sanitizeFilter` + `rejectOperatorKeys`; TypeScript held at 6.0 for typescript-eslint.
+- Files: `docs/02-ARCHITECTURE.md` (§1a version lock, stack table, Docker table, rule 8), `docs/DECISIONS.md`, `CLAUDE.md`, `docs/04-ROADMAP.md`, `docs/08-SECURITY-CHECKLIST.md`, `.claude/agents/security-auditor.md`, `.env.example`, `START_HERE.md`
+- Tests: n/a (docs only)
+- Notes / follow-ups: install Node 26 LTS and pnpm 12 locally before T0.01 (machine has Node 20, no pnpm/Docker).
+
+### 2026-11-21 — Docs consistency pass (before T0.01)
+- Done: project structure review; fixed contradictions between docs (ADR-009).
+  - `payment-links.token` field defined; `payments.flagged`/`flagReason` boolean instead of a "flagged" status; `invoices.allowPartial` added; extra indexes.
+  - Collection names: explicit kebab-case via schema `collection` option; `auditlogs` → `audit-logs`.
+  - Feature-flag precedence: `settings` collection wins; env vars seed only (`.env.example`, Q-04 default updated).
+  - Test locations defined (`02-ARCHITECTURE.md` §3a); `routes/`, `lib/`, `tests/` added to the API tree.
+  - Mongo/Redis images: latest stable major instead of hard-coded v7; admin page list aligned; ADRs reordered.
+- Files: `docs/02-ARCHITECTURE.md`, `docs/03-DATA-MODEL.md`, `docs/06-PAYMENTS-LEDGER-SPEC.md`, `docs/09-OPEN-QUESTIONS.md`, `docs/DECISIONS.md`, `apps/api/README.md`, `.env.example`
+- Tests: n/a (docs only)
+- Notes / follow-ups: before T0.01 the owner needs to `git init`, install pnpm + Docker, and move to the current Node LTS. `.claude/settings.json` tightened: `cat`/`grep` no longer auto-allowed (use Read/Grep tools, which honour the `.env` deny); `.env` read-deny covers all common variants at any depth; `docker compose exec/run`, `node`, `npx`, `pnpm add/dlx/exec`, recursive `rm`, branch deletes and `git clean/restore` now ask; more `rm -rf` spellings, force-push variants and `down --volumes` denied. Permission rules are a safety net, not a sandbox.
+
+<!-- Template:
+### YYYY-MM-DD — T#.## <task title>
+- Done: …
+- Files: …
+- Tests: … (command + result)
+- Notes / follow-ups: …
+-->

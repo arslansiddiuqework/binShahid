@@ -1,0 +1,107 @@
+/**
+ * Exact enum values from docs/01-PRD.md and docs/03-DATA-MODEL.md.
+ * Do not add, rename or remove values without updating the PRD first.
+ * Display labels live in i18n files, keyed by these values.
+ */
+
+/** Markets served: UAE and KSA only (CTRY-01). */
+export const COUNTRIES = ["AE", "SA"] as const;
+export type Country = (typeof COUNTRIES)[number];
+
+export const CURRENCIES = ["AED", "SAR"] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+/** Default currency per country (CTRY-03). */
+export const COUNTRY_CURRENCY: Record<Country, Currency> = {
+  AE: "AED",
+  SA: "SAR",
+};
+
+/** Supply / request models — exactly three (CAT-06, OUT-02). */
+export const SUPPLY_MODELS = ["wholesale", "amazon_fba", "noon_fbn"] as const;
+export type SupplyModel = (typeof SUPPLY_MODELS)[number];
+
+/** RFQ and service-request statuses (ADM-02). */
+export const RFQ_STATUSES = ["new", "under_review", "quotation_sent", "accepted", "closed"] as const;
+export type RfqStatus = (typeof RFQ_STATUSES)[number];
+
+/** Payment statuses (PAY-05). */
+export const PAYMENT_STATUSES = ["pending", "paid", "failed", "refunded"] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
+export const STOCK_STATUSES = ["in_stock", "limited", "on_request", "out_of_stock"] as const;
+export type StockStatus = (typeof STOCK_STATUSES)[number];
+
+/** Service enquiry form types (services.formType). */
+export const SERVICE_FORM_TYPES = [
+  "fba_fbn",
+  "china",
+  "3pl",
+  "va",
+  "private_label_amazon",
+  "private_label_noon",
+  "general",
+] as const;
+export type ServiceFormType = (typeof SERVICE_FORM_TYPES)[number];
+
+export const MARKETPLACES = ["amazon", "noon"] as const;
+export type Marketplace = (typeof MARKETPLACES)[number];
+
+/** FBA/FBN preparation requirements (MKT-02). */
+export const PREP_REQUIREMENTS = [
+  "labelling",
+  "fnsku_barcode",
+  "polybag",
+  "bundling_kitting",
+  "repacking",
+  "other",
+] as const;
+export type PrepRequirement = (typeof PREP_REQUIREMENTS)[number];
+
+/** China shipping methods (CHN-02). */
+export const SHIPPING_METHODS = ["sea", "air", "express", "not_sure"] as const;
+export type ShippingMethod = (typeof SHIPPING_METHODS)[number];
+
+export const DESTINATION_TYPES = ["warehouse", "port", "address"] as const;
+export type DestinationType = (typeof DESTINATION_TYPES)[number];
+
+/** 3PL services (TPL-01) — all ten. */
+export const THREEPL_SERVICES = [
+  "warehousing",
+  "storage",
+  "inbound_receiving",
+  "inventory_handling",
+  "pick_pack",
+  "dispatch_coordination",
+  "labelling",
+  "fnsku_labelling",
+  "bundling_kitting",
+  "repacking",
+] as const;
+export type ThreePlService = (typeof THREEPL_SERVICES)[number];
+
+export const VOLUME_UNITS = ["units", "cartons", "pallets"] as const;
+export type VolumeUnit = (typeof VOLUME_UNITS)[number];
+
+/** Virtual Assistant services (VA-01). */
+export const VA_SERVICES = [
+  "account_support",
+  "listing_creation",
+  "seo_content",
+  "catalogue_management",
+  "store_operations",
+  "customer_order_support",
+] as const;
+export type VaService = (typeof VA_SERVICES)[number];
+
+/** VA package pricing models (VA-02). */
+export const VA_PRICING_MODELS = ["monthly", "per_listing", "custom_project"] as const;
+export type VaPricingModel = (typeof VA_PRICING_MODELS)[number];
+
+/** Private label project stage (PL-04). */
+export const PL_STAGES = ["idea", "sourcing", "product_ready", "already_selling"] as const;
+export type PlStage = (typeof PL_STAGES)[number];
+
+/** Lead sources. */
+export const LEAD_SOURCES = ["chatbot", "form", "whatsapp"] as const;
+export type LeadSource = (typeof LEAD_SOURCES)[number];

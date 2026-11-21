@@ -1,0 +1,185 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslation } from "react-i18next";
+import { Boxes, PackageCheck, Pencil, Store } from "lucide-react";
+import type { z } from "zod";
+import { SUPPLY_MODELS } from "@binshahid/shared/enums";
+import { formatMoney } from "@binshahid/shared/money";
+import { rfqSubmitSchema } from "@binshahid/shared/schemas";
+import type { Route } from "./+types/rfq-submit";
+import i18n from "~/i18n";
+import { ConsentField, ContactFields, errorAt, FormErrorSummary, FormSection, SubmitButton, TurnstileSlot, UploadField } from "~/components/forms/form-kit";
+import { CountryGate } from "~/components/sections/catalogue-bits";
+import { Disclaimer, PageHero, Section } from "~/components/sections/sections";
+import { Button } from "~/components/ui/button";
+import { Field, Fieldset, Textarea } from "~/components/ui/field";
+import { useBasket } from "~/lib/basket";
+import { cn } from "~/lib/cn";
+import { loadRfqData } from "~/lib/rfq.server";
+import { pageMeta } from "~/lib/seo";
+import { PATHS } from "~/lib/site";
+import { submitForm } from "~/lib/submit";
+import { resolveLines } from "~/lib/rfq-lines";
+
+export function loader({ request }: Route.LoaderArgs) {
+  return loadRfqData(request);
+}
+
+export function meta(_: Route.MetaArgs) {
+  return pageMeta({ title: i18n.t("rfq.submitTitle"), path: PATHS.rfqSubmit, noindex: true });
+}
+
+const MODEL_ICONS = { wholesale: Boxes, amazon_fba: PackageCheck, noon_fbn: Store } as const;
+
+export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
+  const { t } = useTranslation();
+  const { country, products } = loaderData;
+  const basket = useBasket();
+  const navigate = useNavigate();
+  const [files, setFiles] = useState<File[]>([]);
+  const resolved = resolveLines(basket.lines, products);
+  const invalid = resolved.some((r) => r.error);
+  const currency = products[0]?.currency;
+  const subtotal = resolved.reduce((s, r) => s + (r.totalMinor ?? 0), 0);
+
+  const form = useForm<z.input<typeof rfqSubmitSchema>, unknown, z.output<typeof rfqSubmitSchema>>({
+    resolver: zodResolver(rfqSubmitSchema),
+    mode: "onTouched",
+    defaultValues: {
+      country: country ?? "AE",
+      supplyModel: undefined as unknown as "wholesale",
+      lines: [],
+      contact: { name: "", company: "", country: country ?? undefined, email: "", phone: "", whatsapp: "" },
+      notes: "",
+      consent: false as unknown as true,
+    },
+  });
+  const { register, handleSubmit, formState, setValue, watch } = form;
+  const { errors } = formState;
+  const selected = watch("supplyModel");
+
+  // Keep the form's lines in sync with the basket.
+  useEffect(() => {
+    setValue("lines", basket.lines.map((l) => ({ productId: l.productId, sku: l.sku, qty: l.qty })));
+  }, [basket.lines, setValue]);
+
+  if (!country) {
+    return (
+      <Section>
+        <CountryGate />
+      </Section>
+    );
+  }
+
+  if (basket.ready && (basket.lines.length === 0 || invalid)) {
+    return (
+      <Section>
+        <div className="mx-auto max-w-lg rounded-[2rem] border border-sand-200 bg-white p-10 text-center shadow-card">
+          <p className="text-muted">{basket.lines.length === 0 ? t("rfq.noBasket") : t("rfq.fixErrors")}</p>
+          <Button asChild className="mt-6">
+            <Link to={basket.lines.length === 0 ? PATHS.wholesale : PATHS.rfq}>{basket.lines.length === 0 ? t("common.browseCatalogue") : t("rfq.editBasket")}</Link>
+          </Button>
+        </div>
+      </Section>
+    );
+  }
+
+  return (
+    <>
+      <PageHero crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("rfq.title"), to: PATHS.rfq }, { label: t("rfq.submitTitle") }]} eyebrow={t("rfq.eyebrow")} title={t("rfq.submitTitle")} intro={t("rfq.submitIntro")} />
+      <Section className="!pt-10">
+        <div className="grid gap-8 lg:grid-cols-[1.7fr_1fr]">
+          <form
+            noValidate
+            className="flex flex-col gap-8 rounded-[1.75rem] border border-sand-200 bg-white p-5 shadow-card sm:p-8"
+            onSubmit={handleSubmit(async (v) => {
+              const result = await submitForm("rfq", v.country, { ...v, fileCount: files.length });
+              basket.clear();
+              const params = new URLSearchParams({ ref: result.reference });
+              if (result.preview) params.set("preview", "1");
+              await navigate(`${PATHS.rfqConfirmation}?${params.toString()}`);
+            })}
+          >
+            <FormErrorSummary show={formState.submitCount > 0 && Object.keys(errors).length > 0} />
+            <input type="hidden" {...register("country")} />
+            {/* Supply model — exactly three (CAT-06) */}
+            <Fieldset legend={<span className="font-display text-base font-bold">{t("rfq.supplyModel")}</span>} error={errorAt(errors, "supplyModel")}>
+              <p className="-mt-1 text-xs text-muted">{t("rfq.supplyModelHint")}</p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {SUPPLY_MODELS.map((m) => {
+                  const Icon = MODEL_ICONS[m];
+                  return (
+                    <label
+                      key={m}
+                      htmlFor={`sm-${m}`}
+                      className={cn(
+                        "flex cursor-pointer flex-col gap-2 rounded-2xl border-2 p-4 transition",
+                        selected === m ? "border-saffron-500 bg-saffron-50" : "border-sand-200 hover:border-ink-200",
+                      )}
+                    >
+                      <span className="flex items-center justify-between">
+                        <span className={cn("flex size-10 items-center justify-center rounded-xl", selected === m ? "bg-saffron-500 text-ink-900" : "bg-ink-900 text-saffron-400")}>
+                          <Icon className="size-5" aria-hidden="true" />
+                        </span>
+                        <input id={`sm-${m}`} type="radio" value={m} className="size-4.5 accent-ink-900" {...register("supplyModel")} />
+                      </span>
+                      <span className="font-bold text-ink-900">{t(`rfq.supplyModels.${m}`)}</span>
+                      <span className="text-xs text-muted">{t(`rfq.supplyModelBodies.${m}`)}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </Fieldset>
+            <ContactFields register={register} errors={errors} idPrefix="rfq" />
+            <FormSection title={t("rfq.notes")}>
+              <Field id="rfq-notes" label={<span className="sr-only">{t("rfq.notes")}</span>} optional>
+                <Textarea id="rfq-notes" rows={4} {...register("notes")} />
+              </Field>
+            </FormSection>
+            <div className="flex flex-col gap-5 border-t border-sand-200 pt-6">
+              <UploadField id="rfq-files" files={files} onChange={setFiles} />
+              <TurnstileSlot />
+              <ConsentField register={register} errors={errors} id="rfq-consent" />
+              <div>
+                <SubmitButton pending={formState.isSubmitting} label={t("rfq.submit")} />
+              </div>
+            </div>
+          </form>
+
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-40 lg:self-start">
+            <div className="rounded-[1.75rem] border border-sand-200 bg-white p-6 shadow-card">
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-bold">{t("rfq.summary")}</h2>
+                <Link to={PATHS.rfq} className="inline-flex items-center gap-1 text-xs font-semibold text-saffron-700 hover:underline">
+                  <Pencil className="size-3.5" aria-hidden="true" /> {t("rfq.editBasket")}
+                </Link>
+              </div>
+              <ul className="mt-4 flex flex-col divide-y divide-sand-200">
+                {resolved.map((r) => (
+                  <li key={r.line.productId} className="flex items-start justify-between gap-3 py-3 text-sm">
+                    <span className="flex flex-col">
+                      <span className="font-medium text-ink-900">{r.product?.name}</span>
+                      <span className="font-mono text-xs text-muted">
+                        {r.line.sku} × {r.line.qty.toLocaleString("en-US")}
+                      </span>
+                    </span>
+                    <span className="shrink-0 font-semibold text-ink-900">
+                      {r.totalMinor !== null && r.product ? formatMoney(r.totalMinor, r.product.currency) : t("catalogue.priceOnRequest")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 flex items-baseline justify-between border-t border-sand-200 pt-3">
+                <span className="text-sm text-muted">{t("rfq.subtotal")}</span>
+                <span className="font-display text-xl font-extrabold">{currency ? formatMoney(subtotal, currency) : "—"}</span>
+              </p>
+            </div>
+            <Disclaimer>{t("disclaimer.indicativePrice")}</Disclaimer>
+          </aside>
+        </div>
+      </Section>
+    </>
+  );
+}

@@ -1,0 +1,83 @@
+# DECISIONS — Architecture Decision Records (ADR)
+
+> Record every significant decision: what, why, alternatives. Claude Code adds an entry before changing stack or design rules.
+
+## ADR-001 — Express + React + MongoDB + Redis + Docker (owner decision)
+- **Status:** Accepted (decided by project owner, 21 Nov 2026). Replaces the earlier proposal of Next.js + Payload CMS + PostgreSQL.
+- **Decision:** Node.js + Express 5 API, React frontends (`web` with React Router framework mode for SSR, `admin` as a Vite SPA), MongoDB via Mongoose, Redis (sessions, cache, rate limiting, BullMQ queues), everything containerised with Docker. TypeScript throughout, pnpm workspaces monorepo with a shared zod package.
+- **Consequences:**
+  - No ready-made CMS or admin. We build the admin dashboard, content editing, auth and RBAC ourselves (extra Phase 0 tasks T0.04, T0.05, T0.14). The shared table/form components keep that manageable.
+  - MongoDB must run as a **replica set** so the ledger and payments can use multi-document transactions.
+  - Integrity rules a SQL database would enforce (unique numbers, append-only ledger, references) are enforced by unique indexes, Mongoose hooks, transactions and tests.
+  - The public site uses SSR so the SEO requirement (TECH-01) is still met with React.
+
+## ADR-002 — Money as integer minor units
+- **Status:** Accepted
+- **Decision:** Store all amounts as integers (fils/halalas) + ISO currency. No floats.
+
+## ADR-003 — Provider adapters for all third parties
+- **Status:** Accepted
+- **Decision:** Payments, email, WhatsApp, CRM, AI behind interfaces with mock implementations, because gateway/CRM are undecided (PDF §16).
+
+## ADR-004 — AI answers through database tools only
+- **Status:** Accepted
+- **Decision:** The assistant never receives free-form knowledge; it calls tools that return only published, effective FAQ/rate data (PDF §11).
+
+## ADR-005 — Append-only, per-currency ledger
+- **Status:** Accepted
+- **Decision:** Ledger entries are immutable (Mongoose hooks block update/delete, no update/delete routes); corrections via adjustment entries; balances per customer per currency via aggregation.
+
+## ADR-006 — SSR for the public React site
+- **Status:** Accepted
+- **Decision:** `apps/web` uses React Router in framework mode with server rendering / pre-rendering for public pages. The customer portal can render on the client.
+- **Why:** A client-only React SPA gets indexed poorly and loads slower on mobile. Marketing pages need SEO (PDF §13).
+- **Alternative:** Vite SPA + pre-render plugin (simpler, weaker for dynamic product pages).
+
+## ADR-007 — Sessions in Redis instead of JWT
+- **Status:** Accepted
+- **Decision:** httpOnly session cookies stored in Redis (connect-redis), separate cookies for admins and customers, CSRF protection.
+- **Why:** Sessions can be revoked instantly (staff leaving, suspicious login), nothing sensitive is held in browser storage, and the setup is simpler to secure than refresh-token rotation.
+
+## ADR-008 — Background jobs with BullMQ
+- **Status:** Accepted
+- **Decision:** Emails, WhatsApp, PDFs, CRM sync, notifications and payment-webhook processing run as BullMQ jobs in a separate `worker` container.
+- **Why:** Fast API responses, automatic retries, and a crash doesn't lose work.
+
+## ADR-009 — Data and settings conventions (doc consistency pass)
+- **Status:** Accepted (21 Nov 2026, before T0.01)
+- **Decision:**
+  - MongoDB collection names are the kebab-case names in `03-DATA-MODEL.md`, set explicitly with the schema `collection` option (no Mongoose auto-pluralisation).
+  - The `settings` collection is the runtime source of truth for feature flags; env vars like `CUSTOMER_PORTAL_ENABLED` only seed the initial value.
+  - A payment amount/currency mismatch sets a separate `flagged` boolean (plus `flagReason`) and blocks invoice/ledger posting until accounts review; payment statuses stay exactly Pending, Paid, Failed, Refunded.
+  - `payment-links` carry a random unique `token` used in the pay URL.
+  - Tests live next to the code (`*.test.ts`); `apps/api/tests/` holds shared helpers and cross-module integration/access suites; `tests/e2e` and `tests/ai-evals` stay at the repo root.
+  - Docker images use the latest stable major version, pinned to that major in compose (not hard-coded to v7).
+- **Why:** The docs contradicted each other on these points; settling them before Phase 0 avoids rework.
+
+## ADR-010 — Stack finalised and versions locked
+- **Status:** Accepted (21 Nov 2026, before T0.01). Full table: `02-ARCHITECTURE.md` §1a.
+- **Decision:** Node 26 LTS · pnpm 12 · TypeScript 6.0 · ESM · Express 5 · Mongoose 9 / MongoDB 9.0 · Redis 8 · BullMQ 6 · zod 4 · React 19 · React Router 8 · Vite 8 · Tailwind 4 · Vitest 5 · Playwright · Caddy 2. Caret-pinned on these majors, with the lockfile committed.
+- **Choices this settles:**
+  - **TypeScript 6, not 7:** typescript-eslint 8 supports only TypeScript `<6.1`. Revisit when it supports 7.
+  - **RustFS replaces MinIO for dev S3:** MinIO no longer publishes Docker images. RustFS is S3-compatible on the same ports (9000/9001). Production still uses R2/S3 through the storage adapter, so this is dev-only.
+  - **No express-mongo-sanitize:** it rewrites `req.query`, which is read-only in Express 5, and is barely maintained. Instead: Mongoose `sanitizeFilter` + `strictQuery`, zod-parsed input only, and a `rejectOperatorKeys` middleware.
+  - **CSRF with csrf-sync** (session-based synchronizer token), because csurf is deprecated.
+  - **Redis clients:** node-redis for sessions, cache and rate limits (connect-redis 11 requires it); ioredis only inside BullMQ.
+  - **Email:** SMTP/nodemailer → Mailpit in dev; Resend in staging/production (SMTP adapter stays available).
+  - **Tests:** Testcontainers (Mongo replica set + Redis) for API integration tests; GitHub Actions for CI (assumes a GitHub repo).
+  - **Reverse proxy:** Caddy 2 (Nginx dropped).
+  - **Docker base image:** `node:26-slim` (Debian) for native modules. pnpm is installed with npm, because Node 26 doesn't ship corepack.
+- **Alternatives considered:** TS 7 with linting that skips type information (loses safety checks); SeaweedFS or Garage instead of RustFS (no MinIO-style console); Node 24 LTS (older, support ends Apr 2028).
+
+## ADR-011 — Public website frontend built before the API (owner request)
+- **Status:** Accepted (21 Nov 2026).
+- **Decision:** Build `apps/web` first with a mock data layer, so the owner can review the design and flows early. Each roadmap task still has to be finished on the backend side before it's ticked.
+- **Details:**
+  - Theme: ink navy `#0B1F3A`, saffron `#D4A24C`, sand `#FAF7F2`; Plus Jakarta Sans (headings) + Inter (body), self-hosted via @fontsource. Placeholder brand until Q-12.
+  - Market selection is an httpOnly cookie read by the root loader, so catalogue filtering happens on the server (SSR, CAT-01).
+  - RFQ basket in localStorage, one basket per market, until T2.05.
+  - Form submissions are mocked (`app/lib/submit.ts`) and clearly labelled as preview; nothing is sent.
+  - Chat widget gives no answers until the assistant API and its database tools exist (AI-06); it offers WhatsApp handoff and a lead form.
+  - JSON-LD goes through the route `meta` export (`script:ld+json`).
+- **Consequence:** Phase 0 tasks T0.01/T0.02/T0.06 are partly done (web only); api and admin are still to scaffold.
+

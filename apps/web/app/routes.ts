@@ -1,0 +1,25 @@
+import { type RouteConfig, index, route } from "@react-router/dev/routes";
+
+export default [
+  index("routes/home.tsx"),
+  route("about-us", "routes/about.tsx"),
+  route("wholesale-products", "routes/catalogue.tsx"),
+  route("wholesale-products/:slug", "routes/product.tsx"),
+  route("amazon-fba", "routes/service.tsx", { id: "service-amazon-fba" }),
+  route("noon-fbn", "routes/service.tsx", { id: "service-noon-fbn" }),
+  route("china-sourcing-logistics", "routes/service.tsx", { id: "service-china" }),
+  route("3pl", "routes/service.tsx", { id: "service-3pl" }),
+  route("virtual-assistant", "routes/service.tsx", { id: "service-va" }),
+  route("amazon-private-label", "routes/service.tsx", { id: "service-amazon-pl" }),
+  route("noon-private-label-brand-support", "routes/service.tsx", { id: "service-noon-pl" }),
+  route("contact", "routes/contact.tsx"),
+  route("rfq", "routes/rfq.tsx"),
+  route("rfq/submit", "routes/rfq-submit.tsx"),
+  route("rfq/confirmation", "routes/rfq-confirmation.tsx"),
+  route("enquiry-received", "routes/enquiry-received.tsx"),
+  route("legal/:page", "routes/legal.tsx"),
+  route("set-country", "routes/set-country.ts"),
+  route("robots.txt", "routes/robots.ts"),
+  route("sitemap.xml", "routes/sitemap.ts"),
+  route("*", "routes/not-found.tsx"),
+] satisfies RouteConfig;
