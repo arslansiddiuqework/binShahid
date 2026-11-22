@@ -47,7 +47,7 @@ export function mediaRoutes(service: MediaService) {
   });
 
   router.delete("/media/:id", editors, validate({ params: idParams }), async (req, res) => {
-    await service.remove((req.validated.params as { id: string }).id);
+    await service.remove((req.validated.params as { id: string }).id, req.session.adminId);
     res.status(204).end();
   });
   return router;

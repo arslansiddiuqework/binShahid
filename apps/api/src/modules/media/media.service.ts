@@ -4,6 +4,7 @@ import type { StorageProvider } from "../../adapters/storage/types.ts";
 import { badRequest, notFound } from "../../lib/errors.ts";
 import { MediaModel } from "./media.model.ts";
 import { matchesDeclaredType } from "./file-signature.ts";
+import { recordAudit } from "../audit/audit.service.ts";
 
 export interface UploadInput {
   buffer: Buffer;
@@ -26,6 +27,7 @@ export function createMediaService(storage: StorageProvider) {
       await storage.put(storageKey, buffer, declaredType);
       const safeName = originalName.replace(/[^\w.\- ]+/g, "_").slice(0, 200) || `file.${ext}`;
       const doc = await MediaModel.create({ storageKey, filename: safeName, contentType: declaredType, size: buffer.length, alt, uploadedBy: adminId });
+      await recordAudit({ actor: adminId, entity: "media", entityId: String(doc._id), action: "create", diff: { filename: safeName, contentType: declaredType } });
       return doc.toJSON();
     },
 
@@ -39,11 +41,12 @@ export function createMediaService(storage: StorageProvider) {
       return storage.getSignedUrl(doc.storageKey, 300);
     },
 
-    async remove(id: string) {
+    async remove(id: string, adminId?: string) {
       const doc = await MediaModel.findById(id);
       if (!doc) throw notFound("Media not found");
       await storage.delete(doc.storageKey);
       await doc.deleteOne();
+      await recordAudit({ actor: adminId, entity: "media", entityId: id, action: "delete", diff: { filename: doc.filename } });
     },
   };
 }

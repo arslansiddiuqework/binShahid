@@ -106,7 +106,7 @@ export function adminSubmissionRoutes(s: Pick<Services, "enquiries" | "rfqs" | "
     res.json(await s.leads.list(req.validated.query as z.infer<typeof leadListQuerySchema>));
   });
   router.patch("/leads/:id/status", requireRole("sales"), validate({ params: idParamsSchema, body: leadStatusUpdateSchema }), async (req, res) => {
-    res.json(await s.leads.setStatus((req.validated.params as { id: string }).id, (req.validated.body as { status: LeadStatus }).status));
+    res.json(await s.leads.setStatus((req.validated.params as { id: string }).id, (req.validated.body as { status: LeadStatus }).status, adminId(req)));
   });
   return router;
 }

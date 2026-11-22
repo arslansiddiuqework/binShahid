@@ -12,6 +12,7 @@ import { listFilter, listSort } from "../common/listing.ts";
 import { teamRecipients } from "../common/recipients.ts";
 import type { SettingsService } from "../settings/settings.service.ts";
 import { ServiceRequestModel } from "./service-request.model.ts";
+import { recordAudit } from "../audit/audit.service.ts";
 
 export interface ServiceRequestDeps {
   storage: StorageProvider;
@@ -71,6 +72,7 @@ export function createServiceRequestsService({ storage, notifier, settings, cata
       const doc = await ServiceRequestModel.findById(id);
       if (!doc) throw notFound("Enquiry not found");
       if (doc.status !== status) {
+        await recordAudit({ actor: adminId, entity: "service-request", entityId: doc.reference, action: "status_change", diff: { status: { from: doc.status, to: status } } });
         doc.status = status;
         doc.statusHistory.push({ status, at: new Date(), by: adminId });
         await doc.save();

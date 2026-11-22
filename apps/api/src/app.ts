@@ -13,6 +13,7 @@ import { adminSession } from "./middleware/session.ts";
 import { createMockAdapters, type Adapters } from "./adapters/index.ts";
 import { noCache, type Cache } from "./lib/cache.ts";
 import { adminsRoutes } from "./modules/admins/admins.routes.ts";
+import { auditRoutes } from "./modules/audit/audit.routes.ts";
 import { createMediaService } from "./modules/media/media.service.ts";
 import { createMemoryNotifier, type Notifier } from "./lib/notify.ts";
 import { catalogueRoutes } from "./modules/catalogue/catalogue.routes.ts";
@@ -111,6 +112,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   admin.use(mediaRoutes(mediaService));
   admin.use(adminSubmissionRoutes({ enquiries, rfqs, leads }));
   admin.use(catalogueAdminRoutes(catalogue));
+  admin.use(auditRoutes());
   v1.use("/admin", admin);
 
   // /v1/public/*: no session; read-only published data.

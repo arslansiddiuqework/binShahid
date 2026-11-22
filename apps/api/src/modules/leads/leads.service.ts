@@ -9,6 +9,7 @@ import { listFilter, listSort } from "../common/listing.ts";
 import { teamRecipients } from "../common/recipients.ts";
 import type { SettingsService } from "../settings/settings.service.ts";
 import { LeadModel } from "./lead.model.ts";
+import { recordAudit } from "../audit/audit.service.ts";
 
 /** Leads from the chat widget (AI-07, AI-08); routed to the team by email and CRM (if chosen, Q-06). */
 export function createLeadsService({ notifier, settings, crm, fallbackRecipients }: { notifier: Notifier; settings: SettingsService; crm: CrmProvider; fallbackRecipients: string[] }) {
@@ -28,9 +29,12 @@ export function createLeadsService({ notifier, settings, crm, fallbackRecipients
       return pageOf(items.map((d) => d.toJSON()), total, q);
     },
 
-    async setStatus(id: string, status: LeadStatus) {
+    async setStatus(id: string, status: LeadStatus, adminId?: string) {
+      const before = await LeadModel.findById(id);
+      if (!before) throw notFound("Lead not found");
       const doc = await LeadModel.findByIdAndUpdate(id, { status }, { returnDocument: "after" });
       if (!doc) throw notFound("Lead not found");
+      if (before.status !== status) await recordAudit({ actor: adminId, entity: "lead", entityId: id, action: "status_change", diff: { status: { from: before.status, to: status } } });
       return doc.toJSON();
     },
   };

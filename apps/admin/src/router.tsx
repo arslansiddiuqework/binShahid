@@ -4,6 +4,7 @@ import type { AdminRole } from "@binshahid/shared/enums";
 import { AppShell } from "./components/layout/app-shell";
 import { hasRole, useMe } from "./lib/auth";
 import { AdminsPage } from "./pages/admins";
+import { AuditPage } from "./pages/audit";
 import { DashboardPage } from "./pages/dashboard";
 import { EnquiriesPage, EnquiryDetailPage } from "./pages/enquiries";
 import { LeadsPage } from "./pages/leads";
@@ -37,6 +38,7 @@ export const router = createBrowserRouter([
       { path: "settings", element: <RoleGate roles={["content_editor", "sales", "accounts", "operations"]}><SettingsPage /></RoleGate> },
       { path: "media", element: <RoleGate roles={["content_editor"]}><MediaPage /></RoleGate> },
       { path: "admins", element: <RoleGate roles={["super_admin"]}><AdminsPage /></RoleGate> },
+      { path: "audit", element: <RoleGate roles={["super_admin"]}><AuditPage /></RoleGate> },
       { path: "security", element: <SecurityPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],

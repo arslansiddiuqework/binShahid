@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { ClipboardList, Image, Inbox, LayoutDashboard, MessagesSquare, Package, Settings, ShieldCheck, Users } from "lucide-react";
+import { ClipboardList, History, Image, Inbox, LayoutDashboard, MessagesSquare, Package, Settings, ShieldCheck, Users } from "lucide-react";
 import type { AdminRole } from "@binshahid/shared/enums";
 
 export interface NavItem {
@@ -20,5 +20,6 @@ export const NAV: NavItem[] = [
   { to: "/settings", key: "settings", icon: Settings, roles: ["content_editor", "sales", "accounts", "operations"] },
   { to: "/media", key: "media", icon: Image, roles: ["content_editor"] },
   { to: "/admins", key: "admins", icon: Users, roles: ["super_admin"] },
+  { to: "/audit", key: "audit", icon: History, roles: ["super_admin"] },
   { to: "/security", key: "security", icon: ShieldCheck, roles: [] },
 ];

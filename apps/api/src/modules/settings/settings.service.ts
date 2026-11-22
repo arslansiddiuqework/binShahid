@@ -1,6 +1,7 @@
 import { SETTINGS_KEYS, SETTINGS_SCHEMAS, type SettingsKey, type SettingsValue } from "@binshahid/shared/schemas";
 import { cacheKey, type Cache } from "../../lib/cache.ts";
 import { SettingsModel } from "./settings.model.ts";
+import { changedFields, recordAudit } from "../audit/audit.service.ts";
 
 const TTL_SECONDS = 300;
 const key = (k: SettingsKey) => cacheKey("settings", k);
@@ -32,7 +33,9 @@ export function createSettingsService(cache: Cache, defaults: { [K in SettingsKe
 
     async set<K extends SettingsKey>(k: K, value: unknown, actorId: string): Promise<SettingsValue<K>> {
       const parsed = SETTINGS_SCHEMAS[k].parse(value) as SettingsValue<K>;
+      const before = await SettingsModel.findOne({ key: k }).lean();
       await SettingsModel.updateOne({ key: k }, { $set: { value: parsed, updatedBy: actorId } }, { upsert: true });
+      await recordAudit({ actor: actorId, entity: "settings", entityId: k, action: "update", diff: changedFields(before?.value as Record<string, unknown>, parsed as Record<string, unknown>) });
       await cache.invalidate(key(k));
       return parsed;
     },

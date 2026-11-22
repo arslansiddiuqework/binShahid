@@ -13,6 +13,7 @@ import { listFilter, listSort } from "../common/listing.ts";
 import { teamRecipients } from "../common/recipients.ts";
 import type { SettingsService } from "../settings/settings.service.ts";
 import { RfqModel } from "./rfq.model.ts";
+import { recordAudit } from "../audit/audit.service.ts";
 
 export interface RfqDeps {
   storage: StorageProvider;
@@ -98,6 +99,7 @@ export function createRfqsService({ storage, notifier, settings, catalogue, fall
       const doc = await RfqModel.findById(id);
       if (!doc) throw notFound("RFQ not found");
       if (doc.status !== status) {
+        await recordAudit({ actor: adminId, entity: "rfq", entityId: doc.reference, action: "status_change", diff: { status: { from: doc.status, to: status } } });
         doc.status = status;
         doc.statusHistory.push({ status, at: new Date(), by: adminId });
         await doc.save();
