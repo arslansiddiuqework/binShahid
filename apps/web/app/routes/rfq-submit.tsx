@@ -10,7 +10,7 @@ import { formatMoney } from "@binshahid/shared/money";
 import { rfqSubmitSchema } from "@binshahid/shared/schemas";
 import type { Route } from "./+types/rfq-submit";
 import i18n from "~/i18n";
-import { ConsentField, ContactFields, errorAt, FormErrorSummary, FormSection, SubmitButton, TurnstileSlot, UploadField } from "~/components/forms/form-kit";
+import { ConsentField, ContactFields, errorAt, FormErrorSummary, FormSection, SubmitButton, SubmitError, TurnstileSlot, UploadField } from "~/components/forms/form-kit";
 import { CountryGate } from "~/components/sections/catalogue-bits";
 import { Disclaimer, PageHero, Section } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
@@ -20,7 +20,8 @@ import { cn } from "~/lib/cn";
 import { loadRfqData } from "~/lib/rfq.server";
 import { pageMeta } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
-import { submitForm } from "~/lib/submit";
+import { submitRfq, SubmissionError } from "~/lib/submit";
+import { useRootData } from "~/lib/root-data";
 import { resolveLines } from "~/lib/rfq-lines";
 
 export function loader({ request }: Route.LoaderArgs) {
@@ -39,6 +40,10 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
   const basket = useBasket();
   const navigate = useNavigate();
   const [files, setFiles] = useState<File[]>([]);
+  const [token, setToken] = useState<string>();
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [lineErrors, setLineErrors] = useState<Record<string, string>>({});
+  const { config } = useRootData();
   const resolved = resolveLines(basket.lines, products);
   const invalid = resolved.some((r) => r.error);
   const currency = products[0]?.currency;
@@ -95,11 +100,18 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
             noValidate
             className="flex flex-col gap-8 rounded-[1.75rem] border border-sand-200 bg-white p-5 shadow-card sm:p-8"
             onSubmit={handleSubmit(async (v) => {
-              const result = await submitForm("rfq", v.country, { ...v, fileCount: files.length });
-              basket.clear();
-              const params = new URLSearchParams({ ref: result.reference });
-              if (result.preview) params.set("preview", "1");
-              await navigate(`${PATHS.rfqConfirmation}?${params.toString()}`);
+              setSubmitError(null);
+              setLineErrors({});
+              try {
+                const result = await submitRfq(config.apiUrl, v, files, token);
+                basket.clear();
+                await navigate(`${PATHS.rfqConfirmation}?${new URLSearchParams({ ref: result.reference })}`);
+              } catch (err) {
+                const e = err instanceof SubmissionError ? err : new SubmissionError("errors.submit");
+                // Server-side MOQ/availability problems are shown next to each product (CAT-04).
+                setLineErrors(Object.fromEntries(e.details.filter((d) => d.productId).map((d) => [d.productId as string, d.message ?? ""])));
+                setSubmitError(e.details.length ? "errors.basketChanged" : e.key);
+              }
             })}
           >
             <FormErrorSummary show={formState.submitCount > 0 && Object.keys(errors).length > 0} />
@@ -140,8 +152,9 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
             </FormSection>
             <div className="flex flex-col gap-5 border-t border-sand-200 pt-6">
               <UploadField id="rfq-files" files={files} onChange={setFiles} />
-              <TurnstileSlot />
+              <TurnstileSlot onToken={setToken} />
               <ConsentField register={register} errors={errors} id="rfq-consent" />
+              <SubmitError error={submitError} />
               <div>
                 <SubmitButton pending={formState.isSubmitting} label={t("rfq.submit")} />
               </div>
@@ -164,6 +177,11 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                       <span className="font-mono text-xs text-muted-foreground">
                         {r.line.sku} × {r.line.qty.toLocaleString("en-US")}
                       </span>
+                      {lineErrors[r.line.productId] && (
+                        <span role="alert" className="text-xs font-medium text-red-600">
+                          {lineErrors[r.line.productId]}
+                        </span>
+                      )}
                     </span>
                     <span className="shrink-0 font-semibold text-ink-900">
                       {r.totalMinor !== null && r.product ? formatMoney(r.totalMinor, r.product.currency) : t("catalogue.priceOnRequest")}

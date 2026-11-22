@@ -5,6 +5,10 @@ import { AppShell } from "./components/layout/app-shell";
 import { hasRole, useMe } from "./lib/auth";
 import { AdminsPage } from "./pages/admins";
 import { DashboardPage } from "./pages/dashboard";
+import { EnquiriesPage, EnquiryDetailPage } from "./pages/enquiries";
+import { LeadsPage } from "./pages/leads";
+import { ProductsPage } from "./pages/products";
+import { RfqDetailPage, RfqsPage } from "./pages/rfqs";
 import { LoginPage } from "./pages/login";
 import { MediaPage } from "./pages/media";
 import { NotFoundPage } from "./pages/not-found";
@@ -24,6 +28,12 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     children: [
       { index: true, element: <DashboardPage /> },
+      { path: "rfqs", element: <RoleGate roles={["sales", "operations"]}><RfqsPage /></RoleGate> },
+      { path: "rfqs/:id", element: <RoleGate roles={["sales", "operations"]}><RfqDetailPage /></RoleGate> },
+      { path: "enquiries", element: <RoleGate roles={["sales", "operations"]}><EnquiriesPage /></RoleGate> },
+      { path: "enquiries/:id", element: <RoleGate roles={["sales", "operations"]}><EnquiryDetailPage /></RoleGate> },
+      { path: "leads", element: <RoleGate roles={["sales"]}><LeadsPage /></RoleGate> },
+      { path: "products", element: <RoleGate roles={["content_editor", "sales", "operations"]}><ProductsPage /></RoleGate> },
       { path: "settings", element: <RoleGate roles={["content_editor", "sales", "accounts", "operations"]}><SettingsPage /></RoleGate> },
       { path: "media", element: <RoleGate roles={["content_editor"]}><MediaPage /></RoleGate> },
       { path: "admins", element: <RoleGate roles={["super_admin"]}><AdminsPage /></RoleGate> },

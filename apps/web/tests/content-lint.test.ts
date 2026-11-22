@@ -2,7 +2,6 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../app/i18n/en.json";
-import { PRODUCTS, CATEGORIES } from "../app/lib/catalogue.server";
 
 /** Flatten every string in the i18n file. */
 function strings(value: unknown, path = ""): { path: string; text: string }[] {
@@ -15,10 +14,8 @@ function strings(value: unknown, path = ""): { path: string; text: string }[] {
 }
 
 const uiStrings = strings(en);
-const seedStrings = [
-  ...PRODUCTS.flatMap((p) => [p.name, p.description, ...p.specifications.map((s) => s.value)]),
-  ...CATEGORIES.map((c) => c.name),
-].map((text) => ({ path: "seed", text }));
+// Seed/catalogue data now lives in the API (apps/api/src/seed) and is checked by its own test.
+const seedStrings: { path: string; text: string }[] = [];
 
 // "guarantee" may appear only in sentences that say we do NOT guarantee (C-08).
 const ALLOWED_GUARANTEE = /\b(do not|don't|cannot|can't|never|no) guarantee/i;
@@ -42,11 +39,6 @@ describe("content rules (T0.08, docs/07-CONTENT-RULES.md)", () => {
     const gated = /^services\.china\.(customs|insurance|doorToDoor|quoteLineInsurance|quoteLineFinalDelivery)|^forms\.insuranceRequested/;
     const hits = uiStrings.filter((s) => /customs brokerage|customs clearance|door-to-door|insurance/i.test(s.text) && !gated.test(s.path));
     expect(hits).toEqual([]);
-  });
-
-  it("marks every seed product and category as [PLACEHOLDER] (C-13)", () => {
-    for (const p of PRODUCTS) expect(p.name.startsWith("[PLACEHOLDER]")).toBe(true);
-    for (const c of CATEGORIES) expect(c.name.startsWith("[PLACEHOLDER]")).toBe(true);
   });
 
   it("keeps the main navigation labels exactly as PAGE-06", () => {

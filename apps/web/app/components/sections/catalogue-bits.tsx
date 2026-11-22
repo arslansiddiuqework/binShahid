@@ -4,7 +4,7 @@ import { ArrowRight, Coins } from "lucide-react";
 import { COUNTRIES, COUNTRY_CURRENCY, type StockStatus } from "@binshahid/shared/enums";
 import { formatMoney } from "@binshahid/shared/money";
 import { ProductImage } from "~/components/art/product-image";
-import { Flag, useSetCountry } from "~/components/layout/country-selector";
+import { CountryForm, Flag } from "~/components/layout/country-selector";
 import { Badge } from "~/components/ui/badge";
 import type { PublicProduct } from "~/lib/catalogue";
 import { PATHS } from "~/lib/site";
@@ -68,7 +68,6 @@ export function ProductCard({ product }: { product: PublicProduct }) {
 /** Market gate shown before browsing (CAT-01). */
 export function CountryGate() {
   const { t } = useTranslation();
-  const { setCountry, pending } = useSetCountry();
   return (
     <div className="mx-auto max-w-3xl rounded-[2rem] border border-sand-200 bg-white p-6 text-center shadow-lift sm:p-10">
       <div className="flex justify-center">
@@ -78,11 +77,9 @@ export function CountryGate() {
       <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{t("country.gateBody")}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {COUNTRIES.map((c) => (
-          <button
+          <CountryForm
             key={c}
-            type="button"
-            disabled={pending}
-            onClick={() => setCountry(c)}
+            country={c}
             className="group flex flex-col items-center gap-3 rounded-card border-2 border-sand-200 bg-sand-50 p-6 transition hover:-translate-y-1 hover:border-saffron-500 hover:bg-saffron-50 hover:shadow-lift disabled:opacity-60"
           >
             <Flag country={c} className="h-9 w-14 rounded-md" />
@@ -93,7 +90,7 @@ export function CountryGate() {
             <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-saffron-500 group-hover:text-ink-900">
               {t("country.pick", { country: t(`country.${c}`) })}
             </span>
-          </button>
+          </CountryForm>
         ))}
       </div>
     </div>

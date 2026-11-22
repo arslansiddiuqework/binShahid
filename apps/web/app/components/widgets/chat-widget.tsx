@@ -13,7 +13,7 @@ import { aria, errorAt } from "~/components/forms/form-kit";
 import { cn } from "~/lib/cn";
 import { PATHS } from "~/lib/site";
 import { useRootData } from "~/lib/root-data";
-import { submitForm } from "~/lib/submit";
+import { submitLead, SubmissionError } from "~/lib/submit";
 import { whatsappHref } from "~/lib/whatsapp";
 
 type View = "home" | "form" | "sent";
@@ -28,7 +28,7 @@ export function ChatWidget() {
   const { config, country } = useRootData();
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>("home");
-  const [preview, setPreview] = useState(false);
+  const [leadError, setLeadError] = useState<string | null>(null);
   const wa = whatsappHref(config.whatsappNumber);
   const waExternal = config.whatsappNumber.length > 0;
 
@@ -102,10 +102,14 @@ export function ChatWidget() {
                 noValidate
                 className="flex flex-col gap-3"
                 onSubmit={handleSubmit(async (v) => {
-                  const result = await submitForm("lead", v.country, v);
-                  setPreview(result.preview);
-                  reset();
-                  setView("sent");
+                  setLeadError(null);
+                  try {
+                    await submitLead(config.apiUrl, v);
+                    reset();
+                    setView("sent");
+                  } catch (err) {
+                    setLeadError(err instanceof SubmissionError ? err.key : "errors.submit");
+                  }
                 })}
               >
                 <button type="button" onClick={() => setView("home")} className="inline-flex w-fit items-center gap-1 text-xs font-medium text-muted-foreground hover:text-ink-900">
@@ -162,6 +166,11 @@ export function ChatWidget() {
                     {t(errorAt(errors, "consent") ?? "")}
                   </p>
                 )}
+                {leadError && (
+                  <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                    {t(leadError)}
+                  </p>
+                )}
                 <Button type="submit" variant="navy" disabled={isSubmitting}>
                   {isSubmitting ? t("forms.submitting") : t("chat.submit")}
                 </Button>
@@ -172,7 +181,6 @@ export function ChatWidget() {
               <div className="flex flex-col items-center gap-3 py-6 text-center">
                 <CheckCircle2 className="size-10 text-teal-600" aria-hidden="true" />
                 <p className="font-display font-bold text-ink-900">{t("chat.sent")}</p>
-                {preview && <p className="rounded-xl bg-saffron-100 px-3 py-2 text-xs text-saffron-700">{t("chat.sentPreview")}</p>}
                 <Button variant="outline" size="sm" onClick={() => setView("home")}>
                   {t("chat.back")}
                 </Button>

@@ -5,7 +5,7 @@ test.beforeEach(async ({ context, baseURL }) => {
 });
 
 /** Browse → market gate → product (MOQ) → RFQ basket → submit (CAT-01, CAT-03..07, CAT-09). */
-test("wholesale RFQ flow with MOQ validation", async ({ page }) => {
+test("wholesale RFQ flow with MOQ validation (submits to the API)", async ({ page }) => {
   await page.goto("/wholesale-products");
   await expect(page.getByRole("heading", { name: "Which market are you buying for?" })).toBeVisible();
   await page.getByRole("button", { name: /Browse for UAE/ }).click();
@@ -41,7 +41,8 @@ test("wholesale RFQ flow with MOQ validation", async ({ page }) => {
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: "Submit RFQ" }).click();
 
-  await expect(page).toHaveURL(/\/rfq\/confirmation\?ref=PREVIEW-RFQ-AE-/);
+  // Real reference from the API (e.g. RFQ-AE-2026-000001).
+  await expect(page).toHaveURL(/\/rfq\/confirmation\?ref=RFQ-AE-\d{4}-\d{6}/);
   await expect(page.getByRole("heading", { name: "Your RFQ has been submitted" })).toBeVisible();
   await expect(page.getByText("Status: New")).toBeVisible();
 });
@@ -50,4 +51,19 @@ test("customs, insurance and door-to-door are hidden while their flags are off (
   await page.goto("/china-sourcing-logistics");
   await expect(page.getByText(/customs brokerage|door-to-door|cargo insurance/i)).toHaveCount(0);
   await expect(page.getByLabel(/insurance/i)).toHaveCount(0);
+});
+
+/** Service enquiry end to end: form → API → confirmation with a real reference (T1.07). */
+test("general enquiry is saved with a reference", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByLabel("Full name").fill("E2E Buyer");
+  await page.getByLabel("Company name").fill("E2E Trading LLC");
+  await page.getByLabel("Business email").fill("e2e@example.com");
+  await page.getByLabel("Country", { exact: true }).selectOption("SA");
+  await page.getByLabel("Phone", { exact: true }).fill("+966 50 000 0000");
+  await page.getByLabel("How can we help?").fill("Please quote 3PL storage for 20 pallets per month.");
+  await page.getByRole("checkbox", { name: /I agree/ }).check();
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page).toHaveURL(/\/enquiry-received\?ref=SR-SA-\d{4}-\d{6}/);
+  await expect(page.getByRole("heading", { name: "We've received your enquiry" })).toBeVisible();
 });

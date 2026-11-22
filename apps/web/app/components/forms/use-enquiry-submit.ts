@@ -1,25 +1,29 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import type { Country } from "@binshahid/shared/enums";
+import type { ServiceFormType } from "@binshahid/shared/enums";
+import { useRootData } from "~/lib/root-data";
 import { PATHS } from "~/lib/site";
-import { submitForm, type SubmissionKind } from "~/lib/submit";
+import { submitEnquiry, SubmissionError } from "~/lib/submit";
 
-/** Submits a validated form and moves to the confirmation page with the reference. */
-export function useEnquirySubmit(kind: SubmissionKind = "enquiry") {
+/** Sends a validated enquiry to the API and moves to the confirmation page with its reference. */
+export function useEnquirySubmit(type: ServiceFormType) {
   const navigate = useNavigate();
+  const { config } = useRootData();
   const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  async function submit(country: Country, payload: unknown, files: File[], service: string) {
+  async function submit(payload: unknown, files: File[], turnstileToken?: string) {
     setPending(true);
+    setError(null);
     try {
-      const result = await submitForm(kind, country, { payload, fileCount: files.length });
-      const params = new URLSearchParams({ ref: result.reference, service });
-      if (result.preview) params.set("preview", "1");
-      await navigate(`${PATHS.enquiryReceived}?${params.toString()}`);
+      const { reference } = await submitEnquiry(config.apiUrl, type, payload, files, turnstileToken);
+      await navigate(`${PATHS.enquiryReceived}?${new URLSearchParams({ ref: reference, service: type })}`);
+    } catch (err) {
+      setError(err instanceof SubmissionError ? err.key : "errors.submit");
     } finally {
       setPending(false);
     }
   }
 
-  return { submit, pending };
+  return { submit, pending, error };
 }

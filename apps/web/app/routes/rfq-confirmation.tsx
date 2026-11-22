@@ -17,7 +17,7 @@ export default function RfqConfirmation() {
   const [params] = useSearchParams();
   return (
     <>
-      <Confirmation title={t("rfq.confirmTitle")} body={t("rfq.confirmBody")} reference={params.get("ref")} preview={params.get("preview") === "1"} status={t("rfq.statusNew")} />
+      <Confirmation title={t("rfq.confirmTitle")} body={t("rfq.confirmBody")} reference={params.get("ref")} status={t("rfq.statusNew")} />
       <div className="container-page -mt-6 pb-16">
         <Disclaimer className="mx-auto max-w-2xl">{t("disclaimer.indicativePrice")}</Disclaimer>
       </div>

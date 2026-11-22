@@ -1,6 +1,7 @@
 import { DropdownMenu as DM } from "radix-ui";
 import { Check, ChevronDown, Globe2 } from "lucide-react";
-import { useFetcher, useLocation } from "react-router";
+import { Form, useFetcher, useLocation, useNavigation } from "react-router";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { COUNTRIES, COUNTRY_CURRENCY, type Country } from "@binshahid/shared/enums";
 import { cn } from "~/lib/cn";
@@ -89,5 +90,23 @@ export function CountrySelector({ tone = "dark" }: { tone?: "dark" | "light" }) 
         </DM.Content>
       </DM.Portal>
     </DM.Root>
+  );
+}
+
+/**
+ * A real POST form to /set-country, so choosing a market works even before JavaScript loads
+ * (progressive enhancement); React Router takes over once the page is hydrated.
+ */
+export function CountryForm({ country, className, children }: { country: Country; className?: string; children: ReactNode }) {
+  const location = useLocation();
+  const navigation = useNavigation();
+  return (
+    <Form method="post" action={PATHS.setCountry} className="contents">
+      <input type="hidden" name="country" value={country} />
+      <input type="hidden" name="redirectTo" value={location.pathname + location.search} />
+      <button type="submit" disabled={navigation.state === "submitting"} className={className}>
+        {children}
+      </button>
+    </Form>
   );
 }

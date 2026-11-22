@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { FieldErrors, FieldValues, UseFormRegister } from "react-hook-form";
@@ -9,6 +9,7 @@ import { Button } from "~/components/ui/button";
 import { Choice, Field, Input, Select } from "~/components/ui/field";
 import { cn } from "~/lib/cn";
 import { PATHS } from "~/lib/site";
+import { useRootData } from "~/lib/root-data";
 
 /** Read a nested RHF error message (an i18n key) by dotted path. */
 export function errorAt(errors: FieldErrors, path: string): string | undefined {
@@ -212,9 +213,31 @@ export function UploadField({ id, files, onChange }: { id: string; files: File[]
   );
 }
 
-/** Slot for Cloudflare Turnstile; the widget loads once TURNSTILE_SITE_KEY is configured (T1.07). */
-export function TurnstileSlot() {
+/**
+ * Cloudflare Turnstile (FORM-01). Renders the widget when TURNSTILE_SITE_KEY is configured and
+ * reports the token; until then it shows a neutral note and the API skips the check.
+ */
+export function TurnstileSlot({ onToken }: { onToken?: (token: string) => void }) {
   const { t } = useTranslation();
+  const { config } = useRootData();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!config.turnstileSiteKey || !ref.current) return;
+    const el = ref.current;
+    const render = () => {
+      const ts = (window as unknown as { turnstile?: { render: (el: HTMLElement, o: Record<string, unknown>) => void } }).turnstile;
+      ts?.render(el, { sitekey: config.turnstileSiteKey, callback: (token: string) => onToken?.(token) });
+    };
+    if ((window as unknown as { turnstile?: unknown }).turnstile) return render();
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = render;
+    document.head.appendChild(script);
+  }, [config.turnstileSiteKey, onToken]);
+
+  if (config.turnstileSiteKey) return <div ref={ref} />;
   return (
     <div className="flex items-center gap-3 rounded-xl border border-sand-200 bg-sand-50 px-3.5 py-2.5 text-xs text-muted-foreground">
       <ShieldCheck className="size-4 shrink-0 text-teal-600" aria-hidden="true" />
@@ -222,6 +245,17 @@ export function TurnstileSlot() {
         <span className="font-semibold text-ink-900">{t("forms.turnstile")}</span> · {t("forms.turnstileHint")}
       </span>
     </div>
+  );
+}
+
+/** Shows a submission error (i18n key) above the submit button. */
+export function SubmitError({ error }: { error: string | null }) {
+  const { t } = useTranslation();
+  if (!error) return null;
+  return (
+    <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+      {t(error)}
+    </p>
   );
 }
 

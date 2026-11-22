@@ -1,24 +1,64 @@
-import type { Country } from "@binshahid/shared/enums";
-
-export type SubmissionKind = "enquiry" | "rfq" | "lead";
+import type { ServiceFormType } from "@binshahid/shared/enums";
 
 export interface SubmissionResult {
   reference: string;
-  preview: boolean;
 }
 
-/**
- * Sends a form to the API. The API doesn't exist yet (frontend-only phase), so this
- * returns a clearly-labelled PREVIEW reference and sends nothing. Replace with a real
- * POST to /v1/public/* in T1.07 / T2.06.
- */
-export async function submitForm(
-  kind: SubmissionKind,
-  country: Country,
-  _payload: unknown,
-): Promise<SubmissionResult> {
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  const prefix = kind === "rfq" ? "RFQ" : kind === "lead" ? "LEAD" : "ENQ";
-  const random = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return { reference: `PREVIEW-${prefix}-${country}-${random}`, preview: true };
+/** A failed submission with an i18n key and optional per-product details (e.g. below MOQ). */
+export class SubmissionError extends Error {
+  constructor(
+    public readonly key: string,
+    public readonly details: { productId?: string; code?: string; message?: string }[] = [],
+  ) {
+    super(key);
+  }
+}
+
+async function post(apiUrl: string, path: string, payload: unknown, files: File[] = [], turnstileToken?: string): Promise<Response> {
+  const data = { ...(payload as object), ...(turnstileToken ? { turnstileToken } : {}) };
+  const init: RequestInit = files.length
+    ? (() => {
+        const body = new FormData();
+        body.set("data", JSON.stringify(data));
+        for (const f of files) body.append("files", f, f.name);
+        return { method: "POST", body };
+      })()
+    : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) };
+  try {
+    return await fetch(`${apiUrl}/v1/public${path}`, init);
+  } catch {
+    throw new SubmissionError("errors.network");
+  }
+}
+
+async function handle(res: Response): Promise<SubmissionResult> {
+  if (res.ok) return (await res.json()) as SubmissionResult;
+  let details: SubmissionError["details"] = [];
+  try {
+    const body = (await res.json()) as { error?: { details?: unknown } };
+    if (Array.isArray(body.error?.details)) details = body.error.details as SubmissionError["details"];
+  } catch {
+    /* not JSON */
+  }
+  if (res.status === 429) throw new SubmissionError("errors.rateLimited");
+  if (res.status === 400) throw new SubmissionError("errors.invalid", details);
+  throw new SubmissionError("errors.submit");
+}
+
+/** POST /v1/public/enquiries — every service form (T1.07). */
+export async function submitEnquiry(apiUrl: string, type: ServiceFormType, payload: unknown, files: File[], turnstileToken?: string) {
+  return handle(await post(apiUrl, "/enquiries", { ...(payload as object), type }, files, turnstileToken));
+}
+
+/** POST /v1/public/rfqs (CAT-07). */
+export async function submitRfq(apiUrl: string, payload: unknown, files: File[], turnstileToken?: string) {
+  return handle(await post(apiUrl, "/rfqs", payload, files, turnstileToken));
+}
+
+/** POST /v1/public/leads (AI-08). */
+export async function submitLead(apiUrl: string, payload: unknown) {
+  const res = await post(apiUrl, "/leads", payload);
+  if (res.ok) return { id: ((await res.json()) as { id: string }).id };
+  if (res.status === 429) throw new SubmissionError("errors.rateLimited");
+  throw new SubmissionError(res.status === 400 ? "errors.invalid" : "errors.submit");
 }

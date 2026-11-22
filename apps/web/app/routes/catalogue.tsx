@@ -9,8 +9,7 @@ import { CountryGate, ProductCard } from "~/components/sections/catalogue-bits";
 import { CtaBand, Disclaimer, PageHero, Section } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/field";
-import { CATEGORIES, listProducts } from "~/lib/catalogue.server";
-import { getPublicConfig } from "~/lib/config.server";
+import { catalogueApi } from "~/lib/api.server";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
@@ -19,16 +18,15 @@ import { PATHS } from "~/lib/site";
 export async function loader({ request }: Route.LoaderArgs) {
   const country = await getCountry(request);
   const url = new URL(request.url);
-  // Allow-listed filters only: category must be a known slug; q is plain text.
+  const q = (url.searchParams.get("q") ?? "").trim().slice(0, 100);
   const categoryParam = url.searchParams.get("category");
-  const category = CATEGORIES.some((c) => c.slug === categoryParam) ? categoryParam : null;
-  const q = (url.searchParams.get("q") ?? "").slice(0, 100);
-  if (!country) return { country: null, products: [], categories: CATEGORIES, category, q, total: 0 };
-  const { flags } = getPublicConfig();
-  const products = listProducts({ country, category, q, showPricesPublic: flags.showPricesPublic });
-  const all = listProducts({ country, showPricesPublic: false });
-  const categories = CATEGORIES.map((c) => ({ ...c, count: all.filter((p) => p.category.slug === c.slug).length })).filter((c) => c.count > 0);
-  return { country, products, categories, category, q, total: all.length };
+  if (!country) return { country: null, products: [], categories: [], category: null, q, total: 0 };
+  // The API validates and allow-lists filters; only known category slugs are kept here.
+  const categories = await catalogueApi.categories(country);
+  const category = categories.some((c) => c.slug === categoryParam) ? categoryParam : null;
+  const products = await catalogueApi.products(country, { category, q });
+  const total = categories.reduce((sum, c) => sum + (c.count ?? 0), 0);
+  return { country, products, categories, category, q, total };
 }
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -90,7 +88,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
                 <ul className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
                   <CategoryLink to={catHref(null)} active={!category} label={t("catalogue.allCategories")} count={total} />
                   {categories.map((c) => (
-                    <CategoryLink key={c.slug} to={catHref(c.slug)} active={category === c.slug} label={c.name} count={"count" in c ? (c.count as number) : 0} />
+                    <CategoryLink key={c.slug} to={catHref(c.slug)} active={category === c.slug} label={c.name} count={c.count ?? 0} />
                   ))}
                 </ul>
               </nav>

@@ -18,7 +18,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [x] **T0.08** Content lint test: fails if "GCC" or "guarantee(d)" appear in UI strings or seed data (allow-list for disclaimers that say "do not guarantee"). *(CTRY-01, PL-03)*
 - [x] **T0.09** Seed script with **clearly-marked placeholder** data (prefix `[PLACEHOLDER]`) + first super-admin creation script. *(OUT-04)*
 - [x] **T0.10** `.env.example` (zod-validated config at startup), README, staging deploy skeleton.
-- [ ] **T0.11** Docker dev environment: `docker-compose.yml` with mongo (single-node replica set `rs0` + init), redis, api, worker, web, admin, storage (RustFS), mailpit; healthchecks; `pnpm docker:up`. *Done when:* `docker compose up` brings everything up and a transaction test passes against Mongo.
+- [x] **T0.11** Docker dev environment: `docker-compose.yml` with mongo (single-node replica set `rs0` + init), redis, api, worker, web, admin, storage (RustFS), mailpit; healthchecks; `pnpm docker:up`. *Done when:* `docker compose up` brings everything up and a transaction test passes against Mongo.
 - [x] **T0.12** API foundation: config, pino logging, helmet, CORS (web/admin origins only), Mongoose `sanitizeFilter` + `rejectOperatorKeys` middleware, `validate(zod)` middleware, error format, pagination helper, OpenAPI generation.
 - [x] **T0.13** Redis foundation: rate-limit middleware, cache helper with clearing on update, BullMQ queues + `worker.ts` entrypoint with a sample job.
 - [x] **T0.14** Admin app shell: layout, sidebar by role, login/logout/2FA, TanStack Query API client with CSRF, generic data table + form components (reused by every admin screen).
@@ -28,19 +28,19 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 
 ## Phase 1 — Website launch (PDF §14 Phase 1)
 - [ ] **T1.01** `pages` (block-based content) and `services` models + public API + admin editors (TipTap rich text, process steps, packages, disclaimers). *(TECH-03, PAGE-03)*
-- [ ] **T1.02** Site shell: header (logo, nav, WhatsApp, quote CTA), footer (contact, legal), cookie banner.
-- [ ] **T1.03** Main navigation **exactly** per PAGE-06 + mobile menu; responsive layout. *(PAGE-04, PAGE-06)*
+- [x] **T1.02** Site shell: header (logo, nav, WhatsApp, quote CTA), footer (contact, legal), cookie banner.
+- [x] **T1.03** Main navigation **exactly** per PAGE-06 + mobile menu; responsive layout. *(PAGE-04, PAGE-06)*
 - [ ] **T1.04** `faqs` model (draft/published) + admin FAQ editor + FAQ block on service pages. *(AI-02 basic, VA-03)*
-- [ ] **T1.05** Home + About Us (profile, founder, capabilities). *(PAGE-08, PAGE-01)*
-- [ ] **T1.06** Contact / Request a Quote page + general enquiry form. *(PAGE-02)*
-- [ ] **T1.07** Shared form system: zod schemas, contact block, consent, Turnstile, uploads, `service-requests` model + admin list/detail, confirmation page/email with reference. *(FORM-01)*
-- [ ] **T1.08** Amazon FBA & Noon FBN pages (content + marketplace disclaimer; full product-linked form arrives T2.08 — P1 uses general service form). *(MKT-04)*
-- [ ] **T1.09** China Sourcing & Logistics page + full form (CHN-02); claims controlled by flags (CHN-04). *(CHN-01, CHN-02, CHN-04)* 🛑 Q-15
-- [ ] **T1.10** 3PL, Virtual Assistant, Amazon PL, Noon PL pages with process steps, packages, disclaimers, forms. *(TPL-01 info, TPL-06, VA-01..04, PL-01..04)*
-- [ ] **T1.11** WhatsApp click-to-chat everywhere (header, footer, chat widget). *(AI-09)* 🛑 Q-05
+- [x] **T1.05** Home + About Us (profile, founder, capabilities). *(PAGE-08, PAGE-01)*
+- [x] **T1.06** Contact / Request a Quote page + general enquiry form. *(PAGE-02)*
+- [x] **T1.07** Shared form system: zod schemas, contact block, consent, Turnstile, uploads, `service-requests` model + admin list/detail, confirmation page/email with reference. *(FORM-01)*
+- [x] **T1.08** Amazon FBA & Noon FBN pages (content + marketplace disclaimer; full product-linked form arrives T2.08 — P1 uses general service form). *(MKT-04)*
+- [x] **T1.09** China Sourcing & Logistics page + full form (CHN-02); claims controlled by flags (CHN-04). *(CHN-01, CHN-02, CHN-04)* 🛑 Q-15
+- [x] **T1.10** 3PL, Virtual Assistant, Amazon PL, Noon PL pages with process steps, packages, disclaimers, forms. *(TPL-01 info, TPL-06, VA-01..04, PL-01..04)*
+- [x] **T1.11** WhatsApp click-to-chat everywhere (header, footer, chat widget). *(AI-09)* 🛑 Q-05
 - [ ] **T1.12** AI chatbot v1: widget + `POST /v1/public/chat` + tools `search_faqs`, `create_lead`, `handoff_to_human`; FAQ-only answers; transcripts in `chat-sessions`; rate limits & budget. *(AI-01, AI-06, AI-07, AI-08, AI-09, AI-10)*
 - [ ] **T1.13** AI eval suite v1 (`tests/ai-evals`) — must-refuse & must-handoff cases pass 100%. *(AI-06)*
-- [ ] **T1.14** Email notifications: new enquiry, new lead → recipients from `notification-settings`. *(ADM-03, ADM-04)* 🛑 Q-05
+- [x] **T1.14** Email notifications: new enquiry, new lead → recipients from `notification-settings`. *(ADM-03, ADM-04)* 🛑 Q-05
 - [ ] **T1.15** SEO: metadata per page, sitemap, robots, schema.org, OG images, clean slugs. *(TECH-01)*
 - [ ] **T1.16** Analytics + consent-aware loading + form/lead events. *(TECH-02)*
 - [ ] **T1.17** Compliance content pass with `compliance-reviewer` agent (no GCC, no guarantees, no unoffered services, indicative-price wording). *(CTRY-01, CHN-04, PL-03, MKT-04)*
@@ -50,14 +50,14 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T1.21** Phase 1 review (`/phase-review 1`) + staging deploy for client review.
 
 ## Phase 2 — Wholesale & quotations (PDF §14 Phase 2)
-- [ ] **T2.01** Country selector (UAE/KSA) in header + gate modal; cookie; currency map AED/SAR; formatting. *(CTRY-02, CTRY-03)*
+- [x] **T2.01** Country selector (UAE/KSA) in header + gate modal; cookie; currency map AED/SAR; formatting. *(CTRY-02, CTRY-03)*
 - [ ] **T2.02** `product-categories` + `products` with `countryOffers` (availability, stockStatus, MOQ, showPrice, priceTiers), FBA/FBN eligibility. *(CAT-08, CAT-05, CTRY-04)*
-- [ ] **T2.03** Catalogue listing: country-gated, filtered, categories, search. *(CAT-01, CAT-10)*
-- [ ] **T2.04** Product page: images, specs, SKU, availability, MOQ, tier table, price when enabled, indicative disclaimer. *(CAT-02, CAT-09)* 🛑 Q-13/Q-14
+- [x] **T2.03** Catalogue listing: country-gated, filtered, categories, search. *(CAT-01, CAT-10)*
+- [x] **T2.04** Product page: images, specs, SKU, availability, MOQ, tier table, price when enabled, indicative disclaimer. *(CAT-02, CAT-09)* 🛑 Q-13/Q-14
 - [ ] **T2.05** RFQ basket: multi-product quantities, MOQ validation, tier price preview, persistence. *(CAT-03, CAT-04, CAT-05)*
-- [ ] **T2.06** RFQ submit: supply model (exactly 3), contact details, reference no., confirmation + email. *(CAT-06, CAT-07, OUT-02)*
+- [x] **T2.06** RFQ submit: supply model (exactly 3), contact details, reference no., confirmation + email. *(CAT-06, CAT-07, OUT-02)*
 - [ ] **T2.07** RFQ admin workflow: list/detail views, 5 statuses with history, assignment, internal notes, notifications. *(ADM-02, CAT-07)*
-- [ ] **T2.08** FBA/FBN request form linked to eligible products. *(MKT-01, MKT-02)*
+- [x] **T2.08** FBA/FBN request form linked to eligible products. *(MKT-01, MKT-02)*
 - [ ] **T2.09** `quotations` with typed line items (incl. 7 China line types), VAT config, totals. *(CHN-03, MKT-03, G-01)*
 - [ ] **T2.10** Quotation PDF, send by email, secure customer accept link → RFQ status Accepted. *(MKT-03, G-06)*
 - [ ] **T2.11** Admin dashboard home widgets: new RFQs, open quotations, new leads.

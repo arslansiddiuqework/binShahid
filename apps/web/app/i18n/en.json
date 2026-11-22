@@ -66,7 +66,6 @@
     "close": "Close",
     "remove": "Remove",
     "placeholderImage": "Image to be supplied",
-    "previewBanner": "Preview site — forms are not connected yet, so submissions are not sent to the team.",
     "comingSoon": "Coming soon"
   },
   "disclaimer": {
@@ -910,7 +909,6 @@
     "title": "We've received your enquiry",
     "body": "Our team will review your details and contact you. Please keep your reference number for any follow-up.",
     "reference": "Reference",
-    "previewNote": "This is a preview reference. Forms aren't connected yet, so the team hasn't received this enquiry.",
     "nextTitle": "What happens next",
     "next": [
       "We review your requirement and may ask a few questions.",
@@ -1085,7 +1083,7 @@
     "close": "Close chat",
     "title": "BinShahid assistant",
     "status": "Our team usually replies on WhatsApp",
-    "greeting": "Hello! Our AI assistant is being set up. In the meantime, our team is happy to help on WhatsApp, or you can leave your details below.",
+    "greeting": "Hello! Our AI assistant is coming soon. Our team is happy to help on WhatsApp, or leave your details below and we'll contact you.",
     "whatsapp": "Chat with our team on WhatsApp",
     "leaveDetails": "Leave your details",
     "topicsTitle": "Popular topics",
@@ -1099,7 +1097,6 @@
     "details": "What do you need?",
     "submit": "Send to our team",
     "sent": "Thanks — our team will contact you.",
-    "sentPreview": "Preview only — this message wasn't sent because forms aren't connected yet.",
     "back": "Back",
     "whatsappShort": "WhatsApp",
     "quantityPlaceholder": "Approximate quantity"
@@ -1119,5 +1116,12 @@
   "error": {
     "title": "Something went wrong",
     "body": "Please try again. If the problem continues, contact our team."
+  },
+  "errors": {
+    "network": "We couldn't reach our servers. Check your connection and try again.",
+    "rateLimited": "Too many submissions from your connection. Please wait a few minutes and try again.",
+    "invalid": "Some details need attention. Check the form and try again.",
+    "submit": "Something went wrong while sending. Please try again or contact us on WhatsApp.",
+    "basketChanged": "Some products in your basket need attention — see the notes next to them."
   }
 }

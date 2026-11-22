@@ -18,7 +18,9 @@ const FALLBACK: RootData = {
     contactPhone: "",
     addresses: { AE: "", SA: "" },
     flags: DEFAULT_FLAGS,
-    previewMode: true,
+    apiUrl: "",
+    turnstileSiteKey: "",
+    apiDown: false,
   },
 };
 

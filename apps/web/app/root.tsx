@@ -8,7 +8,6 @@ import { SiteFooter } from "~/components/layout/site-footer";
 import { SiteHeader } from "~/components/layout/site-header";
 import { ChatWidget } from "~/components/widgets/chat-widget";
 import { CONSENT_COOKIE, CookieBanner } from "~/components/widgets/cookie-banner";
-import { PreviewBanner } from "~/components/widgets/preview-banner";
 import { Button } from "~/components/ui/button";
 import { BasketProvider } from "~/lib/basket";
 import { getPublicConfig } from "~/lib/config.server";
@@ -28,7 +27,7 @@ function readConsent(cookieHeader: string | null): RootData["cookieConsent"] {
 export async function loader({ request }: Route.LoaderArgs): Promise<RootData> {
   return {
     country: await getCountry(request),
-    config: getPublicConfig(),
+    config: await getPublicConfig(),
     cookieConsent: readConsent(request.headers.get("Cookie")),
   };
 }
@@ -68,7 +67,6 @@ export default function App({ loaderData }: Route.ComponentProps) {
       >
         {t("nav.skip")}
       </a>
-      {loaderData.config.previewMode && <PreviewBanner />}
       <SiteHeader />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Outlet />

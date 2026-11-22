@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Image, LayoutDashboard, Settings, ShieldCheck, Users } from "lucide-react";
+import { ClipboardList, Image, Inbox, LayoutDashboard, MessagesSquare, Package, Settings, ShieldCheck, Users } from "lucide-react";
 import type { AdminRole } from "@binshahid/shared/enums";
 
 export interface NavItem {
@@ -13,6 +13,10 @@ export interface NavItem {
 /** Sidebar by role (T0.14). Later phases add content, products, RFQs, finance and reports. */
 export const NAV: NavItem[] = [
   { to: "/", key: "dashboard", icon: LayoutDashboard, roles: [] },
+  { to: "/rfqs", key: "rfqs", icon: ClipboardList, roles: ["sales", "operations"] },
+  { to: "/enquiries", key: "enquiries", icon: Inbox, roles: ["sales", "operations"] },
+  { to: "/leads", key: "leads", icon: MessagesSquare, roles: ["sales"] },
+  { to: "/products", key: "products", icon: Package, roles: ["content_editor", "sales", "operations"] },
   { to: "/settings", key: "settings", icon: Settings, roles: ["content_editor", "sales", "accounts", "operations"] },
   { to: "/media", key: "media", icon: Image, roles: ["content_editor"] },
   { to: "/admins", key: "admins", icon: Users, roles: ["super_admin"] },

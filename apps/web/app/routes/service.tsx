@@ -17,21 +17,20 @@ import { FormCard } from "~/components/forms/form-kit";
 import { CtaBand, Disclaimer, FaqSection, FeatureCard, PageHero, ProcessSteps, Section, SectionHeading } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { serviceByPath, type ServiceDef } from "~/content/services";
-import { listEligibleProducts } from "~/lib/catalogue.server";
+import { catalogueApi } from "~/lib/api.server";
 import { cn } from "~/lib/cn";
 import { useRootData } from "~/lib/root-data";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
 import { whatsappHref } from "~/lib/whatsapp";
 
-export function loader({ request }: Route.LoaderArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const { pathname } = new URL(request.url);
   const service = serviceByPath(pathname.replace(/\/$/, "") || "/");
   if (!service) throw data("Not found", { status: 404 });
   let eligible: Record<Country, EligibleProduct[]> | null = null;
   if (service.formType === "fba_fbn" && service.marketplace) {
-    const pick = (c: Country) =>
-      listEligibleProducts(service.marketplace!, c).map((p) => ({ id: p.id, name: p.name, sku: p.sku, moq: p.moq }));
-    eligible = { AE: pick("AE"), SA: pick("SA") };
+    const [AE, SA] = await Promise.all([catalogueApi.eligible(service.marketplace, "AE"), catalogueApi.eligible(service.marketplace, "SA")]);
+    eligible = { AE, SA };
   }
   return { key: service.key, path: service.path, eligible };
 }

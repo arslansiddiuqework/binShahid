@@ -4,7 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { PATHS } from "~/lib/site";
 
-export function Confirmation({ title, body, reference, preview, status }: { title: string; body: string; reference: string | null; preview: boolean; status?: string }) {
+export function Confirmation({ title, body, reference, status }: { title: string; body: string; reference: string | null; status?: string }) {
   const { t } = useTranslation();
   const next = t("enquiry.next", { returnObjects: true }) as string[];
   return (
@@ -27,7 +27,6 @@ export function Confirmation({ title, body, reference, preview, status }: { titl
               {status && <span className="text-xs font-semibold text-teal-700">{status}</span>}
             </div>
           )}
-          {preview && <p className="mx-auto mt-4 max-w-md rounded-xl bg-saffron-100 px-4 py-2.5 text-xs text-saffron-700">{t("enquiry.previewNote")}</p>}
           <div className="mt-8 text-start">
             <h2 className="text-lg font-bold">{t("enquiry.nextTitle")}</h2>
             <ol className="mt-3 flex flex-col gap-2.5">

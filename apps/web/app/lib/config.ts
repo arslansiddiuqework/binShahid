@@ -1,27 +1,30 @@
 /**
- * Public site configuration sent to the browser via the root loader.
- * Later this comes from the `settings` collection (site-settings, feature-flags);
- * for now it is built from env vars with safe defaults (see config.server.ts).
+ * Public site configuration sent to the browser via the root loader. Comes from the API's
+ * public settings (`settings` collection, ADR-009) with env fallbacks if the API is unreachable.
  */
 export interface FeatureFlags {
   /** CHN-04 / C-06: off until the client confirms the service is offered (Q-15). */
   offersCustomsBrokerage: boolean;
   offersInsurance: boolean;
   offersDoorToDoor: boolean;
-  /** Global switch; each product/country still has its own `showPrice` (Q-14). */
+  /** Global switch; each product/market still has its own `showPrice` (Q-14). */
   showPricesPublic: boolean;
 }
 
 export interface PublicConfig {
   siteUrl: string;
+  /** Browser-facing API base URL (forms post here). */
+  apiUrl: string;
   /** Digits only, e.g. 9715XXXXXXXX. Empty until Q-05 is answered. */
   whatsappNumber: string;
   contactEmail: string;
   contactPhone: string;
   addresses: { AE: string; SA: string };
   flags: FeatureFlags;
-  /** True while forms are not yet connected to the API. */
-  previewMode: boolean;
+  /** Cloudflare Turnstile site key; the widget loads only when set. */
+  turnstileSiteKey: string;
+  /** True only when the API couldn't be reached (forms will show an error instead of sending). */
+  apiDown: boolean;
 }
 
 export const DEFAULT_FLAGS: FeatureFlags = {

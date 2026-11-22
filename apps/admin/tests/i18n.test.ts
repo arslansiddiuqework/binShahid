@@ -25,7 +25,8 @@ describe("admin i18n (T0.06)", () => {
     const missing: string[] = [];
     for (const file of files(join(__dirname, "../src"))) {
       for (const m of readFileSync(file, "utf8").matchAll(/\bt\(\s*"([a-zA-Z0-9_.]+)"/g)) {
-        if (!has(m[1]!)) missing.push(`${file.split("/src/")[1]}: ${m[1]}`);
+        const key = m[1]!;
+        if (!has(key) && !has(`${key}_one`) && !has(`${key}_other`)) missing.push(`${file.split("/src/")[1]}: ${key}`);
       }
     }
     expect(missing).toEqual([]);

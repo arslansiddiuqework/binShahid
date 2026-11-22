@@ -39,6 +39,7 @@ import {
   FormErrorSummary,
   FormSection,
   SubmitButton,
+  SubmitError,
   TurnstileSlot,
   UploadField,
 } from "./form-kit";
@@ -59,8 +60,10 @@ function hasErrors(errors: FieldErrors, submitCount: number) {
   return submitCount > 0 && Object.keys(errors).length > 0;
 }
 
-function FormFooter({ pending, files, setFiles, idPrefix, register, errors }: {
+function FormFooter({ pending, files, setFiles, idPrefix, register, errors, error, onToken }: {
   pending: boolean;
+  error: string | null;
+  onToken: (token: string) => void;
   files: File[];
   setFiles: (f: File[]) => void;
   idPrefix: string;
@@ -71,8 +74,9 @@ function FormFooter({ pending, files, setFiles, idPrefix, register, errors }: {
   return (
     <div className="flex flex-col gap-5 border-t border-sand-200 pt-6">
       <UploadField id={`${idPrefix}-files`} files={files} onChange={setFiles} />
-      <TurnstileSlot />
+      <TurnstileSlot onToken={onToken} />
       <ConsentField register={register} errors={errors} id={`${idPrefix}-consent`} />
+      <SubmitError error={error} />
       <div>
         <SubmitButton pending={pending} />
       </div>
@@ -86,7 +90,8 @@ export function GeneralEnquiryForm({ defaultService = "general" }: { defaultServ
   const { t } = useTranslation();
   const { country } = useRootData();
   const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending } = useEnquirySubmit();
+  const { submit, pending, error } = useEnquirySubmit("general");
+  const [token, setToken] = useState<string>();
   const form = useForm<z.input<typeof generalEnquirySchema>, unknown, z.output<typeof generalEnquirySchema>>({
     resolver: zodResolver(generalEnquirySchema),
     mode: "onTouched",
@@ -97,7 +102,7 @@ export function GeneralEnquiryForm({ defaultService = "general" }: { defaultServ
   const id = "general";
 
   return (
-    <form noValidate onSubmit={handleSubmit((v) => submit(v.contact.country, v, files, v.service))} className="flex flex-col gap-7">
+    <form noValidate onSubmit={handleSubmit((v) => submit(v, files, token))} className="flex flex-col gap-7">
       <FormErrorSummary show={hasErrors(errors, formState.submitCount)} />
       <ContactFields register={register} errors={errors} idPrefix={id} />
       <FormSection title={t("forms.requestTitle")}>
@@ -114,7 +119,7 @@ export function GeneralEnquiryForm({ defaultService = "general" }: { defaultServ
           <Textarea id={`${id}-message`} rows={5} placeholder={t("forms.messagePlaceholder")} {...register("message")} {...aria(errors, "message", `${id}-message`)} />
         </Field>
       </FormSection>
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} />
+      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
     </form>
   );
 }
@@ -131,7 +136,8 @@ export function FbaFbnForm({
   const { t } = useTranslation();
   const { country } = useRootData();
   const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending } = useEnquirySubmit();
+  const { submit, pending, error } = useEnquirySubmit("fba_fbn");
+  const [token, setToken] = useState<string>();
   const form = useForm<z.input<typeof fbaFbnRequestSchema>, unknown, z.output<typeof fbaFbnRequestSchema>>({
     resolver: zodResolver(fbaFbnRequestSchema),
     mode: "onTouched",
@@ -153,7 +159,7 @@ export function FbaFbnForm({
   const id = `fba-${marketplace}`;
 
   return (
-    <form noValidate onSubmit={handleSubmit((v) => submit(v.contact.country, v, files, "fba_fbn"))} className="flex flex-col gap-7">
+    <form noValidate onSubmit={handleSubmit((v) => submit(v, files, token))} className="flex flex-col gap-7">
       <FormErrorSummary show={hasErrors(errors, formState.submitCount)} />
       <input type="hidden" {...register("marketplace")} />
       <FormSection title={t("forms.requestTitle")}>
@@ -221,7 +227,7 @@ export function FbaFbnForm({
         </Field>
       </FormSection>
       <ContactFields register={register} errors={errors} idPrefix={id} />
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} />
+      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
     </form>
   );
 }
@@ -232,7 +238,8 @@ export function ChinaForm() {
   const { t } = useTranslation();
   const { country, config } = useRootData();
   const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending } = useEnquirySubmit();
+  const { submit, pending, error } = useEnquirySubmit("china");
+  const [token, setToken] = useState<string>();
   const form = useForm<z.input<typeof chinaRequestSchema>, unknown, z.output<typeof chinaRequestSchema>>({
     resolver: zodResolver(chinaRequestSchema),
     mode: "onTouched",
@@ -264,7 +271,7 @@ export function ChinaForm() {
       noValidate
       onSubmit={handleSubmit((v) => {
         const payload = config.flags.offersInsurance ? v : { ...v, insuranceRequested: undefined };
-        return submit(v.contact.country, payload, files, "china");
+        return submit(payload, files, token);
       })}
       className="flex flex-col gap-7"
     >
@@ -347,7 +354,7 @@ export function ChinaForm() {
         </Field>
       </FormSection>
       <ContactFields register={register} errors={errors} idPrefix={id} />
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} />
+      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
     </form>
   );
 }
@@ -358,7 +365,8 @@ export function ThreePlForm() {
   const { t } = useTranslation();
   const { country } = useRootData();
   const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending } = useEnquirySubmit();
+  const { submit, pending, error } = useEnquirySubmit("3pl");
+  const [token, setToken] = useState<string>();
   const form = useForm<z.input<typeof threePlRequestSchema>, unknown, z.output<typeof threePlRequestSchema>>({
     resolver: zodResolver(threePlRequestSchema),
     mode: "onTouched",
@@ -379,7 +387,7 @@ export function ThreePlForm() {
   const id = "tpl";
 
   return (
-    <form noValidate onSubmit={handleSubmit((v) => submit(v.contact.country, v, files, "3pl"))} className="flex flex-col gap-7">
+    <form noValidate onSubmit={handleSubmit((v) => submit(v, files, token))} className="flex flex-col gap-7">
       <FormErrorSummary show={hasErrors(errors, formState.submitCount)} />
       <FormSection title={t("forms.requestTitle")}>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -423,7 +431,7 @@ export function ThreePlForm() {
         </Field>
       </FormSection>
       <ContactFields register={register} errors={errors} idPrefix={id} />
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} />
+      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
     </form>
   );
 }
@@ -434,7 +442,8 @@ export function VaForm() {
   const { t } = useTranslation();
   const { country } = useRootData();
   const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending } = useEnquirySubmit();
+  const { submit, pending, error } = useEnquirySubmit("va");
+  const [token, setToken] = useState<string>();
   const form = useForm<z.input<typeof vaRequestSchema>, unknown, z.output<typeof vaRequestSchema>>({
     resolver: zodResolver(vaRequestSchema),
     mode: "onTouched",
@@ -453,7 +462,7 @@ export function VaForm() {
   const id = "va";
 
   return (
-    <form noValidate onSubmit={handleSubmit((v) => submit(v.contact.country, v, files, "va"))} className="flex flex-col gap-7">
+    <form noValidate onSubmit={handleSubmit((v) => submit(v, files, token))} className="flex flex-col gap-7">
       <FormErrorSummary show={hasErrors(errors, formState.submitCount)} />
       <FormSection title={t("forms.requestTitle")}>
         <Fieldset legend={t("forms.marketplaces")} error={errorAt(errors, "marketplaces")}>
@@ -490,7 +499,7 @@ export function VaForm() {
         </Field>
       </FormSection>
       <ContactFields register={register} errors={errors} idPrefix={id} />
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} />
+      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
     </form>
   );
 }
@@ -501,7 +510,8 @@ export function PrivateLabelForm({ marketplace }: { marketplace: Marketplace }) 
   const { t } = useTranslation();
   const { country } = useRootData();
   const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending } = useEnquirySubmit();
+  const { submit, pending, error } = useEnquirySubmit(marketplace === "amazon" ? "private_label_amazon" : "private_label_noon");
+  const [token, setToken] = useState<string>();
   const form = useForm<z.input<typeof privateLabelRequestSchema>, unknown, z.output<typeof privateLabelRequestSchema>>({
     resolver: zodResolver(privateLabelRequestSchema),
     mode: "onTouched",
@@ -519,10 +529,9 @@ export function PrivateLabelForm({ marketplace }: { marketplace: Marketplace }) 
   const { register, handleSubmit, formState } = form;
   const { errors } = formState;
   const id = `pl-${marketplace}`;
-  const service = marketplace === "amazon" ? "private_label_amazon" : "private_label_noon";
 
   return (
-    <form noValidate onSubmit={handleSubmit((v) => submit(v.contact.country, v, files, service))} className="flex flex-col gap-7">
+    <form noValidate onSubmit={handleSubmit((v) => submit(v, files, token))} className="flex flex-col gap-7">
       <FormErrorSummary show={hasErrors(errors, formState.submitCount)} />
       <input type="hidden" {...register("marketplace")} />
       <FormSection title={t("forms.requestTitle")}>
@@ -558,7 +567,7 @@ export function PrivateLabelForm({ marketplace }: { marketplace: Marketplace }) 
         </Field>
       </FormSection>
       <ContactFields register={register} errors={errors} idPrefix={id} />
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} />
+      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
     </form>
   );
 }

@@ -1,0 +1,69 @@
+import type { Country, Marketplace } from "@binshahid/shared/enums";
+import type { PublicCategory, PublicProduct } from "@binshahid/shared/schemas";
+
+/**
+ * Server-side calls from the website to the API (loaders only). Uses the internal URL in Docker
+ * (`API_INTERNAL_URL=http://api:4000`) and falls back to API_URL / localhost in development.
+ */
+export const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || process.env.API_URL || "http://localhost:4000").replace(/\/$/, "");
+
+export class ApiUnavailableError extends Error {}
+
+export async function apiGet<T>(path: string, init: { timeoutMs?: number } = {}): Promise<{ status: number; body: T }> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_INTERNAL_URL}/v1/public${path}`, { signal: AbortSignal.timeout(init.timeoutMs ?? 5000), headers: { accept: "application/json" } });
+  } catch (err) {
+    throw new ApiUnavailableError(`API unreachable: ${(err as Error).message}`);
+  }
+  if (res.status >= 500) throw new ApiUnavailableError(`API error ${res.status}`);
+  return { status: res.status, body: (await res.json()) as T };
+}
+
+export const catalogueApi = {
+  async products(country: Country, opts: { category?: string | null; q?: string | null } = {}) {
+    const qs = new URLSearchParams({ country });
+    if (opts.category) qs.set("category", opts.category);
+    if (opts.q) qs.set("q", opts.q);
+    const { status, body } = await apiGet<{ items: PublicProduct[] }>(`/catalogue/products?${qs}`);
+    return status === 200 ? body.items : [];
+  },
+  async categories(country: Country) {
+    const { body } = await apiGet<{ items: PublicCategory[] }>(`/catalogue/categories?country=${country}`);
+    return body.items ?? [];
+  },
+  async product(slug: string, country: Country) {
+    const { status, body } = await apiGet<{ exists: boolean; name?: string; product: PublicProduct | null }>(
+      `/catalogue/products/${encodeURIComponent(slug)}?country=${country}`,
+    );
+    return status === 404 ? { exists: false as const, product: null, name: undefined } : body;
+  },
+  async eligible(marketplace: Marketplace, country: Country) {
+    const { body } = await apiGet<{ items: { id: string; name: string; sku: string; moq: number }[] }>(`/catalogue/eligible?country=${country}&marketplace=${marketplace}`);
+    return body.items ?? [];
+  },
+  async slugs() {
+    const { body } = await apiGet<{ items: string[] }>("/catalogue/slugs");
+    return body.items ?? [];
+  },
+};
+
+export interface PublicSettings {
+  site: { companyName: string; contactEmail: string; phone: string; whatsappNumber: string; addresses: { AE: string; SA: string } };
+  flags: { customerPortal: boolean; showPricesPublic: boolean; offersCustomsBrokerage: boolean; offersInsurance: boolean; offersDoorToDoor: boolean; arabicEnabled: boolean };
+}
+
+let settingsCache: { at: number; value: PublicSettings } | null = null;
+
+/** Public settings with a 30-second in-process cache (the API also caches in Redis). */
+export async function publicSettings(): Promise<PublicSettings | null> {
+  if (settingsCache && Date.now() - settingsCache.at < 30_000) return settingsCache.value;
+  try {
+    const { status, body } = await apiGet<PublicSettings>("/settings", { timeoutMs: 3000 });
+    if (status !== 200) return settingsCache?.value ?? null;
+    settingsCache = { at: Date.now(), value: body };
+    return body;
+  } catch {
+    return settingsCache?.value ?? null;
+  }
+}

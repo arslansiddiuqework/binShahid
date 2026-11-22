@@ -12,20 +12,20 @@ import { Breadcrumbs, Disclaimer, Section } from "~/components/sections/sections
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { useBasket } from "~/lib/basket";
-import { getProduct, PRODUCTS } from "~/lib/catalogue.server";
-import { getPublicConfig } from "~/lib/config.server";
+import { catalogueApi } from "~/lib/api.server";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
-  const exists = PRODUCTS.find((p) => p.slug === params.slug);
-  if (!exists) throw data("Not found", { status: 404 });
   const country = await getCountry(request);
-  if (!country) return { country: null, product: null, name: exists.name, slug: exists.slug };
-  const product = getProduct(params.slug, country, getPublicConfig().flags.showPricesPublic);
-  return { country, product, name: exists.name, slug: exists.slug };
+  // Without a market we still need to know the product exists (and its name) for the gate page.
+  const result = await catalogueApi.product(params.slug, country ?? "AE");
+  if (!result.exists) throw data("Not found", { status: 404 });
+  const name = result.product?.name ?? result.name ?? params.slug;
+  if (!country) return { country: null, product: null, name, slug: params.slug };
+  return { country, product: result.product, name, slug: params.slug };
 }
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {

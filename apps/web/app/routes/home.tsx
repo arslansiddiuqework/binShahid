@@ -5,7 +5,7 @@ import { COUNTRIES, COUNTRY_CURRENCY, SUPPLY_MODELS } from "@binshahid/shared/en
 import type { Route } from "./+types/home";
 import i18n from "~/i18n";
 import { TradeRoutesArt } from "~/components/art/trade-routes";
-import { Flag, useSetCountry } from "~/components/layout/country-selector";
+import { CountryForm, Flag } from "~/components/layout/country-selector";
 import { CtaBand, Eyebrow, Section, SectionHeading } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { SERVICES, WHOLESALE_ICON } from "~/content/services";
@@ -30,7 +30,6 @@ const WHY_ICONS = [MapPinned, BadgeCheck, Handshake, MessageCircle];
 export default function Home() {
   const { t } = useTranslation();
   const { config, country } = useRootData();
-  const { setCountry } = useSetCountry();
   const facts = t("home.facts", { returnObjects: true }) as { value: string; label: string }[];
   const how = t("home.how", { returnObjects: true }) as { title: string; body: string }[];
   const why = t("home.why", { returnObjects: true }) as { title: string; body: string }[];
@@ -133,10 +132,9 @@ export default function Home() {
           <SectionHeading eyebrow={t("home.countryEyebrow")} title={t("home.countryTitle")} body={t("home.countryBody")} />
           <div className="grid gap-4 sm:grid-cols-2">
             {COUNTRIES.map((c) => (
-              <button
+              <CountryForm
                 key={c}
-                type="button"
-                onClick={() => setCountry(c)}
+                country={c}
                 className={cn(
                   "group relative flex flex-col items-start gap-4 overflow-hidden rounded-card border bg-white p-6 text-start shadow-card transition hover:-translate-y-1 hover:border-saffron-400 hover:shadow-lift",
                   country === c ? "border-saffron-500 ring-4 ring-saffron-200" : "border-sand-200",
@@ -153,7 +151,7 @@ export default function Home() {
                   {t("country.pick", { country: t(`country.${c}`) })}
                   <ArrowRight className="size-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
                 </span>
-              </button>
+              </CountryForm>
             ))}
           </div>
         </div>

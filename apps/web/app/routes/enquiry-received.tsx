@@ -13,5 +13,5 @@ export function meta(_: Route.MetaArgs) {
 export default function EnquiryReceived() {
   const { t } = useTranslation();
   const [params] = useSearchParams();
-  return <Confirmation title={t("enquiry.title")} body={t("enquiry.body")} reference={params.get("ref")} preview={params.get("preview") === "1"} />;
+  return <Confirmation title={t("enquiry.title")} body={t("enquiry.body")} reference={params.get("ref")} />;
 }

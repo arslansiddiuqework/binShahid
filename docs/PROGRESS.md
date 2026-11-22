@@ -5,11 +5,21 @@
 
 ## Current status
 - **Phase:** 0 — Foundation
-- **Next task:** T0.03 (testing & CI: Supertest against real Mongo/Redis, Playwright, CI workflow)
-- **Built so far:** public website frontend in `apps/web` (preview mode, no API yet)
+- **Next task:** T0.15 production image build; then remaining Phase 1 items (T1.01 CMS pages, T1.04 FAQs, T1.12 AI chatbot, T1.15–T1.21)
+- **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-22 — Public website fully working on the API (owner request)
+- Done:
+  - **API:** products + product-categories (T2.02 models, public catalogue endpoints, Redis cache, `[PLACEHOLDER]` catalogue moved to the API seed); sequential references via `counters` (`RFQ-AE-2026-000001`, `SR-SA-2026-000001`); `POST /v1/public/enquiries` (all 7 forms), `/rfqs` (server-side MOQ, market and eligibility checks, indicative price snapshot), `/leads`; attachments checked by bytes; Turnstile verification when a key is set; forms/chat rate limits; email jobs through the worker (team notification + customer confirmation) (T1.07, T1.14, T2.06).
+  - **Website:** catalogue, product pages, eligible FBA/FBN products, contact details, WhatsApp and feature flags come from the API; all forms and the chat lead form submit for real with confirmation references; preview mode removed; market buttons are real forms (work before JavaScript loads).
+  - **Admin:** RFQs, service enquiries (list, filters, search, detail, status changes with history, attachments), chat leads (inline status), products (read-only) (T2.07 core).
+  - **Docker dev (T0.11):** every service runs in compose; seed runs in the API container; website SSR calls the API over the internal network.
+- Tests: `pnpm check` green (unit: shared 10, web 6, admin 3, api 38); integration 47/47 (catalogue, RFQ, enquiries, leads, admin workflow, rate limits); E2E 51/51 against the Docker stack (incl. real RFQ + enquiry submissions); Mailpit received team + customer emails for every RFQ/enquiry.
+- Not done yet: product create/edit/images/CSV in admin (T2.02/T2.12), server-side basket persistence (CAT-03 server part), RFQ assignment + internal notes (T2.07), quotations (T2.09+), CMS-editable pages (T1.01), FAQs (T1.04), AI chatbot answers (T1.12), OG images/analytics (T1.15/T1.16), production image build (T0.15).
+- Local note: this machine uses `MONGO_HOST_PORT=27018` and `ADMIN_PORT=5174` because 27017 and 5173 are used by other projects.
 
 ### 2026-11-22 — Admin app verified against the live API; T0.04, T0.05, T0.06, T0.10, T0.14 done
 - Done: admin SPA tested in the browser against the API + MongoDB 9.0 (replica set) + Redis 8 in Docker: sign-in, role-based menu (content editor vs super admin), settings validation + save, read-only flags for non-editors, forced 2FA enrolment for super_admin/accounts (QR + manual key), admin users table. 2FA now **required** for super_admin and accounts (API returns `totp_enrollment_required`; UI routes to Account security). Per-account login lockout (10 failed per email / 15 min) on top of the per-IP limit. Admin i18n test + `<html dir>` sync (T0.06). `docs/DEPLOY.md` staging/production guide (T0.10); `create-admin` included in the API production bundle. Docker host ports configurable (`WEB_PORT`, `ADMIN_PORT`, `API_HOST_PORT`, `MONGO_HOST_PORT`, `REDIS_HOST_PORT`) because 27017 and 5173 are used by other projects on this machine. Self-hosted Redis refuses to start without `REDIS_PASSWORD`.
