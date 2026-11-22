@@ -7,6 +7,7 @@ import { AdminsPage } from "./pages/admins";
 import { AuditPage } from "./pages/audit";
 import { DashboardPage } from "./pages/dashboard";
 import { EnquiriesPage, EnquiryDetailPage } from "./pages/enquiries";
+import { FaqsPage } from "./pages/faqs";
 import { LeadsPage } from "./pages/leads";
 import { ProductsPage } from "./pages/products";
 import { RfqDetailPage, RfqsPage } from "./pages/rfqs";
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
       { path: "enquiries/:id", element: <RoleGate roles={["sales", "operations"]}><EnquiryDetailPage /></RoleGate> },
       { path: "leads", element: <RoleGate roles={["sales"]}><LeadsPage /></RoleGate> },
       { path: "products", element: <RoleGate roles={["content_editor", "sales", "operations"]}><ProductsPage /></RoleGate> },
+      { path: "faqs", element: <RoleGate roles={["content_editor"]}><FaqsPage /></RoleGate> },
       { path: "settings", element: <RoleGate roles={["content_editor", "sales", "accounts", "operations"]}><SettingsPage /></RoleGate> },
       { path: "media", element: <RoleGate roles={["content_editor"]}><MediaPage /></RoleGate> },
       { path: "admins", element: <RoleGate roles={["super_admin"]}><AdminsPage /></RoleGate> },

@@ -17,7 +17,8 @@ import { FormCard } from "~/components/forms/form-kit";
 import { CtaBand, Disclaimer, FaqSection, FeatureCard, PageHero, ProcessSteps, Section, SectionHeading } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { serviceByPath, type ServiceDef } from "~/content/services";
-import { catalogueApi } from "~/lib/api.server";
+import { catalogueApi, faqsFor } from "~/lib/api.server";
+import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
 import { useRootData } from "~/lib/root-data";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
@@ -32,7 +33,8 @@ export async function loader({ request }: Route.LoaderArgs) {
     const [AE, SA] = await Promise.all([catalogueApi.eligible(service.marketplace, "AE"), catalogueApi.eligible(service.marketplace, "SA")]);
     eligible = { AE, SA };
   }
-  return { key: service.key, path: service.path, eligible };
+  const faqs = await faqsFor(service.formType, await getCountry(request));
+  return { key: service.key, path: service.path, eligible, faqs };
 }
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
@@ -64,7 +66,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   const service = serviceByPath(loaderData.path) as ServiceDef;
   const k = `services.${service.key}`;
   const process = t(`${k}.process`, { returnObjects: true }) as Item[];
-  const faqs = t(`${k}.faqs`, { returnObjects: true }) as Faq[];
+  const faqs: Faq[] = loaderData.faqs.map((f) => ({ q: f.question, a: f.answer }));
   const highlights = i18n.exists(`${k}.highlights`) ? (t(`${k}.highlights`, { returnObjects: true }) as Item[]) : [];
   const wa = whatsappHref(config.whatsappNumber, t(`${k}.cardTitle`));
   const waProps = config.whatsappNumber ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -145,9 +147,11 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
 
       {service.key === "threePl" && <ThreePlPricing />}
 
-      <Section>
-        <FaqSection items={faqs} idPrefix={service.key} />
-      </Section>
+      {faqs.length > 0 && (
+        <Section>
+          <FaqSection items={faqs} idPrefix={service.key} />
+        </Section>
+      )}
 
       <Section tone="white" id="enquiry">
         <div className="grid gap-8 lg:grid-cols-[1.7fr_1fr]">

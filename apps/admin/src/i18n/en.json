@@ -17,7 +17,8 @@
     "enquiries": "Service enquiries",
     "leads": "Chat leads",
     "products": "Products",
-    "audit": "Audit log"
+    "audit": "Audit log",
+    "faqs": "FAQs"
   },
   "auth": {
     "signInTitle": "Sign in to the admin panel",
@@ -52,7 +53,8 @@
       "enquiries": "Requests from the service pages and contact form.",
       "leads": "Visitors who left details in the chat.",
       "products": "Catalogue products, markets and MOQs (read-only for now).",
-      "audit": "Who changed what, and when."
+      "audit": "Who changed what, and when.",
+      "faqs": "Approved answers shown on service pages and used by the AI assistant."
     },
     "twofaWarning": "Two-factor authentication is off for your account. Turn it on in Account security."
   },
@@ -327,5 +329,38 @@
     "actor": "By",
     "system": "system",
     "allEntities": "All items"
+  },
+  "faqs": {
+    "title": "FAQs",
+    "intro": "Only published FAQs appear on the website and are used by the AI assistant. Keep answers factual: no prices, timelines or guarantees unless approved.",
+    "new": "New FAQ",
+    "edit": "Edit FAQ",
+    "delete": "Delete",
+    "confirmDelete": "Delete this FAQ? This can't be undone.",
+    "question": "Question",
+    "answer": "Approved answer",
+    "answerHint": "Plain text. This exact wording is shown to visitors and used by the assistant.",
+    "category": "Category",
+    "countries": "Markets",
+    "status": "Status",
+    "order": "Order",
+    "reviewed": "Last reviewed",
+    "save": "Save FAQ",
+    "cancel": "Cancel",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "categories": {
+      "general": "General",
+      "fba_fbn": "Amazon FBA / Noon FBN",
+      "china": "China sourcing & logistics",
+      "3pl": "3PL",
+      "va": "Virtual assistant",
+      "private_label_amazon": "Amazon private label",
+      "private_label_noon": "Noon private label",
+      "wholesale": "Wholesale",
+      "moq": "MOQ"
+    }
   }
 }

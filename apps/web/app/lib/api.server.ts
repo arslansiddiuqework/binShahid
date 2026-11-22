@@ -1,5 +1,5 @@
 import type { Country, Marketplace } from "@binshahid/shared/enums";
-import type { PublicCategory, PublicProduct } from "@binshahid/shared/schemas";
+import type { FaqCategory, PublicCategory, PublicFaq, PublicProduct } from "@binshahid/shared/schemas";
 
 /**
  * Server-side calls from the website to the API (loaders only). Uses the internal URL in Docker
@@ -65,5 +65,16 @@ export async function publicSettings(): Promise<PublicSettings | null> {
     return body;
   } catch {
     return settingsCache?.value ?? null;
+  }
+}
+
+/** Published FAQs for a category (T1.04). Empty list if the API is unavailable. */
+export async function faqsFor(category: FaqCategory, country?: Country | null): Promise<PublicFaq[]> {
+  try {
+    const qs = new URLSearchParams({ category, ...(country ? { country } : {}) });
+    const { body } = await apiGet<{ items: PublicFaq[] }>(`/faqs?${qs}`);
+    return body.items ?? [];
+  } catch {
+    return [];
   }
 }

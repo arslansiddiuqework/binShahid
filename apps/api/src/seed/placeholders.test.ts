@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS } from "./catalogue.placeholder.ts";
 import { PLACEHOLDER_SITE } from "./placeholders.ts";
+import { SEED_FAQS } from "./faqs.seed.ts";
 
-const allText = JSON.stringify({ PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS, PLACEHOLDER_SITE });
+const allText = JSON.stringify({ PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS, PLACEHOLDER_SITE, SEED_FAQS });
 
 describe("seed data content rules (C-01, C-08, C-13)", () => {
   it("marks every product and category as [PLACEHOLDER]", () => {

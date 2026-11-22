@@ -14,6 +14,8 @@ import { createMockAdapters, type Adapters } from "./adapters/index.ts";
 import { noCache, type Cache } from "./lib/cache.ts";
 import { adminsRoutes } from "./modules/admins/admins.routes.ts";
 import { auditRoutes } from "./modules/audit/audit.routes.ts";
+import { createFaqsService } from "./modules/faqs/faqs.service.ts";
+import { faqsAdminRoutes, faqsPublicRoutes } from "./modules/faqs/faqs.routes.ts";
 import { createMediaService } from "./modules/media/media.service.ts";
 import { createMemoryNotifier, type Notifier } from "./lib/notify.ts";
 import { catalogueRoutes } from "./modules/catalogue/catalogue.routes.ts";
@@ -63,6 +65,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   const catalogue = createCatalogueService(cache, async () => (await settingsService.get("feature-flags")).showPricesPublic);
   const shared = { storage: adapters.storage, notifier, settings: settingsService, catalogue, fallbackRecipients: env.NOTIFY_EMAILS };
   const enquiries = createServiceRequestsService(shared);
+  const faqs = createFaqsService(cache);
   const rfqs = createRfqsService(shared);
   const leads = createLeadsService({ notifier, settings: settingsService, crm: adapters.crm, fallbackRecipients: env.NOTIFY_EMAILS });
   const app = express();
@@ -113,12 +116,14 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   admin.use(adminSubmissionRoutes({ enquiries, rfqs, leads }));
   admin.use(catalogueAdminRoutes(catalogue));
   admin.use(auditRoutes());
+  admin.use(faqsAdminRoutes(faqs));
   v1.use("/admin", admin);
 
   // /v1/public/*: no session; read-only published data.
   const pub = express.Router();
   pub.use(settingsPublicRoutes(settingsService));
   pub.use(catalogueRoutes(catalogue));
+  pub.use(faqsPublicRoutes(faqs));
   pub.use(
     publicSubmissionRoutes({
       enquiries,

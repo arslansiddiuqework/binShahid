@@ -9,6 +9,8 @@ import { createSettingsService } from "../modules/settings/settings.service.ts";
 import { CategoryModel, ProductModel } from "../modules/catalogue/catalogue.models.ts";
 import { PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS } from "./catalogue.placeholder.ts";
 import { PLACEHOLDER_SITE } from "./placeholders.ts";
+import { FaqModel } from "../modules/faqs/faq.model.ts";
+import { SEED_FAQS } from "./faqs.seed.ts";
 
 /**
  * Local/staging seed (T0.09). Writes settings defaults and [PLACEHOLDER] company details.
@@ -52,6 +54,15 @@ async function main() {
     inserted += res.upsertedCount;
   }
   console.log(`Catalogue: ${inserted} [PLACEHOLDER] products added (${PLACEHOLDER_PRODUCTS.length - inserted} already present)`);
+
+  // Starter FAQs (only if the library is empty), published for local review — the client approves them.
+  await FaqModel.init();
+  if ((await FaqModel.estimatedDocumentCount()) === 0) {
+    await FaqModel.insertMany(SEED_FAQS.map((f) => ({ ...f, countries: ["AE", "SA"], status: "published" })));
+    console.log(`FAQs: ${SEED_FAQS.length} starter FAQs added (review them in the admin)`);
+  } else {
+    console.log("FAQs already present — left unchanged");
+  }
 }
 
 main()

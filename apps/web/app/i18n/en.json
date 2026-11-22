@@ -288,20 +288,6 @@
           "body": "After acceptance, we prepare and coordinate the shipment."
         }
       ],
-      "faqs": [
-        {
-          "q": "Which products can I request for FBA?",
-          "a": "Only products marked FBA-eligible in our catalogue for your market. If you need something else, send a general enquiry and our team will advise."
-        },
-        {
-          "q": "Can you secure Amazon approval for my products?",
-          "a": "No. Requirements, approvals and acceptance are decided by Amazon under its rules. We help prepare products to the requirements you share with us."
-        },
-        {
-          "q": "How is the price worked out?",
-          "a": "We send an itemised quotation based on the products, quantities and preparation you request."
-        }
-      ],
       "formTitle": "Request products for Amazon FBA",
       "formIntro": "Fields marked as required help us quote accurately."
     },
@@ -349,20 +335,6 @@
         {
           "title": "Preparation and dispatch",
           "body": "After acceptance, we prepare and coordinate delivery to Noon."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Which products can I request for FBN?",
-          "a": "Products marked FBN-eligible in our catalogue for your market."
-        },
-        {
-          "q": "Will Noon accept my shipment?",
-          "a": "Acceptance is decided by Noon under its rules. We prepare products to the requirements you share with us."
-        },
-        {
-          "q": "Can I combine FBN with wholesale supply?",
-          "a": "Each RFQ uses one supply model. You can send separate requests for Noon FBN and Wholesale Supply."
         }
       ],
       "formTitle": "Request products for Noon FBN",
@@ -436,20 +408,6 @@
           "body": "After acceptance, we coordinate shipping to your destination."
         }
       ],
-      "faqs": [
-        {
-          "q": "Do I need to know the supplier?",
-          "a": "No. If you already have a supplier, share their details. If not, describe the product and we'll look for options."
-        },
-        {
-          "q": "How long will shipping take?",
-          "a": "It depends on the method, route and season. We confirm the expected timing in your quotation rather than estimating here."
-        },
-        {
-          "q": "Are duties and taxes included?",
-          "a": "Where they apply, duties and taxes are shown as a separate line in your quotation."
-        }
-      ],
       "formTitle": "Request China sourcing and logistics",
       "formIntro": "Approximate figures are fine — we'll confirm details with you."
     },
@@ -493,20 +451,6 @@
         {
           "title": "Ongoing operations",
           "body": "Storage, pick and pack and dispatch coordination as agreed."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Can I see my stock levels?",
-          "a": "Our team keeps records of inbound receipts, stock movements and dispatches, and can share them with you on request."
-        },
-        {
-          "q": "Is there a minimum volume?",
-          "a": "Minimum charges may apply to some services. They are shown in your quotation."
-        },
-        {
-          "q": "Which countries do you cover?",
-          "a": "We support customers in the UAE and KSA."
         }
       ],
       "formTitle": "Request a 3PL quotation",
@@ -573,20 +517,6 @@
           "body": "Your VA works through the agreed tasks."
         }
       ],
-      "faqs": [
-        {
-          "q": "Do you work on Amazon and Noon?",
-          "a": "Yes. We support Amazon and Noon stores in the UAE and KSA."
-        },
-        {
-          "q": "Can you improve existing listings?",
-          "a": "Yes. Listing optimisation and SEO content are part of our VA services."
-        },
-        {
-          "q": "Will optimised listings rank higher?",
-          "a": "Ranking depends on each marketplace's systems. We focus on accurate, well-structured content."
-        }
-      ],
       "formTitle": "Request virtual assistant support",
       "formIntro": "Tell us a little about your store."
     },
@@ -644,20 +574,6 @@
           "body": "Listings and stock readied for Amazon."
         }
       ],
-      "faqs": [
-        {
-          "q": "Can you get my brand registered?",
-          "a": "Brand registry is decided by Amazon and the relevant authorities. We can help you prepare, but the outcome is theirs to decide."
-        },
-        {
-          "q": "Do I need a product idea first?",
-          "a": "No. You can start with a category or goal and we'll research options with you."
-        },
-        {
-          "q": "What does it cost?",
-          "a": "Private label projects are quoted after we agree the scope."
-        }
-      ],
       "formTitle": "Start an Amazon private label enquiry",
       "formIntro": "Share where you are today — an idea is enough."
     },
@@ -709,20 +625,6 @@
         {
           "title": "Ready for Noon",
           "body": "Listings prepared for submission, as agreed."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Will Noon approve my brand?",
-          "a": "Approvals are decided by Noon under its rules. We help you understand and prepare for its brand requirements."
-        },
-        {
-          "q": "Can you help with packaging?",
-          "a": "Yes. We coordinate packaging and label details with your supplier."
-        },
-        {
-          "q": "Do you work with brands in both markets?",
-          "a": "Yes, we support sellers in the UAE and KSA."
         }
       ],
       "formTitle": "Start a Noon private label enquiry",

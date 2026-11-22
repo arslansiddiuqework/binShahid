@@ -30,7 +30,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T1.01** `pages` (block-based content) and `services` models + public API + admin editors (TipTap rich text, process steps, packages, disclaimers). *(TECH-03, PAGE-03)*
 - [x] **T1.02** Site shell: header (logo, nav, WhatsApp, quote CTA), footer (contact, legal), cookie banner.
 - [x] **T1.03** Main navigation **exactly** per PAGE-06 + mobile menu; responsive layout. *(PAGE-04, PAGE-06)*
-- [ ] **T1.04** `faqs` model (draft/published) + admin FAQ editor + FAQ block on service pages. *(AI-02 basic, VA-03)*
+- [x] **T1.04** `faqs` model (draft/published) + admin FAQ editor + FAQ block on service pages. *(AI-02 basic, VA-03)*
 - [x] **T1.05** Home + About Us (profile, founder, capabilities). *(PAGE-08, PAGE-01)*
 - [x] **T1.06** Contact / Request a Quote page + general enquiry form. *(PAGE-02)*
 - [x] **T1.07** Shared form system: zod schemas, contact block, consent, Turnstile, uploads, `service-requests` model + admin list/detail, confirmation page/email with reference. *(FORM-01)*
@@ -46,7 +46,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T1.17** Compliance content pass with `compliance-reviewer` agent (no GCC, no guarantees, no unoffered services, indicative-price wording). *(CTRY-01, CHN-04, PL-03, MKT-04)*
 - [ ] **T1.18** Responsive & accessibility QA (375/768/1280; Lighthouse ≥ 90). *(PAGE-04)*
 - [ ] **T1.19** Security baseline: HTTPS/HSTS, security headers, admin 2FA option, login rate limit, legal pages (draft). *(SEC-01..05, PAGE-07)*
-- [ ] **T1.20** Audit log service/middleware for sensitive changes + admin audit viewer. *(ADM-05)*
+- [x] **T1.20** Audit log service/middleware for sensitive changes + admin audit viewer. *(ADM-05)*
 - [ ] **T1.21** Phase 1 review (`/phase-review 1`) + staging deploy for client review.
 
 ## Phase 2 — Wholesale & quotations (PDF §14 Phase 2)
