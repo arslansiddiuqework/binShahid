@@ -5,8 +5,15 @@ import type { Route } from "./+types/about";
 import i18n from "~/i18n";
 import { Flag } from "~/components/layout/country-selector";
 import { CtaBand, Eyebrow, PageHero, Section, SectionHeading } from "~/components/sections/sections";
+import { RichText } from "~/components/sections/rich-text";
+import { cmsContent } from "~/lib/api.server";
+import type { AboutContent } from "@binshahid/shared/schemas";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
+
+export async function loader() {
+  return { content: await cmsContent<AboutContent>("pages", "about") };
+}
 
 export function meta({ matches }: Route.MetaArgs) {
   return pageMeta({ title: i18n.t("about.metaTitle"), description: i18n.t("about.metaDescription"), path: PATHS.about, siteUrl: rootSiteUrl(matches) });
@@ -14,25 +21,31 @@ export function meta({ matches }: Route.MetaArgs) {
 
 const VALUE_ICONS = [Eye, Target, ShieldCheck];
 
-export default function About() {
+export default function About({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
+  // CMS content (T1.01) with en.json fallback.
+  const cms = loaderData.content;
   const profile = t("about.profileBody", { returnObjects: true }) as string[];
-  const capabilities = t("about.capabilities", { returnObjects: true }) as string[];
+  const capabilities = cms?.capabilities ?? (t("about.capabilities", { returnObjects: true }) as string[]);
   const values = t("about.values", { returnObjects: true }) as { title: string; body: string }[];
 
   return (
     <>
-      <PageHero crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.about") }]} eyebrow={t("about.eyebrow")} title={t("about.title")} intro={t("about.intro")} />
+      <PageHero crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.about") }]} eyebrow={t("about.eyebrow")} title={cms?.title ?? t("about.title")} intro={cms?.intro ?? t("about.intro")} />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div className="flex flex-col gap-5">
             <SectionHeading eyebrow={t("about.eyebrow")} title={t("about.profileTitle")} />
-            {profile.map((p) => (
-              <p key={p} className="text-lg leading-relaxed text-body">
-                {p}
-              </p>
-            ))}
+            {cms ? (
+              <RichText html={cms.profileHtml} className="text-lg" />
+            ) : (
+              profile.map((p) => (
+                <p key={p} className="text-lg leading-relaxed text-body">
+                  {p}
+                </p>
+              ))
+            )}
           </div>
           <div className="grid gap-4">
             {values.map((v, i) => {
@@ -63,9 +76,9 @@ export default function About() {
           </div>
           <div className="flex flex-col gap-4">
             <Eyebrow>{t("about.founderEyebrow")}</Eyebrow>
-            <h2 className="text-3xl font-extrabold">{t("about.founderName")}</h2>
-            <p className="font-semibold text-saffron-700">{t("about.founderRole")}</p>
-            <p className="text-lg leading-relaxed text-body">{t("about.founderBio")}</p>
+            <h2 className="text-3xl font-extrabold">{cms?.founderName ?? t("about.founderName")}</h2>
+            <p className="font-semibold text-saffron-700">{cms?.founderRole ?? t("about.founderRole")}</p>
+            {cms ? <RichText html={cms.founderBioHtml} className="text-lg" /> : <p className="text-lg leading-relaxed text-body">{t("about.founderBio")}</p>}
           </div>
         </div>
       </Section>

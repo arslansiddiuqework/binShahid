@@ -18,7 +18,8 @@
     "leads": "Chat leads",
     "products": "Products",
     "audit": "Audit log",
-    "faqs": "FAQs"
+    "faqs": "FAQs",
+    "content": "Content"
   },
   "auth": {
     "signInTitle": "Sign in to the admin panel",
@@ -54,7 +55,8 @@
       "leads": "Visitors who left details in the chat.",
       "products": "Catalogue products, markets and MOQs (read-only for now).",
       "audit": "Who changed what, and when.",
-      "faqs": "Approved answers shown on service pages and used by the AI assistant."
+      "faqs": "Approved answers shown on service pages and used by the AI assistant.",
+      "content": "Edit service pages, About and legal pages."
     },
     "twofaWarning": "Two-factor authentication is off for your account. Turn it on in Account security."
   },
@@ -361,6 +363,82 @@
       "private_label_noon": "Noon private label",
       "wholesale": "Wholesale",
       "moq": "MOQ"
+    }
+  },
+  "content": {
+    "title": "Content",
+    "intro": "Edit service pages, About and legal pages. Changes appear on the website within a few minutes.",
+    "services": "Service pages",
+    "pages": "Pages",
+    "keys": {
+      "amazonFba": "Amazon FBA",
+      "noonFbn": "Noon FBN",
+      "china": "China sourcing & shipping",
+      "threePl": "3PL services",
+      "va": "Virtual assistant",
+      "amazonPl": "Amazon private label",
+      "noonPl": "Noon private label",
+      "about": "About us",
+      "terms": "Terms & conditions",
+      "privacy": "Privacy policy",
+      "cookies": "Cookie policy",
+      "payment-refund": "Payment & refund policy"
+    },
+    "updated": "Last updated {{date}}",
+    "disclaimerNote": "Required disclaimers (indicative prices, no guaranteed marketplace approvals, ledger notice) are added by the website automatically and can't be removed here.",
+    "fields": {
+      "title": "Page title",
+      "intro": "Intro",
+      "metaTitle": "Search title",
+      "metaDescription": "Search description",
+      "highlightsTitle": "Highlights heading",
+      "highlights": "Highlights",
+      "processTitle": "Process heading",
+      "processSteps": "Process steps",
+      "itemTitle": "Title {{n}}",
+      "itemBody": "Description",
+      "packages": "Packages",
+      "packageItems": "What's included",
+      "profileHtml": "Company profile",
+      "founderName": "Founder name",
+      "founderRole": "Founder role",
+      "founderBioHtml": "Founder bio",
+      "capabilities": "Capabilities",
+      "bodyHtml": "Page text",
+      "draft": "Show as draft"
+    },
+    "hints": {
+      "metaTitle": "Shown in search results and browser tabs (up to 90 characters).",
+      "metaDescription": "Shown under the title in search results (20–200 characters).",
+      "onePerLine": "One per line.",
+      "draft": "Keep on until the legal adviser approves the text.",
+      "packages": "Prices are shown as \"Price on request\"; final prices go in the quotation."
+    },
+    "packageModels": {
+      "monthly": "Monthly package",
+      "per_listing": "Per listing",
+      "custom_project": "Custom project"
+    },
+    "addItem": "Add item",
+    "removeItem": "Remove item {{n}}",
+    "save": "Save changes",
+    "reset": "Discard changes",
+    "saved": "Saved. The website updates within a few minutes.",
+    "fixErrors": "Fix the highlighted fields and save again.",
+    "empty": "No content yet. Run the seed script to add starter content.",
+    "linkPrompt": "Link address (leave empty to remove the link)",
+    "toolbar": "Formatting",
+    "tools": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "h2": "Heading",
+      "h3": "Subheading",
+      "bullet": "Bulleted list",
+      "ordered": "Numbered list",
+      "quote": "Quote",
+      "link": "Link",
+      "undo": "Undo",
+      "redo": "Redo"
     }
   }
 }

@@ -11,6 +11,9 @@ import { PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS } from "./catalogue.placeh
 import { PLACEHOLDER_SITE } from "./placeholders.ts";
 import { FaqModel } from "../modules/faqs/faq.model.ts";
 import { SEED_FAQS } from "./faqs.seed.ts";
+import { PageModel, ServiceContentModel } from "../modules/content/content.models.ts";
+import { SEED_PAGES, SEED_SERVICES } from "./content.seed.ts";
+import type { PageKey, ServiceKey } from "@binshahid/shared/schemas";
 
 /**
  * Local/staging seed (T0.09). Writes settings defaults and [PLACEHOLDER] company details.
@@ -63,6 +66,13 @@ async function main() {
   } else {
     console.log("FAQs already present — left unchanged");
   }
+
+  // CMS content: inserted only where missing, never overwriting edits.
+  await Promise.all([ServiceContentModel.init(), PageModel.init()]);
+  let content = 0;
+  for (const [key, c] of Object.entries(SEED_SERVICES) as [ServiceKey, unknown][]) content += (await ServiceContentModel.updateOne({ key }, { $setOnInsert: { key, content: c, published: true } }, { upsert: true })).upsertedCount;
+  for (const [key, c] of Object.entries(SEED_PAGES) as [PageKey, unknown][]) content += (await PageModel.updateOne({ key }, { $setOnInsert: { key, content: c, published: true } }, { upsert: true })).upsertedCount;
+  console.log(`Content: ${content} pages/services added`);
 }
 
 main()

@@ -78,3 +78,16 @@ export async function faqsFor(category: FaqCategory, country?: Country | null): 
     return [];
   }
 }
+
+/**
+ * CMS content for a service or page (T1.01). Returns null if missing or the API is unavailable,
+ * so pages fall back to the copy in en.json. HTML fields are sanitised by the API on save.
+ */
+export async function cmsContent<T>(kind: "services" | "pages", key: string): Promise<T | null> {
+  try {
+    const { status, body } = await apiGet<{ content: T }>(`/${kind}/${encodeURIComponent(key)}`, { timeoutMs: 3000 });
+    return status === 200 ? body.content : null;
+  } catch {
+    return null;
+  }
+}

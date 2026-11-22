@@ -17,7 +17,8 @@ import { FormCard } from "~/components/forms/form-kit";
 import { CtaBand, Disclaimer, FaqSection, FeatureCard, PageHero, ProcessSteps, Section, SectionHeading } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { serviceByPath, type ServiceDef } from "~/content/services";
-import { catalogueApi, faqsFor } from "~/lib/api.server";
+import { catalogueApi, cmsContent, faqsFor } from "~/lib/api.server";
+import type { ServiceContent } from "@binshahid/shared/schemas";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
 import { useRootData } from "~/lib/root-data";
@@ -33,15 +34,15 @@ export async function loader({ request }: Route.LoaderArgs) {
     const [AE, SA] = await Promise.all([catalogueApi.eligible(service.marketplace, "AE"), catalogueApi.eligible(service.marketplace, "SA")]);
     eligible = { AE, SA };
   }
-  const faqs = await faqsFor(service.formType, await getCountry(request));
-  return { key: service.key, path: service.path, eligible, faqs };
+  const [faqs, content] = await Promise.all([faqsFor(service.formType, await getCountry(request)), cmsContent<ServiceContent>("services", service.key)]);
+  return { key: service.key, path: service.path, eligible, faqs, content };
 }
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
   if (!loaderData) return [{ title: i18n.t("notFound.metaTitle") }];
   return pageMeta({
-    title: i18n.t(`services.${loaderData.key}.metaTitle`),
-    description: i18n.t(`services.${loaderData.key}.metaDescription`),
+    title: loaderData.content?.metaTitle ?? i18n.t(`services.${loaderData.key}.metaTitle`),
+    description: loaderData.content?.metaDescription ?? i18n.t(`services.${loaderData.key}.metaDescription`),
     path: loaderData.path,
     siteUrl: rootSiteUrl(matches),
     jsonLd: [
@@ -49,7 +50,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
         "@context": "https://schema.org",
         "@type": "Service",
         name: i18n.t(`services.${loaderData.key}.cardTitle`),
-        description: i18n.t(`services.${loaderData.key}.metaDescription`),
+        description: loaderData.content?.metaDescription ?? i18n.t(`services.${loaderData.key}.metaDescription`),
         provider: { "@type": "Organization", name: "BinShahid Trading" },
         areaServed: ["United Arab Emirates", "Saudi Arabia"],
       },
@@ -65,9 +66,11 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   const { config } = useRootData();
   const service = serviceByPath(loaderData.path) as ServiceDef;
   const k = `services.${service.key}`;
-  const process = t(`${k}.process`, { returnObjects: true }) as Item[];
+  // CMS content (T1.01) with en.json fallback; disclaimers always come from code.
+  const cms = loaderData.content;
+  const process = cms?.processSteps ?? (t(`${k}.process`, { returnObjects: true }) as Item[]);
   const faqs: Faq[] = loaderData.faqs.map((f) => ({ q: f.question, a: f.answer }));
-  const highlights = i18n.exists(`${k}.highlights`) ? (t(`${k}.highlights`, { returnObjects: true }) as Item[]) : [];
+  const highlights = cms?.highlights ?? (i18n.exists(`${k}.highlights`) ? (t(`${k}.highlights`, { returnObjects: true }) as Item[]) : []);
   const wa = whatsappHref(config.whatsappNumber, t(`${k}.cardTitle`));
   const waProps = config.whatsappNumber ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const Icon = service.icon;
@@ -81,8 +84,8 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       <PageHero
         crumbs={[{ label: t("nav.home"), to: "/" }, { label: t(`nav.${service.key}`) }]}
         eyebrow={t(`${k}.eyebrow`)}
-        title={t(`${k}.title`)}
-        intro={t(`${k}.intro`)}
+        title={cms?.title ?? t(`${k}.title`)}
+        intro={cms?.intro ?? t(`${k}.intro`)}
         actions={
           <>
             <Button asChild size="lg">
@@ -125,10 +128,10 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       {service.key === "threePl" ? (
         <ThreePlServices />
       ) : service.key === "va" ? (
-        <VaServices />
+        <VaServices packages={cms?.packages} />
       ) : (
         <Section>
-          <SectionHeading eyebrow={t(`${k}.eyebrow`)} title={t(`${k}.highlightsTitle`)} />
+          <SectionHeading eyebrow={t(`${k}.eyebrow`)} title={cms?.highlightsTitle ?? t(`${k}.highlightsTitle`)} />
           <div className={cn("mt-10 grid gap-5 sm:grid-cols-2", highlights.length > 4 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
             {highlights.map((h) => (
               <FeatureCard key={h.title} icon={<Sparkles />} title={h.title} body={h.body} />
@@ -141,7 +144,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       )}
 
       <Section tone="white">
-        <ProcessSteps title={t(`${k}.processTitle`)} steps={process} />
+        <ProcessSteps title={cms?.processTitle ?? t(`${k}.processTitle`)} steps={process} />
         {(service.key === "threePl" || service.key === "va") && <div className="mt-8 grid gap-3 md:grid-cols-2">{disclaimers}</div>}
       </Section>
 
@@ -300,8 +303,12 @@ function ThreePlPricing() {
   );
 }
 
-function VaServices() {
+function VaServices({ packages }: { packages?: ServiceContent["packages"] }) {
   const { t } = useTranslation();
+  const pkg = (m: (typeof VA_PRICING_MODELS)[number]) => {
+    const c = packages?.find((p) => p.model === m);
+    return c ?? { title: t(`services.va.packages.${m}.title`), body: t(`services.va.packages.${m}.body`), items: t(`services.va.packages.${m}.items`, { returnObjects: true }) as string[] };
+  };
   return (
     <>
       <Section>
@@ -323,11 +330,11 @@ function VaServices() {
                 i === 0 ? "border-saffron-500 bg-white text-ink-900 shadow-2xl md:-translate-y-3" : "border-white/10 bg-white/5 text-white backdrop-blur",
               )}
             >
-              <h3 className={cn("text-xl font-bold", i !== 0 && "text-white")}>{t(`services.va.packages.${m}.title`)}</h3>
-              <p className={cn("text-sm", i === 0 ? "text-muted-foreground" : "text-ink-200")}>{t(`services.va.packages.${m}.body`)}</p>
+              <h3 className={cn("text-xl font-bold", i !== 0 && "text-white")}>{pkg(m).title}</h3>
+              <p className={cn("text-sm", i === 0 ? "text-muted-foreground" : "text-ink-200")}>{pkg(m).body}</p>
               <p className={cn("font-display text-2xl font-extrabold", i === 0 ? "text-ink-900" : "text-saffron-400")}>{t("services.va.packagePrice")}</p>
               <ul className="flex flex-col gap-2.5">
-                {(t(`services.va.packages.${m}.items`, { returnObjects: true }) as string[]).map((item) => (
+                {pkg(m).items.map((item) => (
                   <li key={item} className={cn("flex items-start gap-2 text-sm", i === 0 ? "text-body" : "text-ink-100")}>
                     <Check className={cn("mt-0.5 size-4 shrink-0", i === 0 ? "text-teal-600" : "text-saffron-400")} aria-hidden="true" />
                     {item}

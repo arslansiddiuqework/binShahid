@@ -27,7 +27,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 > **Rule for every feature task from Phase 1 on:** "build X" means **Mongoose model + shared zod schema + API routes + admin screen (if admins manage it) + frontend UI + tests**, unless the task says otherwise.
 
 ## Phase 1 — Website launch (PDF §14 Phase 1)
-- [ ] **T1.01** `pages` (block-based content) and `services` models + public API + admin editors (TipTap rich text, process steps, packages, disclaimers). *(TECH-03, PAGE-03)*
+- [x] **T1.01** `pages` (block-based content) and `services` models + public API + admin editors (TipTap rich text, process steps, packages, disclaimers). *(TECH-03, PAGE-03)*
 - [x] **T1.02** Site shell: header (logo, nav, WhatsApp, quote CTA), footer (contact, legal), cookie banner.
 - [x] **T1.03** Main navigation **exactly** per PAGE-06 + mobile menu; responsive layout. *(PAGE-04, PAGE-06)*
 - [x] **T1.04** `faqs` model (draft/published) + admin FAQ editor + FAQ block on service pages. *(AI-02 basic, VA-03)*

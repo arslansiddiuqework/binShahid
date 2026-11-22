@@ -5,11 +5,16 @@
 
 ## Current status
 - **Phase:** 0 complete → 1 (website launch) in progress
-- **Next task:** remaining Phase 1 items — T1.01 CMS pages, T1.04 FAQs, T1.12 AI chatbot, T1.13 AI evals, T1.15–T1.21
+- **Next task:** remaining Phase 1 items — T1.12 AI chatbot, T1.13 AI evals, T1.15–T1.19, T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-22 — T1.01 CMS for service, About and legal pages
+- Done: `services` and `pages` collections (unique `key`, content validated by shared zod schemas in `packages/shared/src/schemas/content.ts`); `GET /v1/public/services/:key`, `GET /v1/public/pages/:key` (Redis-cached, cleared on save); `GET /v1/admin/content`, `PUT /v1/admin/content/services/:key` and `/pages/:key` for content editors (CSRF, audit entries `service`/`page`); rich text sanitised with sanitize-html against an allow-list (`apps/api/src/lib/sanitize.ts`); seed copies the current website copy into the CMS without overwriting edits. Website service, About and legal pages read CMS content and fall back to `en.json` if the API is down. Admin **Content** screen with TipTap editor (headings, lists, links, quotes), item lists for highlights/process steps, VA packages, legal "draft" switch.
+- Decision: content is structured per page (fields) rather than free-form blocks, so layouts stay consistent; required disclaimers stay in code and can't be edited away (docs/07).
+- Tests: `content.int.test.ts` (public read, 404/400, editor update + cache clear + audit, invalid content 400, XSS sanitised, role checks).
 
 ### 2026-11-22 — T0.15 production images built and smoke-tested — Phase 0 complete
 - Done: api, web and caddy images build (BuildKit pnpm cache). Smoke test on the dev network with production env and a read-only filesystem: API `/v1/health/ready` → mongo + redis true; worker heartbeat healthy; web SSR renders 9 UAE products from the production API; containers run as `node`; `dist/seed/create-admin.js` bundled; `caddy validate` passes with the production Caddyfile; admin SPA served from `/srv/admin`.
