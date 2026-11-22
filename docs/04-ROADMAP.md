@@ -22,7 +22,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [x] **T0.12** API foundation: config, pino logging, helmet, CORS (web/admin origins only), Mongoose `sanitizeFilter` + `rejectOperatorKeys` middleware, `validate(zod)` middleware, error format, pagination helper, OpenAPI generation.
 - [x] **T0.13** Redis foundation: rate-limit middleware, cache helper with clearing on update, BullMQ queues + `worker.ts` entrypoint with a sample job.
 - [x] **T0.14** Admin app shell: layout, sidebar by role, login/logout/2FA, TanStack Query API client with CSRF, generic data table + form components (reused by every admin screen).
-- [ ] **T0.15** Production Docker: multi-stage Dockerfiles (non-root), `docker-compose.prod.yml`, Caddyfile (HTTPS for web/admin/api subdomains). *Done when:* the prod compose stack runs locally.
+- [x] **T0.15** Production Docker: multi-stage Dockerfiles (non-root), `docker-compose.prod.yml`, Caddyfile (HTTPS for web/admin/api subdomains). *Done when:* the prod compose stack runs locally.
 
 > **Rule for every feature task from Phase 1 on:** "build X" means **Mongoose model + shared zod schema + API routes + admin screen (if admins manage it) + frontend UI + tests**, unless the task says otherwise.
 

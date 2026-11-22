@@ -7,11 +7,11 @@ FROM base AS build
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/web/package.json apps/web/
-RUN pnpm install --frozen-lockfile --filter @binshahid/web...
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir /pnpm/store --filter @binshahid/web...
 COPY packages/shared packages/shared
 COPY apps/web apps/web
-RUN pnpm --filter @binshahid/web build \
- && pnpm --filter @binshahid/web deploy --prod --config.inject-workspace-packages=true /out \
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm --filter @binshahid/web build \
+ && pnpm --filter @binshahid/web deploy --prod --store-dir /pnpm/store --config.inject-workspace-packages=true /out \
  && cp -r apps/web/build /out/build
 
 FROM node:26-slim AS runtime

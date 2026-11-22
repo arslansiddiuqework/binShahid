@@ -4,12 +4,16 @@
 > A new session should read this file first to know where things stand.
 
 ## Current status
-- **Phase:** 0 — Foundation
-- **Next task:** T0.15 production image build; then remaining Phase 1 items (T1.01 CMS pages, T1.04 FAQs, T1.12 AI chatbot, T1.15–T1.21)
+- **Phase:** 0 complete → 1 (website launch) in progress
+- **Next task:** remaining Phase 1 items — T1.01 CMS pages, T1.04 FAQs, T1.12 AI chatbot, T1.13 AI evals, T1.15–T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-22 — T0.15 production images built and smoke-tested — Phase 0 complete
+- Done: api, web and caddy images build (BuildKit pnpm cache). Smoke test on the dev network with production env and a read-only filesystem: API `/v1/health/ready` → mongo + redis true; worker heartbeat healthy; web SSR renders 9 UAE products from the production API; containers run as `node`; `dist/seed/create-admin.js` bundled; `caddy validate` passes with the production Caddyfile; admin SPA served from `/srv/admin`.
+- Phase 0: all 15 tasks ticked; review updated (`docs/reviews/PHASE-0-REVIEW.md`).
 
 ### 2026-11-22 — Public website fully working on the API (owner request)
 - Done:

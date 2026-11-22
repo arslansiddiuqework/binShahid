@@ -5,7 +5,7 @@ WORKDIR /repo
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/admin/package.json apps/admin/
-RUN pnpm install --frozen-lockfile --filter @binshahid/admin...
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir /pnpm/store --filter @binshahid/admin...
 COPY packages/shared packages/shared
 COPY apps/admin apps/admin
 # The admin calls /v1 on its own domain; Caddy proxies that to the API (same-origin cookies).

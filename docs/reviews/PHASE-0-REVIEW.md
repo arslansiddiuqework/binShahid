@@ -3,7 +3,7 @@
 Date: 22 Nov 2026 · Branch: `feat/web-frontend` · Reviewer: Claude Code (`/phase-review 0`)
 
 ## Summary
-The foundation is in place and tested: monorepo, shared package, API foundation, Redis/queues, adapters, settings + media, admin auth with required 2FA for privileged roles, admin app shell, i18n, seed scripts, CI, Docker dev and production definitions. **Two items remain open: the dev Docker image build (T0.11) and the production image build (T0.15)**, both blocked on running pnpm 12's native binary inside `node:26-slim` and a very slow connection to npm/Docker Hub. Everything else in Phase 0 is done and verified.
+The foundation is in place and tested: monorepo, shared package, API foundation, Redis/queues, adapters, settings + media, admin auth with required 2FA for privileged roles, admin app shell, i18n, seed scripts, CI, Docker dev and production definitions. All 15 Phase 0 tasks are done and verified, including the Docker dev stack and production images.
 
 ## Tasks
 | Task | Status | Evidence |
@@ -18,11 +18,11 @@ The foundation is in place and tested: monorepo, shared package, API foundation,
 | T0.08 Content lint | ✅ | `apps/web/tests/content-lint.test.ts`, admin i18n test |
 | T0.09 Seed + create-admin | ✅ | Run against MongoDB 9.0 replica set; refuses production |
 | T0.10 Env + README + staging | ✅ | `config/env.ts` + tests, README, `docs/DEPLOY.md` |
-| T0.11 Docker dev | ⚠️ partial | Mongo (rs0 auto-init), Redis, RustFS, Mailpit run in compose and served the admin test; the shared dev image (api/worker/web/admin containers) failed to build — see open issues |
+| T0.11 Docker dev | ✅ | All services run in compose (mongo rs0, redis, RustFS, Mailpit, api, worker, web, admin); seed in the API container; E2E 51/51 against the stack |
 | T0.12 API foundation | ✅ | `health.test.ts` (headers, CORS, operator keys, malformed JSON, OpenAPI) |
 | T0.13 Redis foundation | ✅ | `redis-jobs.int.test.ts` (cache, BullMQ processing + retry), rate-limit tests |
 | T0.14 Admin shell | ✅ | Browser: login, role-based menu, settings, admins table, 2FA |
-| T0.15 Production Docker | ⚠️ partial | Dockerfiles (multi-stage, non-root), Caddyfile, `docker-compose.prod.yml` validated with `docker compose config`; images not yet built |
+| T0.15 Production Docker | ✅ | api/web/caddy images built; smoke test with production env on a read-only filesystem: API ready, worker heartbeat healthy, web renders catalogue, containers run as `node`; `caddy validate` passes |
 
 ## Security checklist (docs/08) — Phase 0 scope
 | Item | Status | Evidence / note |
@@ -48,7 +48,7 @@ The foundation is in place and tested: monorepo, shared package, API foundation,
 
 ## Open issues
 **Must fix before Phase 0 is closed**
-1. **Dev and production images don't build yet.** In the first build, `pnpm` (v12 ships as a native binary) exited with 139 (segmentation fault) inside `node:26-slim` on this Apple Silicon Docker VM. A repro is running; downloads from npm are very slow on this connection. Options if it's confirmed: pin the official pnpm standalone binary for linux-arm64/x64, use a Debian-based image with a different libc build, or build in CI (GitHub runners, x64) where the issue may not occur.
+1. ~~Docker images didn't build~~ — fixed: the crash was `pnpm config set --global` in the dev image, not pnpm itself; all images now build and run.
 
 **Before production**
 2. Public website CSP with nonces (T1.19).
@@ -59,4 +59,4 @@ The foundation is in place and tested: monorepo, shared package, API foundation,
 Q-01/Q-02 (payments), Q-04 (customer portal), Q-05 (contact + WhatsApp), Q-12 (brand), Q-15 (optional services).
 
 ## Verdict
-Phase 0 is **ready except the Docker image builds**. The application code, tests and admin foundation are complete; the remaining work is infrastructure packaging.
+**Phase 0 is complete.** All 15 tasks are done and verified; remaining items (public CSP, self-hosted MongoDB auth) are tracked for Phase 1 / launch.
