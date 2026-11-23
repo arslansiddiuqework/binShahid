@@ -59,13 +59,13 @@ Task IDs refer to `04-ROADMAP.md`.
 | 10 | Admin payment dashboard fields | PAY-07 | P3 | T3.10 | ☐ |
 | 10 | No raw card storage | PAY-08 | P3 | T3.06 | ☐ |
 | 10 | Gateway approval dependency; fees with provider | PAY-09 | P3 | T3.06, Q-01/Q-02 | ☐ |
-| 11 | AI answers on all listed topics | AI-01 | P1 / P4 | T1.12, T4.04 | ◐ |
+| 11 | AI answers on all listed topics | AI-01 | P1 / P4 | T1.12 ✅, T4.04 | ◐ |
 | 11 | Admin FAQ library | AI-02 | P1 / P4 | T1.04, T4.03 | ☐ |
 | 11 | Pricing/rate-card DB | AI-03 | P4 | T4.01 | ☐ |
 | 11 | Example 3PL rate items | AI-04 | P4 | T4.01 | ☐ |
 | 11 | Other rate cards (China, VA, listing, PL) | AI-05 | P4 | T4.01 | ☐ |
-| 11 | Only approved data; never invent | AI-06 | P1 | T1.12, T1.13, T4.05 | ☐ |
-| 11 | Unknown/custom → collect details → human | AI-07 | P1 | T1.12 | ◐ |
+| 11 | Only approved data; never invent | AI-06 | P1 | T1.12 ✅, T1.13, T4.05 | ◐ |
+| 11 | Unknown/custom → collect details → human | AI-07 | P1 | T1.12 ✅ | ☑ |
 | 11 | Lead capture → dashboard/email/CRM | AI-08 | P1 / P4 | T1.12, T4.07 | ◐ |
 | 11 | Human handoff / WhatsApp | AI-09 | P1 | T1.11, T1.12 | ☑ |
 | 12 | Admin manages everything listed | ADM-01 | P1–P4 | per phase | ☐ |

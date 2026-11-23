@@ -7,3 +7,4 @@ export * from "./catalogue.ts";
 export * from "./admin.ts";
 export * from "./faq.ts";
 export * from "./content.ts";
+export * from "./chat.ts";

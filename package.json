@@ -23,7 +23,8 @@
     "create-admin": "pnpm --filter @binshahid/api create-admin",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose stop",
-    "docker:logs": "docker compose logs -f api worker"
+    "docker:logs": "docker compose logs -f api worker",
+    "ai:eval": "pnpm --filter @binshahid/api ai:eval"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

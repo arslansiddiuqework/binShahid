@@ -5,11 +5,18 @@
 
 ## Current status
 - **Phase:** 0 complete → 1 (website launch) in progress
-- **Next task:** remaining Phase 1 items — T1.12 AI chatbot, T1.13 AI evals, T1.15–T1.19, T1.21
+- **Next task:** T1.13 run the AI eval suite (needs owner OK: real API cost), then T1.15–T1.19, T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-23 — T1.12 AI chatbot v1; T1.13 eval suite built (not yet run)
+- Done: Claude adapter (`adapters/ai/claude.ts`, @anthropic-ai/sdk 1.x) behind `AiProvider`; `POST /v1/public/chat` (chat rate limit, Turnstile on first message); tools `search_faqs`, `create_lead`, `handoff_to_human`; system prompt in `apps/api/src/ai/system-prompt.ts`; guardrails (`ai/guardrails.ts`); `chat-sessions` transcripts with token/cost tracking; monthly budget counter in Redis; per-session message cap; admin **AI chats** screen for sales (flags, leads, cost, transcript). Website widget is now a real conversation, falling back to WhatsApp + the lead form when the assistant is off, over budget or at its limit. Design notes in ADR-012.
+- Tests: `chat.int.test.ts` (7: disabled state, FAQ-only answers with drafts hidden, invented price and "GCC" replaced + flagged, lead only with consent and linked to the session, session limit and budget, card numbers stripped, sales-only transcripts); `guardrails.test.ts` (3). Browser: widget at 375px (conversation + unavailable state); CMS edit via TipTap reached the website.
+- T1.13: `tests/ai-evals/cases.yaml` (12 cases from docs/05; case 2 waits for `get_rate` in Phase 4) + `faqs.yaml` fixtures; `pnpm ai:eval` runs them against the real Claude API and writes `tests/ai-evals/last-report.json`. Not run yet — costs real API usage, waiting for the owner's OK. A reply replaced by a guardrail counts as a failure, so the gate measures the model, not just the filter.
+- Fix: admin Content "Saved" message no longer disappears after the list refetches.
+- Note: Docker dev containers need `docker compose run --rm deps` after new packages; the npm registry was very slow today.
 
 ### 2026-11-22 — T1.01 CMS for service, About and legal pages
 - Done: `services` and `pages` collections (unique `key`, content validated by shared zod schemas in `packages/shared/src/schemas/content.ts`); `GET /v1/public/services/:key`, `GET /v1/public/pages/:key` (Redis-cached, cleared on save); `GET /v1/admin/content`, `PUT /v1/admin/content/services/:key` and `/pages/:key` for content editors (CSRF, audit entries `service`/`page`); rich text sanitised with sanitize-html against an allow-list (`apps/api/src/lib/sanitize.ts`); seed copies the current website copy into the CMS without overwriting edits. Website service, About and legal pages read CMS content and fall back to `en.json` if the API is down. Admin **Content** screen with TipTap editor (headings, lists, links, quotes), item lists for highlights/process steps, VA packages, legal "draft" switch.

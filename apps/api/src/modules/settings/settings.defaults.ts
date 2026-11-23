@@ -44,7 +44,7 @@ export function defaultSettings(env: Env): { [K in SettingsKey]: SettingsValue<K
     },
     "ai-settings": {
       enabled: false,
-      model: "claude-haiku-5-5",
+      model: "claude-opus-5-5",
       monthlyBudgetUsd: 50,
       maxMessagesPerSession: 30,
       handoffMessage: "Our team will contact you shortly. You can also reach us on WhatsApp.",

@@ -50,11 +50,15 @@ export function ContentPage() {
   useEffect(() => {
     if (!selected && data) setSelected(data.services[0] ? { kind: "services", key: data.services[0].key as ServiceKey } : null);
   }, [data, selected]);
+  // Load the document when it changes (including the refetch after saving).
   useEffect(() => {
     setDraft(doc ? structuredClone(doc.content) : null);
+  }, [doc]);
+  // Clear messages only when the editor switches to another page.
+  useEffect(() => {
     setErrors({});
     setSaved(false);
-  }, [doc]);
+  }, [selected?.kind, selected?.key]);
 
   const save = useMutation({
     mutationFn: (v: Content) => api(`/content/${selected!.kind}/${selected!.key}`, { method: "PUT", json: v }),

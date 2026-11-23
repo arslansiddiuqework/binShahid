@@ -984,8 +984,8 @@
     "open": "Open chat assistant",
     "close": "Close chat",
     "title": "BinShahid assistant",
-    "status": "Our team usually replies on WhatsApp",
-    "greeting": "Hello! Our AI assistant is coming soon. Our team is happy to help on WhatsApp, or leave your details below and we'll contact you.",
+    "status": "AI assistant · answers from approved information",
+    "greeting": "Hello! Ask me about our services, MOQs or how we work. For prices and custom quotes, our team will follow up with a quotation.",
     "whatsapp": "Chat with our team on WhatsApp",
     "leaveDetails": "Leave your details",
     "topicsTitle": "Popular topics",
@@ -1001,7 +1001,14 @@
     "sent": "Thanks — our team will contact you.",
     "back": "Back",
     "whatsappShort": "WhatsApp",
-    "quantityPlaceholder": "Approximate quantity"
+    "quantityPlaceholder": "Approximate quantity",
+    "you": "You said",
+    "assistant": "Assistant said",
+    "thinking": "Checking approved information…",
+    "inputLabel": "Your question",
+    "inputPlaceholder": "Ask about our services…",
+    "send": "Send",
+    "unavailable": "Our assistant isn't available right now. Our team is happy to help on WhatsApp, or leave your details and we'll contact you."
   },
   "cookies": {
     "title": "Cookies",

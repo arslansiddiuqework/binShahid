@@ -5,8 +5,15 @@ import { createMockPaymentProvider, MOCK_SIGNATURE_HEADER, signMockPayload } fro
 
 describe("adapter factory (T0.07)", () => {
   it("builds mock/default providers from env", () => {
-    const a = createAdapters(parseEnv({ EMAIL_PROVIDER: "mock", STORAGE_PROVIDER: "mock" }));
+    const a = createAdapters(parseEnv({ EMAIL_PROVIDER: "mock", STORAGE_PROVIDER: "mock", AI_PROVIDER: "mock" }));
     expect([a.payments.id, a.email.id, a.whatsapp.id, a.crm.id, a.ai.id, a.storage.id]).toEqual(["mock", "mock", "mock", "none", "mock", "mock"]);
+  });
+
+  it("uses Claude for AI by default, unavailable without an API key", () => {
+    const a = createAdapters(parseEnv({}));
+    expect(a.ai.id).toBe("claude");
+    expect(a.ai.available).toBe(false);
+    expect(createAdapters(parseEnv({ ANTHROPIC_API_KEY: "sk-test" })).ai.available).toBe(true);
   });
 
   it("uses SMTP (Mailpit) and S3 by default", () => {

@@ -19,7 +19,8 @@
     "products": "Products",
     "audit": "Audit log",
     "faqs": "FAQs",
-    "content": "Content"
+    "content": "Content",
+    "chats": "AI chats"
   },
   "auth": {
     "signInTitle": "Sign in to the admin panel",
@@ -56,7 +57,8 @@
       "products": "Catalogue products, markets and MOQs (read-only for now).",
       "audit": "Who changed what, and when.",
       "faqs": "Approved answers shown on service pages and used by the AI assistant.",
-      "content": "Edit service pages, About and legal pages."
+      "content": "Edit service pages, About and legal pages.",
+      "chats": "Read AI assistant conversations and see which ones were flagged."
     },
     "twofaWarning": "Two-factor authentication is off for your account. Turn it on in Account security."
   },
@@ -440,5 +442,25 @@
       "undo": "Undo",
       "redo": "Redo"
     }
+  },
+  "chats": {
+    "title": "AI chats",
+    "intro": "Conversations with the website assistant. Replies that broke a rule were replaced with the handoff message and flagged.",
+    "firstMessage": "First message",
+    "messages": "Messages",
+    "market": "Market",
+    "outcome": "Outcome",
+    "flagged": "Flagged",
+    "lead": "Lead",
+    "handoff": "Handoff",
+    "cost": "Cost",
+    "view": "View",
+    "onlyFlagged": "Show flagged only",
+    "transcript": "Transcript",
+    "close": "Close",
+    "visitor": "Visitor",
+    "assistant": "Assistant",
+    "tools": "Tools used",
+    "blocked": "Blocked because"
   }
 }

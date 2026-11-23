@@ -1,15 +1,25 @@
 {
   "version": "0.0.1",
   "configurations": [
+    { "name": "web", "url": "http://localhost:3000", "port": 3000 },
+    { "name": "admin", "url": "http://localhost:5174", "port": 5174 },
     {
-      "name": "web",
-      "url": "http://localhost:3000",
-      "port": 3000
+      "name": "host-api",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd apps/api && PATH=/Users/arslansiddique/.nvm/versions/node/v26.13.1/bin:$PATH NODE_ENV=development API_PORT=4100 API_URL=http://localhost:4100 MONGO_URI='mongodb://localhost:27018/binshahid?replicaSet=rs0&directConnection=true' REDIS_URL=redis://localhost:6379 STORAGE_PROVIDER=mock EMAIL_PROVIDER=mock AI_PROVIDER=mock CORS_ORIGINS=http://localhost:3100,http://localhost:5175 WEB_URL=http://localhost:3100 ADMIN_URL=http://localhost:5175 /Users/arslansiddique/.nvm/versions/node/v26.13.1/bin/pnpm exec tsx src/server.ts"],
+      "port": 4100
     },
     {
-      "name": "admin",
-      "url": "http://localhost:5174",
-      "port": 5174
+      "name": "host-web",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd apps/web && PATH=/Users/arslansiddique/.nvm/versions/node/v26.13.1/bin:$PATH API_INTERNAL_URL=http://localhost:4100 PUBLIC_API_URL=http://localhost:4100 /Users/arslansiddique/.nvm/versions/node/v26.13.1/bin/pnpm exec react-router dev --port 3100"],
+      "port": 3100
+    },
+    {
+      "name": "host-admin",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd apps/admin && PATH=/Users/arslansiddique/.nvm/versions/node/v26.13.1/bin:$PATH VITE_API_PROXY=http://localhost:4100 /Users/arslansiddique/.nvm/versions/node/v26.13.1/bin/pnpm exec vite --port 5175 --strictPort"],
+      "port": 5175
     }
   ]
 }

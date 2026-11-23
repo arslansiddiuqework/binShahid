@@ -38,7 +38,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [x] **T1.09** China Sourcing & Logistics page + full form (CHN-02); claims controlled by flags (CHN-04). *(CHN-01, CHN-02, CHN-04)* 🛑 Q-15
 - [x] **T1.10** 3PL, Virtual Assistant, Amazon PL, Noon PL pages with process steps, packages, disclaimers, forms. *(TPL-01 info, TPL-06, VA-01..04, PL-01..04)*
 - [x] **T1.11** WhatsApp click-to-chat everywhere (header, footer, chat widget). *(AI-09)* 🛑 Q-05
-- [ ] **T1.12** AI chatbot v1: widget + `POST /v1/public/chat` + tools `search_faqs`, `create_lead`, `handoff_to_human`; FAQ-only answers; transcripts in `chat-sessions`; rate limits & budget. *(AI-01, AI-06, AI-07, AI-08, AI-09, AI-10)*
+- [x] **T1.12** AI chatbot v1: widget + `POST /v1/public/chat` + tools `search_faqs`, `create_lead`, `handoff_to_human`; FAQ-only answers; transcripts in `chat-sessions`; rate limits & budget. *(AI-01, AI-06, AI-07, AI-08, AI-09, AI-10)*
 - [ ] **T1.13** AI eval suite v1 (`tests/ai-evals`) — must-refuse & must-handoff cases pass 100%. *(AI-06)*
 - [x] **T1.14** Email notifications: new enquiry, new lead → recipients from `notification-settings`. *(ADM-03, ADM-04)* 🛑 Q-05
 - [ ] **T1.15** SEO: metadata per page, sitemap, robots, schema.org, OG images, clean slugs. *(TECH-01)*

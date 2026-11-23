@@ -14,9 +14,9 @@ import { recordAudit } from "../audit/audit.service.ts";
 /** Leads from the chat widget (AI-07, AI-08); routed to the team by email and CRM (if chosen, Q-06). */
 export function createLeadsService({ notifier, settings, crm, fallbackRecipients }: { notifier: Notifier; settings: SettingsService; crm: CrmProvider; fallbackRecipients: string[] }) {
   return {
-    async create(input: ChatLeadInput) {
+    async create(input: ChatLeadInput, link: { chatSession?: string } = {}) {
       const { consent: _consent, ...data } = input;
-      const doc = await LeadModel.create({ ...data, company: data.company || undefined, whatsapp: data.whatsapp || undefined, quantity: data.quantity || undefined, source: "chatbot", status: "new", consentAt: new Date() });
+      const doc = await LeadModel.create({ ...data, company: data.company || undefined, whatsapp: data.whatsapp || undefined, quantity: data.quantity || undefined, source: "chatbot", status: "new", consentAt: new Date(), ...(link.chatSession ? { chatSession: link.chatSession } : {}) });
       const to = await teamRecipients(settings, "lead.new", fallbackRecipients);
       if (to.length) await notifier.email(teamLeadNotification(to, { name: data.name, company: data.company || undefined, country: data.country, email: data.email, service: data.service, details: data.details }), { event: "lead.new", reference: String(doc._id) });
       await crm.upsertLead({ source: "chatbot", name: data.name, email: data.email, country: data.country, service: data.service, ...(data.company ? { company: data.company } : {}) });

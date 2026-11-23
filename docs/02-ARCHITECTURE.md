@@ -21,7 +21,7 @@
 | Rich text (CMS) | **TipTap** editor in admin; sanitised HTML stored | Admin edits pages, services and FAQs (TECH-03) |
 | i18n | **i18next / react-i18next** (`en` now, `ar` later, RTL ready) | PAGE-05 |
 | Auth | Own implementation: **argon2** password hashing, **express-session + connect-redis** httpOnly cookies, CSRF protection, **TOTP 2FA** for admins | Separate session cookies for admins and customers |
-| AI assistant | **Anthropic Claude API** (TypeScript SDK) with **tool use**; model set by env `AI_MODEL` | Answers come only from database tools (AI-06) |
+| AI assistant | **Anthropic Claude API** (TypeScript SDK) with **tool use**; model, budget and on/off in the `ai-settings` admin setting (default `claude-opus-5-5`, low effort) | Answers come only from database tools (AI-06) |
 | Payments | **Provider adapter** (`PaymentProvider`) + `MockProvider`; live provider chosen after Q-02 | PAY-09 |
 | Email | `EmailProvider` adapter with two implementations: **SMTP (nodemailer)** → **Mailpit** in dev, **Resend** in staging/production | Notifications and receipts |
 | WhatsApp | P1: `wa.me` click-to-chat. P4: WhatsApp Business Cloud API adapter | ADM-04, AI-09 |
@@ -67,7 +67,7 @@ Versions were checked against npm, Docker Hub and endoflife.date on 21 Nov 2026.
 | Security middleware | helmet · cors · Mongoose `sanitizeFilter` + own `rejectOperatorKeys` | 8 · 2 |
 | Uploads / storage | multer · @aws-sdk/client-s3 | 2 · 3 |
 | HTML sanitising (TipTap output) | sanitize-html | 2 |
-| AI | @anthropic-ai/sdk (model from `AI_MODEL`) | 1 |
+| AI | @anthropic-ai/sdk (model from `ai-settings`) | 1 |
 | PDFs | @react-pdf/renderer (worker) | 4 |
 | Email | nodemailer (SMTP/Mailpit) · resend | 10 · 6 |
 | Logging / errors | pino · pino-http · @sentry/node | 10 · 11 · 11 |

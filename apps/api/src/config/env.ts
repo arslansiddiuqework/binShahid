@@ -44,6 +44,9 @@ const baseSchema = z.object({
   RESEND_API_KEY: z.string().optional(),
   WHATSAPP_PROVIDER: z.enum(["mock", "cloud_api"]).default("mock"),
   CRM_PROVIDER: z.enum(["none", "mock"]).default("none"),
+  /** AI chat (T1.12). Model, budget and on/off switch live in the `ai-settings` admin setting. */
+  AI_PROVIDER: z.enum(["claude", "mock"]).default("claude"),
+  ANTHROPIC_API_KEY: z.string().optional(),
   STORAGE_PROVIDER: z.enum(["s3", "mock"]).default("s3"),
   S3_ENDPOINT: z.string().optional(),
   S3_REGION: z.string().default("us-east-1"),

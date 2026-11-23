@@ -1,6 +1,7 @@
 import type { Env } from "../config/env.ts";
 import type { AiProvider } from "./ai/types.ts";
 import { createMockAiProvider } from "./ai/mock.ts";
+import { createClaudeAiProvider } from "./ai/claude.ts";
 import type { CrmProvider } from "./crm/types.ts";
 import { createMockCrmProvider, noneCrmProvider } from "./crm/mock.ts";
 import type { EmailProvider } from "./email/types.ts";
@@ -70,7 +71,10 @@ export function createAdapters(env: Env): Adapters {
           forcePathStyle: env.S3_FORCE_PATH_STYLE,
         });
 
-  return { payments, email, whatsapp, crm, ai: createMockAiProvider(), storage };
+  // AI is optional: with no API key the chat widget offers WhatsApp and the lead form instead.
+  const ai = env.AI_PROVIDER === "claude" ? createClaudeAiProvider({ apiKey: env.ANTHROPIC_API_KEY }) : createMockAiProvider();
+
+  return { payments, email, whatsapp, crm, ai, storage };
 }
 
 /** All-mock adapters for tests. */

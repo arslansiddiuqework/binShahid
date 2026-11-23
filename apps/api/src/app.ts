@@ -16,6 +16,8 @@ import { adminsRoutes } from "./modules/admins/admins.routes.ts";
 import { auditRoutes } from "./modules/audit/audit.routes.ts";
 import { createFaqsService } from "./modules/faqs/faqs.service.ts";
 import { createContentService } from "./modules/content/content.service.ts";
+import { createChatService, memoryBudgetCounter, redisBudgetCounter, type BudgetCounter } from "./modules/chat/chat.service.ts";
+import { chatAdminRoutes, chatPublicRoutes } from "./modules/chat/chat.routes.ts";
 import { contentAdminRoutes, contentPublicRoutes } from "./modules/content/content.routes.ts";
 import { faqsAdminRoutes, faqsPublicRoutes } from "./modules/faqs/faqs.routes.ts";
 import { createMediaService } from "./modules/media/media.service.ts";
@@ -54,6 +56,8 @@ export interface AppDeps {
   settings?: SettingsService;
   /** Queues emails (BullMQ in production; in-memory in tests). */
   notifier?: Notifier;
+  /** AI monthly spend counter (Redis when given). */
+  budget?: BudgetCounter;
 }
 
 /**
@@ -61,7 +65,7 @@ export interface AppDeps {
  * Order: request id + logging → security headers → CORS → body parsing → operator-key guard
  * → /v1 routes → 404 → error handler.
  */
-export function createApp({ env, logger, checks = {}, redis, cache = noCache, adapters = createMockAdapters(), settings, notifier = createMemoryNotifier() }: AppDeps): Express {
+export function createApp({ env, logger, checks = {}, redis, cache = noCache, adapters = createMockAdapters(), settings, notifier = createMemoryNotifier(), budget }: AppDeps): Express {
   const settingsService = settings ?? createSettingsService(cache, defaultSettings(env));
   const mediaService = createMediaService(adapters.storage);
   const catalogue = createCatalogueService(cache, async () => (await settingsService.get("feature-flags")).showPricesPublic);
@@ -71,6 +75,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   const content = createContentService(cache);
   const rfqs = createRfqsService(shared);
   const leads = createLeadsService({ notifier, settings: settingsService, crm: adapters.crm, fallbackRecipients: env.NOTIFY_EMAILS });
+  const chat = createChatService({ ai: adapters.ai, settings: settingsService, faqs, leads, budget: budget ?? (redis ? redisBudgetCounter(redis) : memoryBudgetCounter()), logger });
   const app = express();
   app.disable("x-powered-by");
   if (env.NODE_ENV === "production") app.set("trust proxy", 1); // behind Caddy
@@ -121,6 +126,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   admin.use(auditRoutes());
   admin.use(faqsAdminRoutes(faqs));
   admin.use(contentAdminRoutes(content));
+  admin.use(chatAdminRoutes(chat));
   v1.use("/admin", admin);
 
   // /v1/public/*: no session; read-only published data.
@@ -129,6 +135,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   pub.use(catalogueRoutes(catalogue));
   pub.use(faqsPublicRoutes(faqs));
   pub.use(contentPublicRoutes(content));
+  pub.use(chatPublicRoutes(chat, { limiter: rateLimiter("chat", redis), turnstileSecret: env.TURNSTILE_SECRET_KEY }));
   pub.use(
     publicSubmissionRoutes({
       enquiries,

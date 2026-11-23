@@ -1,33 +1,93 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Bot, CheckCircle2, MessageCircle, MessagesSquare, X } from "lucide-react";
+import { ArrowLeft, Bot, CheckCircle2, Loader2, MessageCircle, MessagesSquare, SendHorizontal, X } from "lucide-react";
 import type { z } from "zod";
 import { COUNTRIES, SERVICE_FORM_TYPES } from "@binshahid/shared/enums";
 import { chatLeadSchema } from "@binshahid/shared/schemas";
 import { Button } from "~/components/ui/button";
 import { Choice, Field, Input, Select, Textarea } from "~/components/ui/field";
-import { aria, errorAt } from "~/components/forms/form-kit";
+import { aria, errorAt, TurnstileSlot } from "~/components/forms/form-kit";
 import { cn } from "~/lib/cn";
 import { PATHS } from "~/lib/site";
 import { useRootData } from "~/lib/root-data";
-import { submitLead, SubmissionError } from "~/lib/submit";
+import { sendChat, submitLead, SubmissionError } from "~/lib/submit";
 import { whatsappHref } from "~/lib/whatsapp";
 
-type View = "home" | "form" | "sent";
+type View = "chat" | "form" | "sent";
+type Msg = { role: "user" | "assistant"; text: string; handoff?: boolean };
+
+const TOKEN_KEY = "bst_chat_session";
+function readToken(): string | undefined {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+function saveToken(token: string | null) {
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+  } catch {
+    /* storage blocked: the conversation still works for this page view */
+  }
+}
 
 /**
- * Chat widget shell (AI-01, AI-09). Until the assistant API and its database tools
- * exist (T1.12), it never answers questions itself — it offers WhatsApp handoff and
- * a lead form, so nothing unapproved is ever said (AI-06).
+ * Chat widget (AI-01, AI-09, T1.12). Questions go to the AI assistant, which answers only from
+ * approved data (AI-06); the API checks every reply. If the assistant is off, over budget or can't
+ * help, the widget offers WhatsApp and the lead form instead.
  */
 export function ChatWidget() {
   const { t } = useTranslation();
   const { config, country } = useRootData();
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState<View>("home");
+  const [view, setView] = useState<View>("chat");
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [pending, setPending] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
+  const [aiOff, setAiOff] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string>();
+  const sessionToken = useRef<string | undefined>(undefined);
+  const listEnd = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    sessionToken.current = readToken();
+  }, []);
+  useEffect(() => {
+    listEnd.current?.scrollIntoView({ block: "end" });
+  }, [messages, pending]);
+
+  async function ask(e: FormEvent) {
+    e.preventDefault();
+    const message = draft.trim();
+    if (!message || pending) return;
+    setDraft("");
+    setChatError(null);
+    setMessages((m) => [...m, { role: "user", text: message }]);
+    setPending(true);
+    try {
+      const res = await sendChat(config.apiUrl, {
+        message,
+        ...(sessionToken.current ? { sessionToken: sessionToken.current } : {}),
+        ...(country ? { country } : {}),
+        ...(!sessionToken.current && turnstileToken ? { turnstileToken } : {}),
+      });
+      if (res.sessionToken) {
+        sessionToken.current = res.sessionToken;
+        saveToken(res.sessionToken);
+      }
+      if (res.unavailable) setAiOff(true);
+      setMessages((m) => [...m, { role: "assistant", text: res.unavailable ? t("chat.unavailable") : res.reply, handoff: res.handoff || Boolean(res.unavailable) }]);
+    } catch (err) {
+      setChatError(err instanceof SubmissionError ? err.key : "errors.submit");
+    } finally {
+      setPending(false);
+    }
+  }
   const [leadError, setLeadError] = useState<string | null>(null);
   const wa = whatsappHref(config.whatsappNumber);
   const waExternal = config.whatsappNumber.length > 0;
@@ -74,11 +134,48 @@ export function ChatWidget() {
           </header>
 
           <div className="flex-1 overflow-y-auto bg-sand-50 p-4">
-            {view === "home" && (
-              <div className="flex flex-col gap-4">
+            {view === "chat" && (
+              <div className="flex flex-col gap-3" aria-live="polite">
                 <div className="max-w-[90%] rounded-2xl rounded-ss-sm bg-white p-3.5 text-sm leading-relaxed text-body shadow-card">
                   {t("chat.greeting")}
                 </div>
+                {messages.map((m, i) => (
+                  <div key={i} className={cn("flex flex-col gap-2", m.role === "user" ? "items-end" : "items-start")}>
+                    <p className="sr-only">{m.role === "user" ? t("chat.you") : t("chat.assistant")}</p>
+                    <div
+                      className={cn(
+                        "max-w-[90%] whitespace-pre-line rounded-2xl p-3 text-sm leading-relaxed",
+                        m.role === "user" ? "rounded-se-sm bg-ink-900 text-white" : "rounded-ss-sm bg-white text-body shadow-card",
+                      )}
+                    >
+                      {m.text}
+                    </div>
+                    {m.role === "assistant" && m.handoff && (
+                      <div className="flex flex-wrap gap-2">
+                        <Button asChild variant="whatsapp" size="sm">
+                          <a href={wa} {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                            <MessageCircle aria-hidden="true" /> {t("chat.whatsappShort")}
+                          </a>
+                        </Button>
+                        <Button variant="outline" size="sm" onClick={() => setView("form")}>
+                          {t("chat.leaveDetails")}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {pending && (
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" /> {t("chat.thinking")}
+                  </div>
+                )}
+                {chatError && (
+                  <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                    {t(chatError)}
+                  </p>
+                )}
+                <div ref={listEnd} />
+                {messages.length === 0 && (
                 <div>
                   <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("chat.topicsTitle")}</p>
                   <div className="flex flex-wrap gap-2">
@@ -94,6 +191,7 @@ export function ChatWidget() {
                     ))}
                   </div>
                 </div>
+                )}
               </div>
             )}
 
@@ -112,7 +210,7 @@ export function ChatWidget() {
                   }
                 })}
               >
-                <button type="button" onClick={() => setView("home")} className="inline-flex w-fit items-center gap-1 text-xs font-medium text-muted-foreground hover:text-ink-900">
+                <button type="button" onClick={() => setView("chat")} className="inline-flex w-fit items-center gap-1 text-xs font-medium text-muted-foreground hover:text-ink-900">
                   <ArrowLeft className="size-3.5 rtl:rotate-180" aria-hidden="true" /> {t("chat.back")}
                 </button>
                 <h3 className="font-display text-base font-bold">{t("chat.formTitle")}</h3>
@@ -181,7 +279,7 @@ export function ChatWidget() {
               <div className="flex flex-col items-center gap-3 py-6 text-center">
                 <CheckCircle2 className="size-10 text-teal-600" aria-hidden="true" />
                 <p className="font-display font-bold text-ink-900">{t("chat.sent")}</p>
-                <Button variant="outline" size="sm" onClick={() => setView("home")}>
+                <Button variant="outline" size="sm" onClick={() => setView("chat")}>
                   {t("chat.back")}
                 </Button>
               </div>
@@ -189,6 +287,34 @@ export function ChatWidget() {
           </div>
 
           <footer className="flex flex-col gap-2 border-t border-sand-200 bg-white p-3">
+            {view === "chat" && !aiOff && (
+              <>
+                {messages.length === 0 && config.turnstileSiteKey && !turnstileToken && <TurnstileSlot onToken={setTurnstileToken} />}
+                <form onSubmit={ask} className="flex items-end gap-2">
+                  <label htmlFor="chat-input" className="sr-only">
+                    {t("chat.inputLabel")}
+                  </label>
+                  <Textarea
+                    id="chat-input"
+                    rows={1}
+                    maxLength={1000}
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        e.currentTarget.form?.requestSubmit();
+                      }
+                    }}
+                    placeholder={t("chat.inputPlaceholder")}
+                    className="max-h-28 min-h-10 flex-1 resize-none py-2"
+                  />
+                  <Button type="submit" size="icon" variant="navy" disabled={pending || !draft.trim()} aria-label={t("chat.send")}>
+                    <SendHorizontal className="rtl:rotate-180" aria-hidden="true" />
+                  </Button>
+                </form>
+              </>
+            )}
             <div className="grid grid-cols-2 gap-2">
               <Button asChild variant="whatsapp" size="sm">
                 <a href={wa} {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

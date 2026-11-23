@@ -1,4 +1,5 @@
 import type { ServiceFormType } from "@binshahid/shared/enums";
+import type { ChatRequest, ChatResponse } from "@binshahid/shared/schemas";
 
 export interface SubmissionResult {
   reference: string;
@@ -59,6 +60,14 @@ export async function submitRfq(apiUrl: string, payload: unknown, files: File[],
 export async function submitLead(apiUrl: string, payload: unknown) {
   const res = await post(apiUrl, "/leads", payload);
   if (res.ok) return { id: ((await res.json()) as { id: string }).id };
+  if (res.status === 429) throw new SubmissionError("errors.rateLimited");
+  throw new SubmissionError(res.status === 400 ? "errors.invalid" : "errors.submit");
+}
+
+/** POST /v1/public/chat (T1.12): one message; the API keeps the transcript. */
+export async function sendChat(apiUrl: string, payload: ChatRequest): Promise<ChatResponse> {
+  const res = await post(apiUrl, "/chat", payload);
+  if (res.ok) return (await res.json()) as ChatResponse;
   if (res.status === 429) throw new SubmissionError("errors.rateLimited");
   throw new SubmissionError(res.status === 400 ? "errors.invalid" : "errors.submit");
 }

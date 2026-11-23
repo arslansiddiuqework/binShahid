@@ -81,3 +81,15 @@
   - JSON-LD goes through the route `meta` export (`script:ld+json`).
 - **Consequence:** Phase 0 tasks T0.01/T0.02/T0.06 are partly done (web only); api and admin are still to scaffold.
 
+## ADR-012 — AI assistant v1 design (T1.12)
+- **Status:** Accepted (23 Nov 2026).
+- **Decision:** The chat endpoint runs a manual tool loop over the `AiProvider` adapter and returns the whole reply as JSON instead of streaming it.
+- **Why:** docs/05 requires a post-check on every reply (currency amounts not in tool results, blocked terms). A streamed reply would reach the customer before the check, so v1 checks first and then sends. Replies are capped at ~120 words, so the wait is short.
+- **Details:**
+  - Model: `ai-settings.model`, default `claude-opus-5-5` at low effort; the stable system prompt is cached; server-side refusal fallback (`fallbacks: "default"`) on models that support it.
+  - Tools v1: `search_faqs` (published only, filtered in the query), `create_lead` (same zod schema as the lead form; requires the customer's consent), `handoff_to_human`. `get_rate` and `get_product_availability` come in Phase 4.
+  - Guardrails: an unsupported amount or blocked term replaces the reply with the handoff message and flags the session. "guarantee" is allowed only when negated ("we can't guarantee approval"), so correct refusals aren't blocked.
+  - Sessions are identified by a random token (only its hash is stored); transcripts strip card-number-like strings.
+  - Env `AI_MODEL` and `AI_MONTHLY_BUDGET_USD` were removed: the admin setting is the single source.
+- **Consequence:** If streaming becomes important, stream only after the check passes, or stream with a hold-back buffer.
+
