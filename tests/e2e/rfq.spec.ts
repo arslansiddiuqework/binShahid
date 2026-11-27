@@ -6,7 +6,7 @@ test.beforeEach(async ({ context, baseURL }) => {
 
 /** Browse → market gate → product (MOQ) → RFQ basket → submit (CAT-01, CAT-03..07, CAT-09). */
 test("wholesale RFQ flow with MOQ validation (submits to the API)", async ({ page }) => {
-  await page.goto("/wholesale-products");
+  await page.goto("/wholesale-products", { waitUntil: "networkidle" }); // forms need React hydrated before typing
   await expect(page.getByRole("heading", { name: "Which market are you buying for?" })).toBeVisible();
   await page.getByRole("button", { name: /Browse for UAE/ }).click();
   await expect(page.getByText("Showing UAE catalogue · currency AED")).toBeVisible();
@@ -50,14 +50,14 @@ test("wholesale RFQ flow with MOQ validation (submits to the API)", async ({ pag
 });
 
 test("customs, insurance and door-to-door are hidden while their flags are off (CHN-04)", async ({ page }) => {
-  await page.goto("/china-sourcing-logistics");
+  await page.goto("/china-sourcing-logistics", { waitUntil: "networkidle" }); // forms need React hydrated before typing
   await expect(page.getByText(/customs brokerage|door-to-door|cargo insurance/i)).toHaveCount(0);
   await expect(page.getByLabel(/insurance/i)).toHaveCount(0);
 });
 
 /** Service enquiry end to end: form → API → confirmation with a real reference (T1.07). */
 test("general enquiry is saved with a reference", async ({ page }) => {
-  await page.goto("/contact");
+  await page.goto("/contact", { waitUntil: "networkidle" }); // forms need React hydrated before typing
   await page.getByLabel("Full name").fill("E2E Buyer");
   await page.getByLabel("Company name").fill("E2E Trading LLC");
   await page.getByLabel("Business email").fill("e2e@example.com");

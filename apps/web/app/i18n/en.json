@@ -100,7 +100,7 @@
     "metaDescription": "B2B partner for the UAE and KSA: wholesale supply, Amazon FBA and Noon FBN preparation, China sourcing, virtual assistant and private label support.",
     "heroEyebrow": "B2B trading for the UAE and KSA",
     "heroTitle": "Wholesale supply, marketplace fulfilment and sourcing — with one trading partner",
-    "heroBody": "Browse our wholesale catalogue for your market, request quotations in AED or SAR, and get support for Amazon FBA, Noon FBN, China sourcing, 3PL and marketplace operations.",
+    "heroBody": "Browse our wholesale catalogue for your market, request quotations in AED or SAR, and get support for Amazon FBA, Noon FBN, China sourcing and marketplace operations. 3PL services are coming soon.",
     "heroPrimary": "Browse wholesale catalogue",
     "heroSecondary": "Request a quote",
     "heroWhatsapp": "Chat on WhatsApp",
@@ -116,8 +116,8 @@
         "label": "Supply models"
       },
       {
-        "value": "10",
-        "label": "3PL services"
+        "value": "8",
+        "label": "Services"
       },
       {
         "value": "AED · SAR",
@@ -180,7 +180,7 @@
       },
       {
         "title": "One partner, many services",
-        "body": "Wholesale, marketplace preparation, sourcing, 3PL and VA support in one place."
+        "body": "Wholesale, marketplace preparation, sourcing and VA support in one place, with 3PL coming soon."
       },
       {
         "title": "People you can reach",
@@ -216,7 +216,7 @@
       "Wholesale supply of catalogue products for the UAE and KSA",
       "Preparation of eligible products for Amazon FBA and Noon FBN",
       "Product and supplier sourcing in China, with logistics to the UAE or KSA",
-      "Third-party logistics: warehousing, receiving, labelling, pick and pack",
+      "Third-party logistics (coming soon): warehousing, receiving, labelling, pick and pack",
       "Virtual assistant support for Amazon and Noon stores",
       "Private label support for Amazon and Noon sellers"
     ],
@@ -361,7 +361,7 @@
         },
         {
           "title": "UAE or KSA destination",
-          "body": "Tell us the destination — a warehouse, port or address — and we'll quote the options available."
+          "body": "Tell us the destination warehouse or port in the UAE or KSA, and we'll quote the options available."
         },
         {
           "title": "Itemised quotations",
@@ -836,7 +836,7 @@
   },
   "contact": {
     "metaTitle": "Contact BinShahid Nexus / Request a Quote",
-    "metaDescription": "Contact BinShahid Nexus by WhatsApp, email or phone, or request a quotation for wholesale supply, FBA, FBN, sourcing, 3PL, VA or private label.",
+    "metaDescription": "Contact BinShahid Nexus or request a quotation for wholesale supply, FBA, FBN, sourcing, VA or private label, or ask about our upcoming 3PL services.",
     "eyebrow": "Contact / Request a Quote",
     "title": "Let's talk about your requirement",
     "intro": "Send us a message or request a quote. For quick questions, WhatsApp is the fastest way to reach our team.",
@@ -866,7 +866,7 @@
     "empty": "No products match your search in this market.",
     "clearFilters": "Clear filters",
     "moq": "MOQ {{moq}}",
-    "fromPrice": "From {{price}}",
+    "fromPrice": "From {{price}} (indicative)",
     "priceOnRequest": "Price in quotation",
     "pricesForCustomers": "Prices for registered customers",
     "view": "View product",
@@ -896,7 +896,7 @@
     "description": "Description",
     "tiersTitle": "Quantity pricing",
     "tierQty": "Quantity",
-    "tierPrice": "Unit price",
+    "tierPrice": "Indicative unit price",
     "tierFrom": "{{qty}}+",
     "quantity": "Quantity",
     "addToBasket": "Add to RFQ basket",
@@ -988,7 +988,7 @@
     }
   },
   "footer": {
-    "about": "B2B trading for businesses in the UAE and KSA: wholesale supply, marketplace preparation, sourcing, 3PL and marketplace support.",
+    "about": "B2B trading for businesses in the UAE and KSA: wholesale supply, marketplace preparation, sourcing and marketplace support. 3PL coming soon.",
     "services": "Services",
     "company": "Company",
     "legal": "Legal",
@@ -1010,7 +1010,7 @@
       "wholesale": "Wholesale and MOQs",
       "fba": "Amazon FBA / Noon FBN",
       "china": "China sourcing",
-      "threePl": "3PL services"
+      "threePl": "3PL (coming soon)"
     },
     "formTitle": "Leave your details",
     "details": "What do you need?",

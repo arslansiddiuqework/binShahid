@@ -174,6 +174,17 @@ describe("service enquiries (T1.07, FORM-01)", () => {
     expect(notifier.sent.map((s) => s.meta.event)).toEqual(expect.arrayContaining(["enquiry.new", "customer.confirmation"]));
   });
 
+  it("refuses door-to-door and drops insurance on China enquiries while those flags are off (C-06)", async () => {
+    const china = {
+      type: "china", contact: contact(), consent: true, productType: "Kitchenware", supplierKnown: false, destinationCountry: "SA", destinationCity: "Riyadh",
+      cartons: 5, dimensions: { l: 50, w: 40, h: 30, unit: "cm" }, grossWeightKg: 80, shippingMethod: "air",
+    };
+    await request(app).post("/v1/public/enquiries").send({ ...china, destinationType: "address" }).expect(400);
+    const res = await request(app).post("/v1/public/enquiries").send({ ...china, destinationType: "port", insuranceRequested: true }).expect(201);
+    const doc = await ServiceRequestModel.findOne({ reference: res.body.reference }).lean();
+    expect((doc?.details as { insuranceRequested?: boolean }).insuranceRequested).toBeUndefined();
+  });
+
   it("only accepts marketplace-eligible products for FBA/FBN (MKT-01)", async () => {
     const base = { type: "fba_fbn", contact: contact(), consent: true, marketplace: "amazon", destinationCountry: "AE", prepRequirements: ["labelling"] };
     await request(app).post("/v1/public/enquiries").send({ ...base, lines: [{ productId: ids.jar, qty: 100 }] }).expect(400);

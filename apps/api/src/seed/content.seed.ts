@@ -110,7 +110,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
       },
       {
         "title": "UAE or KSA destination",
-        "body": "Tell us the destination — a warehouse, port or address — and we'll quote the options available."
+        "body": "Tell us the destination warehouse or port in the UAE or KSA, and we'll quote the options available."
       },
       {
         "title": "Itemised quotations",
@@ -331,7 +331,7 @@ export const SEED_PAGES: Record<PageKey, Record<string, unknown>> = {
       "Wholesale supply of catalogue products for the UAE and KSA",
       "Preparation of eligible products for Amazon FBA and Noon FBN",
       "Product and supplier sourcing in China, with logistics to the UAE or KSA",
-      "Third-party logistics: warehousing, receiving, labelling, pick and pack",
+      "Third-party logistics (coming soon): warehousing, receiving, labelling, pick and pack",
       "Virtual assistant support for Amazon and Noon stores",
       "Private label support for Amazon and Noon sellers"
     ]

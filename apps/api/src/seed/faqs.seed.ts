@@ -60,22 +60,10 @@ export const SEED_FAQS: { question: string; answer: string; category: FaqCategor
     "order": 2
   },
   {
-    "question": "Can I see my stock levels?",
-    "answer": "Our team keeps records of inbound receipts, stock movements and dispatches, and can share them with you on request.",
+    "question": "Do you offer 3PL services?",
+    "answer": "Our 3PL warehousing and fulfilment services are coming soon. Contact us or message us on WhatsApp and we'll keep you updated.",
     "category": "3pl",
     "order": 0
-  },
-  {
-    "question": "Is there a minimum volume?",
-    "answer": "Minimum charges may apply to some services. They are shown in your quotation.",
-    "category": "3pl",
-    "order": 1
-  },
-  {
-    "question": "Which countries do you cover?",
-    "answer": "We support customers in the UAE and KSA.",
-    "category": "3pl",
-    "order": 2
   },
   {
     "question": "Do you work on Amazon and Noon?",

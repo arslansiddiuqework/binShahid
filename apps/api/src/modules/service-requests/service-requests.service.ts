@@ -31,6 +31,12 @@ export function createServiceRequestsService({ storage, notifier, settings, cata
         const eligible = new Set((await catalogue.eligible(input.marketplace, input.destinationCountry)).map((p) => p.id));
         if (input.lines.some((l) => !eligible.has(l.productId))) throw badRequest("Some products aren't eligible for this marketplace in the selected country.");
       }
+      // C-06: customs/insurance/door-to-door are offered only when their flag is on — enforced here too, not just in the UI.
+      if (input.type === "china") {
+        const flags = await settings.get("feature-flags");
+        if (input.destinationType === "address" && !flags.offersDoorToDoor) throw badRequest("Delivery to an address isn't offered. Choose a warehouse or port.");
+        if (!flags.offersInsurance) delete (input as { insuranceRequested?: unknown }).insuranceRequested;
+      }
       const { type, contact, consent: _consent, ...details } = input;
       const country = contact.country;
       const attachments = await storeAttachments(storage, "enquiries", files);

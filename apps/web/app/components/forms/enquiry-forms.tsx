@@ -304,7 +304,7 @@ export function ChinaForm() {
           </Field>
           <Field id={`${id}-dt`} label={t("forms.destinationType")} error={errorAt(errors, "destinationType")}>
             <Select id={`${id}-dt`} {...register("destinationType")}>
-              {DESTINATION_TYPES.map((d) => (
+              {DESTINATION_TYPES.filter((d) => d !== "address" || config.flags.offersDoorToDoor).map((d) => (
                 <option key={d} value={d}>
                   {t(`forms.options.destinationType.${d}`)}
                 </option>

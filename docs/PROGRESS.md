@@ -5,11 +5,16 @@
 
 ## Current status
 - **Phase:** 0 complete → 1 (website launch) in progress — **scope updated 27 Nov 2026 (BinShahid Nexus, see `reviews/SCOPE-CHANGE-2026-11-27.md`)**
-- **Next task:** T1.17 compliance pass, T1.18 accessibility/Lighthouse QA, then T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
+- **Next task:** T1.18 accessibility/Lighthouse QA, then T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12, Q-16–Q-21 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-27 — T1.17 Compliance pass
+- `compliance-reviewer` agent + rendered-HTML scan of 19 public URLs; report in `docs/reviews/T1.17-COMPLIANCE-REVIEW.md`. Main issue: 3PL still presented as live in 9 places (home, About, footer, contact meta, chat topic, AI prompt, FAQ seed, eval fixture) → all now say coming soon. China copy no longer hints at door-to-door; the "address" destination shows only with `offersDoorToDoor`, and the API now rejects it (and drops `insuranceRequested`) while those flags are off. AI no longer invites visitors to register (Phase 2). Customer-only price labels say "indicative".
+- Dev DB aligned (About capability, China highlight, old 3PL FAQs → draft + new coming-soon FAQ).
+- Tests: new submissions test for the C-06 server check; `pnpm check` green; E2E 60/60 (form tests now wait for hydration before typing — fixes the occasional "field required" flake).
 
 ### 2026-11-27 — T1.19 Security baseline (website CSP + headers)
 - Done: custom `apps/web/app/entry.server.tsx` (React Router's Node entry + per-request nonce passed to `<ServerRouter nonce>` and React); `lib/csp.server.ts` builds the CSP: scripts only with the nonce + `strict-dynamic` (no unsafe-inline/eval), images/connect limited to self + API + GA4, frames limited to YouTube-nocookie, Vimeo and Turnstile, `object-src 'none'`, `frame-ancestors 'self'`, `upgrade-insecure-requests` when the site is on https. Plus X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP. Enforced in production; report-only in dev (Vite's dev scripts aren't nonced). Caddy Permissions-Policy aligned.
