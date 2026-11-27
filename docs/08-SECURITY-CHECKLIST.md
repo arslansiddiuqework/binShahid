@@ -15,7 +15,7 @@ Run at the end of every phase (`/phase-review`). Tick only with evidence (test n
 
 ## Transport & headers
 - [ ] HTTPS only, HSTS, secure + httpOnly + SameSite cookies
-- [ ] CSP, X-Frame-Options/frame-ancestors, Referrer-Policy, Permissions-Policy
+- [x] CSP, X-Frame-Options/frame-ancestors, Referrer-Policy, Permissions-Policy — website: per-request nonce CSP with `strict-dynamic` (`apps/web/app/entry.server.tsx`, `lib/csp.server.ts`, `tests/csp.test.ts`; enforced in production, report-only in dev; checked on a production build: no violations, GA4 and Vimeo work); admin: CSP in Caddyfile; API: helmet
 
 ## Input & abuse
 - [ ] zod validation on every API route and form (server-side)
@@ -31,7 +31,7 @@ Run at the end of every phase (`/phase-review`). Tick only with evidence (test n
 
 ## Privacy (UAE PDPL / KSA PDPL — confirm specifics with legal, Q-09)
 - [ ] Privacy policy, cookie policy, consent checkbox on forms
-- [ ] Analytics only after cookie consent
+- [x] Analytics only after cookie consent — `lib/analytics.ts` + `tests/analytics.test.ts` (T1.16)
 - [ ] PII minimised in logs; chat transcripts retention policy
 - [ ] Data export/delete process for a customer on request
 

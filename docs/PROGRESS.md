@@ -5,11 +5,16 @@
 
 ## Current status
 - **Phase:** 0 complete → 1 (website launch) in progress — **scope updated 27 Nov 2026 (BinShahid Nexus, see `reviews/SCOPE-CHANGE-2026-11-27.md`)**
-- **Next task:** T1.19 security headers/CSP (allow YouTube/Vimeo frames, GA4 domains), T1.17, T1.18, then T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
+- **Next task:** T1.17 compliance pass, T1.18 accessibility/Lighthouse QA, then T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12, Q-16–Q-21 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-27 — T1.19 Security baseline (website CSP + headers)
+- Done: custom `apps/web/app/entry.server.tsx` (React Router's Node entry + per-request nonce passed to `<ServerRouter nonce>` and React); `lib/csp.server.ts` builds the CSP: scripts only with the nonce + `strict-dynamic` (no unsafe-inline/eval), images/connect limited to self + API + GA4, frames limited to YouTube-nocookie, Vimeo and Turnstile, `object-src 'none'`, `frame-ancestors 'self'`, `upgrade-insecure-requests` when the site is on https. Plus X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP. Enforced in production; report-only in dev (Vite's dev scripts aren't nonced). Caddy Permissions-Policy aligned.
+- Already in place from Phase 0/1 (verified, not rebuilt): HTTPS + HSTS via Caddy, secure/httpOnly/SameSite cookies, admin 2FA (required for super_admin/accounts), login rate limit + lockout, legal pages as CMS drafts.
+- Tests: `tests/csp.test.ts` (4). Production build run on :3101 against the dev API: all executable scripts nonced, no CSP violations, hydration works, GA4 loads after consent via strict-dynamic, Vimeo story video plays (temporary test data removed). `pnpm audit --prod`: no known vulnerabilities. `pnpm check` green; E2E 60/60.
 
 ### 2026-11-27 — T1.16 Analytics (GA4, consent-aware)
 - Done: `apps/web/app/lib/analytics.ts` — GA4 loads only after "Accept analytics" and when a valid `G-` ID is set in admin settings; Consent Mode v2 with ad signals denied and Google signals off; manual `page_view` per route (deduplicated); withdrawing consent sends `denied` and deletes `_ga*` cookies. Events without personal data: `generate_lead` (enquiry forms, RFQ, chat lead, chat form), `rfq_add_product`, `contact_whatsapp` (any wa.me link), `chat_open`, `chat_message`. GA4 ID validated in the shared settings schema and exposed in public settings. Details in `docs/INTEGRATIONS.md`.

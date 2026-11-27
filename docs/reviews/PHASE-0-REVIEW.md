@@ -51,7 +51,7 @@ The foundation is in place and tested: monorepo, shared package, API foundation,
 1. ~~Docker images didn't build~~ — fixed: the crash was `pnpm config set --global` in the dev image, not pnpm itself; all images now build and run.
 
 **Before production**
-2. Public website CSP with nonces (T1.19).
+2. ~~Public website CSP with nonces (T1.19)~~ — done 27 Nov 2026.
 3. Self-hosted MongoDB auth (only if the client chooses self-hosting, Q-11).
 4. ~~Worker healthcheck~~ — done: heartbeat file + `docker/worker-healthcheck.mjs`.
 
