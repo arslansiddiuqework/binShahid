@@ -99,10 +99,9 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden bg-ink-900 text-white">
       <div className="pattern-stars absolute inset-0" aria-hidden="true" />
-      <div className="absolute -end-40 -top-40 size-[30rem] rounded-full bg-saffron-500/10 blur-3xl" aria-hidden="true" />
-      <div className="absolute -bottom-48 -start-24 size-[26rem] rounded-full bg-ink-600/30 blur-3xl" aria-hidden="true" />
+      <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className={cn("container-page relative grid gap-10 py-14 sm:py-20", aside && "lg:grid-cols-[1.25fr_1fr] lg:items-center")}>
-        <div className="flex animate-fade-up flex-col gap-5">
+        <div className="flex animate-rise flex-col gap-5">
           {crumbs && <Breadcrumbs items={crumbs} />}
           {eyebrow && <Eyebrow tone="light">{eyebrow}</Eyebrow>}
           <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">{title}</h1>
@@ -226,7 +225,7 @@ export function CtaBand() {
     <section className="container-page py-16 sm:py-20">
       <div className="relative overflow-hidden rounded-[2rem] bg-ink-900 px-6 py-12 text-white sm:px-12 sm:py-16">
         <div className="pattern-stars absolute inset-0" aria-hidden="true" />
-        <div className="absolute -end-24 -top-24 size-80 rounded-full bg-saffron-500/20 blur-3xl" aria-hidden="true" />
+        <div className="cta-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-xl">
             <h2 className="text-3xl font-extrabold text-white sm:text-4xl">{t("home.ctaTitle")}</h2>

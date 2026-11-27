@@ -32,7 +32,7 @@ export default function Contact() {
             <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 p-6 text-white sm:p-8">
               <div className="pattern-stars absolute inset-0" aria-hidden="true" />
               <div className="relative flex flex-col gap-4">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-[#1f9d55]">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-[#15803d]">
                   <MessageCircle className="size-6" aria-hidden="true" />
                 </span>
                 <h2 className="text-xl font-bold text-white">{t("contact.whatsapp")}</h2>

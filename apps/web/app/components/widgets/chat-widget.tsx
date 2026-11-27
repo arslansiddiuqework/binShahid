@@ -346,7 +346,7 @@ export function ChatWidget() {
           href={wa}
           {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className={cn(
-            "flex size-12 items-center justify-center rounded-full bg-[#1f9d55] text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-[#188a49]",
+            "flex size-12 items-center justify-center rounded-full bg-[#15803d] text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-[#166534]",
             open && "hidden sm:flex",
           )}
           aria-label={t("header.whatsapp")}

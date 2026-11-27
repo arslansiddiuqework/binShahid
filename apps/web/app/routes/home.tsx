@@ -47,10 +47,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink-900 text-white">
         <div className="pattern-stars absolute inset-0" aria-hidden="true" />
-        <div className="absolute -end-32 -top-32 size-[36rem] rounded-full bg-saffron-500/15 blur-3xl" aria-hidden="true" />
-        <div className="absolute -bottom-64 -start-32 size-[34rem] rounded-full bg-ink-600/40 blur-3xl" aria-hidden="true" />
+        <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="container-page relative grid items-center gap-12 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-[1.1fr_1fr]">
-          <div className="flex animate-fade-up flex-col gap-6">
+          <div className="flex animate-rise flex-col gap-6">
             <Eyebrow tone="light">{t("home.heroEyebrow")}</Eyebrow>
             <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
               {t("home.heroTitle")}
@@ -67,7 +66,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               </Button>
             </div>
             <a href={wa} {...waProps} className="inline-flex w-fit items-center gap-2 text-sm font-medium text-ink-200 transition hover:text-white">
-              <span className="flex size-7 items-center justify-center rounded-full bg-[#1f9d55]">
+              <span className="flex size-7 items-center justify-center rounded-full bg-[#15803d]">
                 <MessageCircle className="size-3.5" aria-hidden="true" />
               </span>
               {t("home.heroWhatsapp")}

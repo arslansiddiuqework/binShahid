@@ -5,11 +5,17 @@
 
 ## Current status
 - **Phase:** 0 complete → 1 (website launch) in progress — **scope updated 27 Nov 2026 (BinShahid Nexus, see `reviews/SCOPE-CHANGE-2026-11-27.md`)**
-- **Next task:** T1.18 accessibility/Lighthouse QA, then T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
+- **Next task:** T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12, Q-16–Q-21 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-28 — T1.18 Responsive & accessibility QA
+- Tooling: `@axe-core/playwright` 4.14.0 and `lighthouse` 13.6.0 (root dev deps, pinned). `tests/e2e/a11y.spec.ts` runs axe (WCAG 2.2 A/AA) on 15 public pages + open mobile menu + chat panel at 375/768/1280; serious/critical fail. `pnpm lighthouse` (`scripts/lighthouse.ts`, Playwright Chromium over CDP) audits 10 pages on mobile and writes HTML reports to `lighthouse-reports/` (git-ignored).
+- Fixes from axe: gold "Nexus" in the light logo and the small step numbers now saffron-700; WhatsApp green darkened to #15803d (white text 5:1); logo link no longer has an aria-label that hides its visible text; in-text links underlined; hero/CTA glows painted as gradients inside the box (the old blurred boxes overlapped the next section); `scroll-padding-top` so anchors/focus land below the sticky header.
+- Fixes from Lighthouse: hero text slides in without fading (it was the LCP element; LCP 3.8 s → ~0.8 s); zod runs jitless in browsers (`packages/shared/src/schemas/zod-setup.ts`) so it no longer trips the CSP's no-eval rule (also applies to the admin); removed obsolete `interest-cohort` from Permissions-Policy (web + Caddy); analytics no longer reads cookies on every load.
+- Result (production build, mobile): performance 92–100, accessibility 100, best practices 100, SEO 100 on all 10 pages. axe: 48/48. `pnpm check` green; E2E 108/108 (60 + 48 a11y); integration 77/77.
 
 ### 2026-11-27 — T1.17 Compliance pass
 - `compliance-reviewer` agent + rendered-HTML scan of 19 public URLs; report in `docs/reviews/T1.17-COMPLIANCE-REVIEW.md`. Main issue: 3PL still presented as live in 9 places (home, About, footer, contact meta, chat topic, AI prompt, FAQ seed, eval fixture) → all now say coming soon. China copy no longer hints at door-to-door; the "address" destination shows only with `offersDoorToDoor`, and the API now rejects it (and drops `insuranceRequested`) while those flags are off. AI no longer invites visitors to register (Phase 2). Customer-only price labels say "indicative".

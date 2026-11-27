@@ -14,7 +14,7 @@ export const buttonVariants = cva(
         outline: "border border-ink-200 bg-white text-ink-900 hover:border-ink-300 hover:bg-ink-50",
         ghostLight: "border border-white/20 bg-white/5 text-white backdrop-blur hover:bg-white/10 hover:border-white/40",
         ghost: "text-ink-900 hover:bg-ink-50",
-        whatsapp: "bg-[#1f9d55] text-white hover:bg-[#188a49] hover:-translate-y-0.5 active:translate-y-0",
+        whatsapp: "bg-[#15803d] text-white hover:bg-[#166534] hover:-translate-y-0.5 active:translate-y-0",
         link: "px-0 text-saffron-700 underline-offset-4 hover:underline",
       },
       size: {

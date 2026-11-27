@@ -52,5 +52,5 @@ Run at the end of every phase (`/phase-review`). Tick only with evidence (test n
 - [ ] `pnpm check` (typecheck + lint + unit) green
 - [ ] Playwright E2E for the phase's main flow green
 - [ ] AI eval release gate green (Phase 1 & 4)
-- [ ] Lighthouse mobile ≥ 90 (performance, accessibility, SEO)
+- [x] Lighthouse mobile ≥ 90 (performance, accessibility, SEO) — `pnpm lighthouse` on a production build: 92–100 performance, 100 accessibility/best practices/SEO on 10 pages (28 Nov 2026); axe WCAG 2.2 AA E2E on 16 pages × 3 widths
 - [ ] Content lint (no GCC / guarantees / placeholders in prod)

@@ -17,3 +17,4 @@ test-results/
 # Local-only test credentials created for development
 .dev-credentials.local
 tests/ai-evals/last-report.json
+lighthouse-reports/

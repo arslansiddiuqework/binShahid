@@ -31,7 +31,7 @@ export function CookieBanner({ onDone }: { onDone: (value: "all" | "essential") 
         <div className="flex flex-col gap-3">
           <p className="text-sm text-body">
             {t("cookies.body")}{" "}
-            <Link to={`${PATHS.legal}/cookies`} className="font-medium text-saffron-700 underline-offset-2 hover:underline">
+            <Link to={`${PATHS.legal}/cookies`} className="font-medium text-saffron-700 underline underline-offset-2 hover:no-underline">
               {t("cookies.policy")}
             </Link>
           </p>

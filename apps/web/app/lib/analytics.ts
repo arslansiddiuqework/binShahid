@@ -53,7 +53,8 @@ export function enableAnalytics(id: string, host: AnalyticsHost | null = default
 
 /** Consent withdrawn: stop sending, tell gtag, and remove GA cookies. */
 export function disableAnalytics(host: AnalyticsHost | null = state?.host ?? defaultHost()): void {
-  if (!host) return;
+  // Nothing to undo if analytics never started on this page (consent is checked on every load).
+  if (!host || !state) return;
   if (state) {
     state.enabled = false;
     state.lastPage = undefined;

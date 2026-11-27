@@ -65,7 +65,7 @@ export function SiteHeader() {
           <a
             href={wa}
             {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="hidden size-10 items-center justify-center rounded-full bg-[#1f9d55] text-white transition hover:bg-[#188a49] md:inline-flex"
+            className="hidden size-10 items-center justify-center rounded-full bg-[#15803d] text-white transition hover:bg-[#166534] md:inline-flex"
             aria-label={t("header.whatsapp")}
             title={t("header.whatsapp")}
           >

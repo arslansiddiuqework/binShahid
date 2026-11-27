@@ -1,3 +1,4 @@
+import "./zod-setup.ts"; // must stay first: configures zod before schemas are built
 export * from "./common.ts";
 export * from "./enquiries.ts";
 export * from "./rfq.ts";

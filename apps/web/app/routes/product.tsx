@@ -210,7 +210,7 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
                   <span className="flex items-center gap-2 font-medium">
                     <CheckCircle2 className="size-4" aria-hidden="true" /> {t("product.added")}
                   </span>
-                  <Link to={PATHS.rfq} className="font-semibold underline-offset-2 hover:underline">
+                  <Link to={PATHS.rfq} className="font-semibold underline underline-offset-2 hover:no-underline">
                     {t("product.viewBasket")}
                   </Link>
                 </div>

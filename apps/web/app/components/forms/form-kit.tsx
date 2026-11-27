@@ -118,7 +118,7 @@ export function ConsentField<T extends FieldValues>({
         label={
           <span className="font-normal text-body">
             {t("forms.consent")}{" "}
-            <Link to={`${PATHS.legal}/privacy`} className="font-medium text-saffron-700 underline-offset-2 hover:underline">
+            <Link to={`${PATHS.legal}/privacy`} className="font-medium text-saffron-700 underline underline-offset-2 hover:no-underline">
               {t("forms.privacyLink")}
             </Link>
           </span>

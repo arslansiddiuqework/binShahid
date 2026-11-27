@@ -3,3 +3,19 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 /* Shared design tokens (brand palette + shadcn semantic tokens): packages/shared/src/styles/theme.css */
 @import "@binshahid/shared/theme.css";
+
+/* Anchor links and focus scrolling stop below the sticky header (73px), so headings and focused fields aren't hidden (T1.18). */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+/* Decorative glows on navy heroes and the CTA band, painted inside the box itself (no oversized blurred
+   elements that overflow into the next section and confuse contrast checks). */
+.hero-glow {
+  background:
+    radial-gradient(circle at 92% 0%, rgb(212 162 76 / 0.16), transparent 42%),
+    radial-gradient(circle at 4% 100%, rgb(47 92 151 / 0.38), transparent 48%);
+}
+.cta-glow {
+  background: radial-gradient(circle at 95% 0%, rgb(212 162 76 / 0.22), transparent 40%);
+}

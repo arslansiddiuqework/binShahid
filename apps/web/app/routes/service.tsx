@@ -262,7 +262,7 @@ function ThreePlServices({ title }: { title?: string }) {
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {THREEPL_SERVICES.map((s, i) => (
           <li key={s} className="group flex flex-col gap-2 rounded-card border border-sand-200 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:border-saffron-200 hover:shadow-lift">
-            <span className="font-display text-sm font-extrabold text-saffron-600">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-display text-sm font-extrabold text-saffron-700">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="text-base font-bold">{t(`services.threePlServices.${s}`)}</h3>
             <p className="text-sm text-muted-foreground">{t(`services.threePlServiceBodies.${s}`)}</p>
           </li>

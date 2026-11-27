@@ -17,11 +17,11 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
   const { t } = useTranslation();
   return (
-    <Link to="/" className={cn("group inline-flex items-center gap-2.5", className)} aria-label={t("brand.logoAlt")}>
+    <Link to="/" className={cn("group inline-flex items-center gap-2.5", className)}>
       <LogoMark className="transition-transform duration-300 group-hover:rotate-[22.5deg]" />
       <span className="flex flex-col leading-none">
         <span className={cn("font-display text-[17px] font-extrabold tracking-tight", tone === "dark" ? "text-ink-900" : "text-white")}>
-          {t("brand.first")} <span className="text-saffron-500">{t("brand.second")}</span>
+          {t("brand.first")} <span className={tone === "dark" ? "text-saffron-700" : "text-saffron-500"}>{t("brand.second")}</span>
         </span>
         <span className={cn("mt-1 hidden text-[10.5px] font-medium tracking-wide sm:block", tone === "dark" ? "text-muted-foreground" : "text-ink-200")}>
           {t("brand.tagline")}

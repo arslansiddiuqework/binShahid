@@ -92,6 +92,8 @@ Versions were checked against npm, Docker Hub and endoflife.date on 21 Nov 2026.
 | Unit / integration | vitest · supertest | 5 · 7 |
 | Real DBs in tests | testcontainers · @testcontainers/mongodb (replica set) · @testcontainers/redis | 12 |
 | E2E | @playwright/test | 1.65+ |
+| Accessibility (E2E) | @axe-core/playwright | 4.14.0 (pinned) |
+| Performance/SEO audit | lighthouse (`pnpm lighthouse`) | 13.6.0 (pinned) |
 
 **Containers (pin to these tags)**
 
