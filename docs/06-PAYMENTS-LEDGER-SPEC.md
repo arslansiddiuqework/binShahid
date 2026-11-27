@@ -46,7 +46,7 @@ export interface PaymentProvider {
 8. **Ledger is append-only**: no update/delete access for anyone; corrections = `adjustment` entry with required `reason`; audit-logged.
 9. **Per-currency balances**: never sum AED and SAR together.
 10. **Sequential invoice numbers** per country/year using `counters` inside a transaction (no gaps from race conditions).
-11. Statements show: opening balance, entries in range (date, type, reference, debit, credit, running balance), closing balance, currency, and footer: *"This statement is a record of your business account with BinShahid Trading for reconciliation purposes and is not a banking service."*
+11. Statements show: opening balance, entries in range (date, type, reference, debit, credit, running balance), closing balance, currency, and footer: *"This statement is a record of your business account with BinShahid Nexus for reconciliation purposes and is not a banking service."*
 
 ## Required tests
 - Ledger posting for invoice, payment, partial payment, refund, adjustment.

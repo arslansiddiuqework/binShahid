@@ -63,6 +63,20 @@ describe("CMS content (T1.01, PAGE-01/03/07, TECH-03)", () => {
     await editor.agent.put("/v1/admin/content/services/threePl").set("x-csrf-token", editor.csrf).send({ title: "" }).expect(400);
   });
 
+  it("requires exactly Basic, Standard and Premium VA packages (VA-02)", async () => {
+    const va = SEED_SERVICES.va;
+    const packages = va.packages ?? [];
+    expect(packages.map((p) => p.tier)).toEqual(["basic", "standard", "premium"]);
+    const put = (body: object) => editor.agent.put("/v1/admin/content/services/va").set("x-csrf-token", editor.csrf).send(body);
+    await put({ ...va, packages: packages.slice(0, 2) }).expect(400);
+    await put({ ...va, packages: [packages[0], packages[0], packages[2]] }).expect(400);
+    await put({ ...va, packages: packages.map((p) => ({ ...p, monthlyPriceMinor: { AE: 12.5, SA: null } })) }).expect(400);
+    const priced = packages.map((p) => ({ ...p, monthlyPriceMinor: { AE: 150000, SA: null } }));
+    await put({ ...va, packages: priced }).expect(200);
+    const res = await request(app).get("/v1/public/services/va").expect(200);
+    expect(res.body.content.packages[0].monthlyPriceMinor).toEqual({ AE: 150000, SA: null });
+  });
+
   it("sanitises rich text on pages", async () => {
     const page = { ...SEED_PAGES.terms, bodyHtml: '<p onclick="x()">Hello <script>alert(1)</script><a href="javascript:alert(1)">bad</a> <a href="https://example.com">ok</a></p>' };
     const res = await editor.agent.put("/v1/admin/content/pages/terms").set("x-csrf-token", editor.csrf).send(page).expect(200);

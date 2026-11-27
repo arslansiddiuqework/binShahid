@@ -8,6 +8,21 @@ const key = (k: SettingsKey) => cacheKey("settings", k);
 
 /** Settings with Redis caching; every write validates and clears the cache (T0.04, TECH-03). */
 export function createSettingsService(cache: Cache, defaults: { [K in SettingsKey]: SettingsValue<K> }) {
+  /**
+   * Stored value with fields added after it was saved filled from the defaults (one level deep), and
+   * removed fields stripped by the schema. Falls back to the stored value if it no longer validates.
+   */
+  function withDefaults<K extends SettingsKey>(k: K, stored: unknown): SettingsValue<K> {
+    if (!isPlainObject(stored)) return defaults[k];
+    const base = defaults[k] as Record<string, unknown>;
+    const merged: Record<string, unknown> = { ...base };
+    for (const [field, value] of Object.entries(stored)) {
+      merged[field] = isPlainObject(value) && isPlainObject(base[field]) ? { ...base[field], ...value } : value;
+    }
+    const parsed = SETTINGS_SCHEMAS[k].safeParse(merged);
+    return (parsed.success ? parsed.data : stored) as SettingsValue<K>;
+  }
+
   return {
     /** Inserts any missing keys with their defaults (never overwrites existing values). */
     async ensureDefaults(): Promise<SettingsKey[]> {
@@ -22,7 +37,7 @@ export function createSettingsService(cache: Cache, defaults: { [K in SettingsKe
     async get<K extends SettingsKey>(k: K): Promise<SettingsValue<K>> {
       return cache.getOrSet(key(k), TTL_SECONDS, async () => {
         const doc = await SettingsModel.findOne({ key: k }).lean();
-        return (doc?.value as SettingsValue<K> | undefined) ?? defaults[k];
+        return withDefaults(k, doc?.value);
       });
     },
 
@@ -48,7 +63,6 @@ export function createSettingsService(cache: Cache, defaults: { [K in SettingsKe
         countries: countries.countries.filter((c) => c.enabled).map(({ code, label, currency }) => ({ code, label, currency })),
         flags: {
           customerPortal: flags.customerPortal,
-          showPricesPublic: flags.showPricesPublic,
           offersCustomsBrokerage: flags.offersCustomsBrokerage,
           offersInsurance: flags.offersInsurance,
           offersDoorToDoor: flags.offersDoorToDoor,
@@ -60,3 +74,7 @@ export function createSettingsService(cache: Cache, defaults: { [K in SettingsKe
 }
 
 export type SettingsService = ReturnType<typeof createSettingsService>;
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}

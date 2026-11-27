@@ -7,7 +7,7 @@ import { moqError } from "@binshahid/shared/schemas";
 import type { Route } from "./+types/product";
 import i18n from "~/i18n";
 import { ProductImage } from "~/components/art/product-image";
-import { CountryGate, StockBadge } from "~/components/sections/catalogue-bits";
+import { CountryGate, PriceGate, StockBadge } from "~/components/sections/catalogue-bits";
 import { Breadcrumbs, Disclaimer, Section } from "~/components/sections/sections";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
@@ -32,7 +32,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
   if (!loaderData) return [{ title: i18n.t("notFound.metaTitle") }];
   const product = loaderData.product;
   return pageMeta({
-    title: `${loaderData.name} | BinShahid Trading`,
+    title: `${loaderData.name} | BinShahid Nexus`,
     description: i18n.t("catalogue.metaDescription"),
     path: `${PATHS.wholesale}/${loaderData.slug}`,
     siteUrl: rootSiteUrl(matches),
@@ -130,10 +130,10 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
               <Spec label={t("product.availability")} value={t(`catalogue.stock.${product.stockStatus}`)} />
             </dl>
 
-            {/* Price tiers (CAT-05) or Price on request (CAT-02) */}
+            {/* Price tiers for logged-in customers (CAT-05); visitors get Quote / WhatsApp / assistant (CAT-02) */}
             <div className="overflow-hidden rounded-card border border-sand-200 bg-white shadow-card">
               <div className="flex items-center justify-between bg-ink-900 px-5 py-3">
-                <h2 className="text-sm font-bold text-white">{t("product.tiersTitle")}</h2>
+                <h2 className="text-sm font-bold text-white">{t(product.priceTiers.length > 0 ? "product.tiersTitle" : "priceGate.heading")}</h2>
                 <span className="text-xs text-ink-200">{product.currency}</span>
               </div>
               {product.priceTiers.length > 0 ? (
@@ -154,7 +154,7 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
                   </tbody>
                 </table>
               ) : (
-                <p className="px-5 py-5 font-display text-lg font-bold text-ink-900">{t("catalogue.priceOnRequest")}</p>
+                <PriceGate productName={product.name} />
               )}
             </div>
 

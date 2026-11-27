@@ -93,3 +93,14 @@
   - Env `AI_MODEL` and `AI_MONTHLY_BUDGET_USD` were removed: the admin setting is the single source.
 - **Consequence:** If streaming becomes important, stream only after the check passes, or stream with a hold-back buffer.
 
+## ADR-013 — Updated scope: BinShahid Nexus (27 Nov 2026)
+- **Status:** Accepted (27 Nov 2026).
+- **Context:** The owner supplied `docs/source/BinShahidNexus_Website_Development_Scope.pdf`, which replaces the first scope. Full diff in `docs/reviews/SCOPE-CHANGE-2026-11-27.md`.
+- **Decisions:**
+  - Rename to **BinShahid Nexus** / `binshahidnexus.com` everywhere (code, seed, docs, env example).
+  - Prices are **login-only**: the catalogue service takes a `PriceViewer` (`visitor` | `customer`); all public routes are `visitor` until customer login (T2.14). The `showPricesPublic` flag is removed. Per-offer `showPrice` stays (whether a logged-in customer may see that price). RFQs still snapshot the indicative price for the sales team only.
+  - Settings reads merge new default fields into stored documents and strip removed ones, so adding fields (e.g. `social.facebook`) needs no migration.
+  - VA packages are exactly Basic / Standard / Premium with an optional monthly price per market (minor units); the seed migrates the old format once.
+  - 3PL page is "Coming Soon" in Phase 1 (no form or rates); 3PL services, rate card and operations move to Phase 2.
+  - New modules (customer login and categories, special offers, referral partners with manual KYC, points, commission ledger, success stories) are planned in the roadmap with safe defaults (Q-16–Q-21).
+- **Consequence:** Phase 1 gains T1.22–T1.27; Phase 2 gains T2.14–T2.22; Phase 3 gains T3.13–T3.15.

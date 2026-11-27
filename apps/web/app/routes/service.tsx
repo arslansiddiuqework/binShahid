@@ -1,8 +1,9 @@
-import { data } from "react-router";
+import { data, Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, Check, CircleDollarSign, Clock, Mail, MessageCircle, Sparkles } from "lucide-react";
 import type { Country } from "@binshahid/shared/enums";
-import { THREEPL_SERVICES, VA_PRICING_MODELS, VA_SERVICES } from "@binshahid/shared/enums";
+import { THREEPL_SERVICES, VA_PACKAGE_TIERS, VA_SERVICES, COUNTRY_CURRENCY } from "@binshahid/shared/enums";
+import { formatMoney } from "@binshahid/shared/money";
 import type { Route } from "./+types/service";
 import i18n from "~/i18n";
 import {
@@ -24,6 +25,7 @@ import { cn } from "~/lib/cn";
 import { useRootData } from "~/lib/root-data";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
 import { whatsappHref } from "~/lib/whatsapp";
+import { PATHS } from "~/lib/site";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { pathname } = new URL(request.url);
@@ -40,9 +42,10 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
   if (!loaderData) return [{ title: i18n.t("notFound.metaTitle") }];
+  const soon = loaderData.key === "threePl";
   return pageMeta({
-    title: loaderData.content?.metaTitle ?? i18n.t(`services.${loaderData.key}.metaTitle`),
-    description: loaderData.content?.metaDescription ?? i18n.t(`services.${loaderData.key}.metaDescription`),
+    title: soon ? i18n.t("services.threePl.comingSoon.metaTitle") : (loaderData.content?.metaTitle ?? i18n.t(`services.${loaderData.key}.metaTitle`)),
+    description: soon ? i18n.t("services.threePl.comingSoon.metaDescription") : (loaderData.content?.metaDescription ?? i18n.t(`services.${loaderData.key}.metaDescription`)),
     path: loaderData.path,
     siteUrl: rootSiteUrl(matches),
     jsonLd: [
@@ -51,7 +54,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
         "@type": "Service",
         name: i18n.t(`services.${loaderData.key}.cardTitle`),
         description: loaderData.content?.metaDescription ?? i18n.t(`services.${loaderData.key}.metaDescription`),
-        provider: { "@type": "Organization", name: "BinShahid Trading" },
+        provider: { "@type": "Organization", name: "BinShahid Nexus" },
         areaServed: ["United Arab Emirates", "Saudi Arabia"],
       },
     ],
@@ -78,6 +81,8 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   const disclaimers = service.disclaimers.map((d) => (
     <Disclaimer key={d}>{t(`disclaimer.${d}`)}</Disclaimer>
   ));
+
+  if (service.comingSoon) return <ComingSoonPage service={service} wa={wa} waProps={waProps} />;
 
   return (
     <>
@@ -247,11 +252,11 @@ function ChinaQuoteLines() {
   );
 }
 
-function ThreePlServices() {
+function ThreePlServices({ title }: { title?: string }) {
   const { t } = useTranslation();
   return (
     <Section>
-      <SectionHeading eyebrow={t("services.threePl.eyebrow")} title={t("services.threePl.servicesTitle")} />
+      <SectionHeading eyebrow={t("services.threePl.eyebrow")} title={title ?? t("services.threePl.servicesTitle")} />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {THREEPL_SERVICES.map((s, i) => (
           <li key={s} className="group flex flex-col gap-2 rounded-card border border-sand-200 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:border-saffron-200 hover:shadow-lift">
@@ -262,6 +267,64 @@ function ThreePlServices() {
         ))}
       </ul>
     </Section>
+  );
+}
+
+/** PAGE-09: Phase 1 shows 3PL as "Coming Soon" — planned services and contact routes, no form or rates (Q-20). */
+function ComingSoonPage({ service, wa, waProps }: { service: ServiceDef; wa: string; waProps: { target?: string; rel?: string } }) {
+  const { t } = useTranslation();
+  const k = `services.${service.key}.comingSoon`;
+  const Icon = service.icon;
+  return (
+    <>
+      <PageHero
+        crumbs={[{ label: t("nav.home"), to: "/" }, { label: t(`nav.${service.key}`) }]}
+        eyebrow={t(`${k}.eyebrow`)}
+        title={t(`${k}.title`)}
+        intro={t(`${k}.intro`)}
+        actions={
+          <>
+            <Button asChild size="lg">
+              <Link to={PATHS.contact}>{t("nav.contact")}</Link>
+            </Button>
+            <Button asChild size="lg" variant="ghostLight">
+              <a href={wa} {...waProps}>
+                <MessageCircle aria-hidden="true" /> {t("header.whatsapp")}
+              </a>
+            </Button>
+          </>
+        }
+        aside={
+          <div className="relative flex flex-col items-start gap-4 rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md sm:p-8">
+            <span className="flex size-14 items-center justify-center rounded-2xl bg-saffron-500 text-ink-900 shadow-lg">
+              <Icon className="size-7" aria-hidden="true" />
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-saffron-500/20 px-3 py-1 text-sm font-semibold text-saffron-300">
+              <Clock className="size-4" aria-hidden="true" /> {t("common.comingSoon")}
+            </span>
+            <p className="text-sm text-ink-100">{t(`${k}.notice`)}</p>
+          </div>
+        }
+      />
+      <ThreePlServices title={t(`${k}.servicesTitle`)} />
+      <Section tone="white">
+        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+          <h2 className="text-2xl font-bold">{t(`${k}.ctaTitle`)}</h2>
+          <p className="text-muted-foreground">{t(`${k}.ctaBody`)}</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button asChild>
+              <Link to={PATHS.contact}>{t("nav.contact")}</Link>
+            </Button>
+            <Button asChild variant="whatsapp">
+              <a href={wa} {...waProps}>
+                <MessageCircle aria-hidden="true" /> {t("header.whatsapp")}
+              </a>
+            </Button>
+          </div>
+        </div>
+      </Section>
+      <CtaBand />
+    </>
   );
 }
 
@@ -303,11 +366,19 @@ function ThreePlPricing() {
   );
 }
 
+/** VA-02: Basic / Standard / Premium. A monthly price shows only when admin has set one for the visitor's market. */
 function VaServices({ packages }: { packages?: ServiceContent["packages"] }) {
   const { t } = useTranslation();
-  const pkg = (m: (typeof VA_PRICING_MODELS)[number]) => {
-    const c = packages?.find((p) => p.model === m);
-    return c ?? { title: t(`services.va.packages.${m}.title`), body: t(`services.va.packages.${m}.body`), items: t(`services.va.packages.${m}.items`, { returnObjects: true }) as string[] };
+  const { country } = useRootData();
+  const pkg = (m: (typeof VA_PACKAGE_TIERS)[number]) => {
+    const c = packages?.find((p) => p.tier === m);
+    return {
+      title: c?.title ?? t(`services.va.packages.${m}.title`),
+      body: c?.body ?? t(`services.va.packages.${m}.body`),
+      items: c?.items ?? (t(`services.va.packages.${m}.items`, { returnObjects: true }) as string[]),
+      conditions: c?.conditions ?? "",
+      price: country && c?.monthlyPriceMinor[country] != null ? t("services.va.monthlyPrice", { price: formatMoney(c.monthlyPriceMinor[country] as number, COUNTRY_CURRENCY[country]) }) : t("services.va.packagePrice"),
+    };
   };
   return (
     <>
@@ -322,26 +393,27 @@ function VaServices({ packages }: { packages?: ServiceContent["packages"] }) {
       <Section tone="navy">
         <SectionHeading tone="light" align="center" title={t("services.va.packagesTitle")} body={t("services.va.packagesBody")} />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {VA_PRICING_MODELS.map((m, i) => (
+          {VA_PACKAGE_TIERS.map((m, i) => (
             <div
               key={m}
               className={cn(
                 "relative flex flex-col gap-4 rounded-card border p-7",
-                i === 0 ? "border-saffron-500 bg-white text-ink-900 shadow-2xl md:-translate-y-3" : "border-white/10 bg-white/5 text-white backdrop-blur",
+                i === 1 ? "border-saffron-500 bg-white text-ink-900 shadow-2xl md:-translate-y-3" : "border-white/10 bg-white/5 text-white backdrop-blur",
               )}
             >
-              <h3 className={cn("text-xl font-bold", i !== 0 && "text-white")}>{pkg(m).title}</h3>
-              <p className={cn("text-sm", i === 0 ? "text-muted-foreground" : "text-ink-200")}>{pkg(m).body}</p>
-              <p className={cn("font-display text-2xl font-extrabold", i === 0 ? "text-ink-900" : "text-saffron-400")}>{t("services.va.packagePrice")}</p>
+              <h3 className={cn("text-xl font-bold", i !== 1 && "text-white")}>{pkg(m).title}</h3>
+              <p className={cn("text-sm", i === 1 ? "text-muted-foreground" : "text-ink-200")}>{pkg(m).body}</p>
+              <p className={cn("font-display text-2xl font-extrabold", i === 1 ? "text-ink-900" : "text-saffron-400")}>{pkg(m).price}</p>
               <ul className="flex flex-col gap-2.5">
                 {pkg(m).items.map((item) => (
-                  <li key={item} className={cn("flex items-start gap-2 text-sm", i === 0 ? "text-body" : "text-ink-100")}>
-                    <Check className={cn("mt-0.5 size-4 shrink-0", i === 0 ? "text-teal-600" : "text-saffron-400")} aria-hidden="true" />
+                  <li key={item} className={cn("flex items-start gap-2 text-sm", i === 1 ? "text-body" : "text-ink-100")}>
+                    <Check className={cn("mt-0.5 size-4 shrink-0", i === 1 ? "text-teal-600" : "text-saffron-400")} aria-hidden="true" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <Button asChild variant={i === 0 ? "primary" : "ghostLight"} className="mt-auto">
+              {pkg(m).conditions && <p className={cn("text-xs", i === 1 ? "text-muted-foreground" : "text-ink-300")}>{pkg(m).conditions}</p>}
+              <Button asChild variant={i === 1 ? "primary" : "ghostLight"} className="mt-auto">
                 <a href="#enquiry">{t("services.va.packageCta")}</a>
               </Button>
             </div>

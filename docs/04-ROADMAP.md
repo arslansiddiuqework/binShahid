@@ -1,7 +1,7 @@
 # 04 — Roadmap & Task Plan
 
 How to use: Claude Code works **one task at a time, top to bottom**. Each task lists the requirement IDs it satisfies and a "Done when" check. Tick `[x]` only after the check passes, then update `PROGRESS.md` and `10-TRACEABILITY.md`.
-Phases 1–4 match PDF §14. Phase 0 (setup) and Phase 5 (launch) are added for professional delivery.
+Phases 1–4 match PDF §14 (re-phased 27 Nov 2026 for the updated scope — see `reviews/SCOPE-CHANGE-2026-11-27.md`). Phase 0 (setup) and Phase 5 (launch) are added for professional delivery.
 
 Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can be fully finished.
 
@@ -47,13 +47,19 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T1.18** Responsive & accessibility QA (375/768/1280; Lighthouse ≥ 90). *(PAGE-04)*
 - [ ] **T1.19** Security baseline: HTTPS/HSTS, security headers, admin 2FA option, login rate limit, legal pages (draft). *(SEC-01..05, PAGE-07)*
 - [x] **T1.20** Audit log service/middleware for sensitive changes + admin audit viewer. *(ADM-05)*
+- [x] **T1.22** Rebrand to **BinShahid Nexus** / `binshahidnexus.com` across code, seed, env example and docs.
+- [x] **T1.23** Prices only for logged-in customers: public catalogue/product/basket APIs never return prices; product page and basket show Get a Quote, WhatsApp and AI chat; AI never discloses product prices to visitors; eval case. *(CAT-02, AI-11)*
+- [x] **T1.24** 3PL page "Coming Soon": notice, planned services, Contact/WhatsApp CTAs; no 3PL form or rates. *(PAGE-09)* 🛑 Q-20
+- [x] **T1.25** Virtual Assistant packages exactly Basic / Standard / Premium (inclusions, monthly price, conditions) + custom quote CTA; admin editor. *(VA-02, VA-03)* 🛑 Q-03
+- [x] **T1.26** Social media links (Facebook, Instagram, LinkedIn) in site settings → header/footer and Contact page. *(SOC-01)* 🛑 Q-17
+- [ ] **T1.27** Client Success Stories: `success-stories` model (video embed, screenshots, consent, hide client name, published), admin screen, Home section + `/success-stories` page, disclaimer. *(STORY-01..05)* 🛑 Q-17/Q-18
 - [ ] **T1.21** Phase 1 review (`/phase-review 1`) + staging deploy for client review.
 
-## Phase 2 — Wholesale & quotations (PDF §14 Phase 2)
+## Phase 2 — Wholesale, quotations & 3PL (PDF §14 Phase 2)
 - [x] **T2.01** Country selector (UAE/KSA) in header + gate modal; cookie; currency map AED/SAR; formatting. *(CTRY-02, CTRY-03)*
 - [ ] **T2.02** `product-categories` + `products` with `countryOffers` (availability, stockStatus, MOQ, showPrice, priceTiers), FBA/FBN eligibility. *(CAT-08, CAT-05, CTRY-04)*
 - [x] **T2.03** Catalogue listing: country-gated, filtered, categories, search. *(CAT-01, CAT-10)*
-- [x] **T2.04** Product page: images, specs, SKU, availability, MOQ, tier table, price when enabled, indicative disclaimer. *(CAT-02, CAT-09)* 🛑 Q-13/Q-14
+- [x] **T2.04** Product page: images, specs, SKU, availability, MOQ, tier table, price for logged-in customers only (T1.23, T2.14), indicative disclaimer. *(CAT-02, CAT-09)* 🛑 Q-13
 - [ ] **T2.05** RFQ basket: multi-product quantities, MOQ validation, tier price preview, persistence. *(CAT-03, CAT-04, CAT-05)*
 - [x] **T2.06** RFQ submit: supply model (exactly 3), contact details, reference no., confirmation + email. *(CAT-06, CAT-07, OUT-02)*
 - [ ] **T2.07** RFQ admin workflow: list/detail views, 5 statuses with history, assignment, internal notes, notifications. *(ADM-02, CAT-07)*
@@ -62,7 +68,16 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T2.10** Quotation PDF, send by email, secure customer accept link → RFQ status Accepted. *(MKT-03, G-06)*
 - [ ] **T2.11** Admin dashboard home widgets: new RFQs, open quotations, new leads.
 - [ ] **T2.12** Product CSV import/export. *(CAT-08)*
-- [ ] **T2.13** Phase 2 review + E2E: browse → basket → RFQ → quotation → accept.
+- [ ] **T2.14** Customer registration + login (email verification, password reset, sessions), prices shown only to logged-in customers; link RFQs to the customer. *(CUST-03, CAT-02, SEC-01)*
+- [ ] **T2.15** Customer categories `direct` / `referred`, per-customer discount % or special price; shown only to that customer as indicative. *(PRC-01..03)* 🛑 Q-16/Q-19
+- [ ] **T2.16** `special-offers`: offer price/discount, date window or weekdays, auto-expiry at read time; admin screen; offer badge for logged-in customers. *(OFR-01, OFR-02)*
+- [ ] **T2.17** `referral-partners`: admin create, partner self-registration with consent, ID fields encrypted, card images private, unique ID hash, statuses (pending_verification / active / reverification_required / suspended), manual verification record, payout-name check, partner login. *(REF-01..06)* 🛑 Q-21
+- [ ] **T2.18** Partner registers clients → activation email → set password → linked; referral link `/r/<code>` + code at sign-up; one partner per client; self-referral blocked; admin-only re-link (audited). *(REF-07..10)*
+- [ ] **T2.19** Partner portal: clients with Pending/Confirmed status and their RFQs/orders. *(REF-11)*
+- [ ] **T2.20** Partner terms (discount, commission % or fixed, period, conditions) + admin notifications for partner registrations and client confirmations. *(REF-12)* 🛑 Q-16
+- [ ] **T2.21** 3PL services + rate card: `rate-cards`/`rate-items` (units, minimums, tiers, country, effective dates), public 3PL page with published rates replacing Coming Soon, 3PL enquiry form. *(TPL-01..03, TPL-05, TPL-06, AI-03, AI-04)* 🛑 Q-03
+- [ ] **T2.22** 3PL operational records: warehouses, inbound receipts, stock movements, storage records, pick/pack/dispatch, stock on hand. *(TPL-04)* 🛑 Q-10
+- [ ] **T2.13** Phase 2 review + E2E: browse → register/login → prices → basket → RFQ → quotation → accept; partner → client activation.
 
 ## Phase 3 — Customer accounts & operations (PDF §14 Phase 3)
 - [ ] **T3.01** `customers` model + admin screens (profile fields), link RFQs/requests/quotations to customers. *(CUST-01)*
@@ -72,29 +87,33 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T3.05** Statements: date range, PDF + CSV, expiring share link, not-a-bank disclaimer. *(LED-02, LED-05)*
 - [ ] **T3.06** Payments: `payment-links` (full/partial), `MockProvider`, hosted redirect, statuses. *(PAY-01..05, PAY-08, PAY-09)* 🛑 Q-01/Q-02 for live
 - [ ] **T3.07** Webhook handler: signature verify, idempotency, update invoice, post ledger credit, receipt PDF + email, notify admins. *(PAY-06, LED-03, ADM-03)*
-- [ ] **T3.08** Customer portal behind `customerPortal` flag: login, own quotations/invoices/payments/ledger/statements, pay button; **access tests** for cross-customer leakage. *(SEC-01, LED-04)* 🛑 Q-04
-- [ ] **T3.09** 3PL operations: warehouses, inbound receipts, stock movements, storage records, pick/pack/dispatch, stock-on-hand view. *(TPL-04)* 🛑 Q-10
+- [ ] **T3.08** Customer portal behind `customerPortal` flag (login itself ships in T2.14): own quotations/invoices/payments/ledger/statements, pay button; **access tests** for cross-customer leakage. *(SEC-01, LED-04)* 🛑 Q-04
+- [ ] ~~**T3.09**~~ *Moved to T2.22 (updated scope).* 3PL operations: warehouses, inbound receipts, stock movements, storage records, pick/pack/dispatch, stock-on-hand view. *(TPL-04)* 🛑 Q-10
 - [ ] **T3.10** Payments admin table (ref, amount, currency, date, customer, invoice, status) + CSV; refunds → ledger. *(PAY-07, PAY-05, G-12)*
 - [ ] **T3.11** Live gateway adapter (after Q-02) in sandbox, then production keys.
+- [ ] **T3.13** Reward points: append-only points ledger, admin awards/adjusts, customer sees balance, admin redeems against an approved quotation/invoice. *(PTS-01..03)* 🛑 Q-16
+- [ ] **T3.14** Partner commission ledger (Pending/Approved/Paid): created from verified payments on approved invoices, reversed on refund, manual payout records. *(COM-01..04)* 🛑 Q-16
+- [ ] **T3.15** Partner statements + commission reports (PDF/CSV). *(COM-03, RPT-01)*
 - [ ] **T3.12** Phase 3 review + security audit (`security-auditor` agent) + E2E: invoice → link → pay (mock) → ledger → statement.
 
 ## Phase 4 — AI pricing & automation (PDF §14 Phase 4)
-- [ ] **T4.01** `rate-cards` + `rate-items` (units, minimums, tiers, conditions, country, effective dates); seed AI-04 examples **unpublished**. *(TPL-01..03, AI-03..05, CTRY-04)* 🛑 Q-03
+- [ ] **T4.01** Remaining rate cards on the T2.21 model (3PL moved to T2.21): China sourcing/logistics, VA packages, private-label project fees; seeded **unpublished**. *(AI-03, AI-05, CTRY-04)* 🛑 Q-03
 - [ ] **T4.02** Public rate-card display on 3PL/VA/China/PL pages (published + effective only) + "custom quote" CTA. *(TPL-05)*
 - [ ] **T4.03** FAQ management workflow: review dates, reviewer, bulk publish/unpublish, AI-usage stats. *(AI-02)*
 - [ ] **T4.04** AI tools `get_rate`, `get_product_availability` (country-aware, published only), behind `aiPricingAnswers` flag. *(AI-01, AI-06)*
 - [ ] **T4.05** AI eval suite v2: pricing accuracy, unconfigured price → handoff, no invented customs/timelines. *(AI-06, AI-07)*
 - [ ] **T4.06** WhatsApp Business notifications (template messages) + per-event routing. *(ADM-04)* 🛑 Q-05
 - [ ] **T4.07** CRM adapter (if chosen) for leads/RFQs. *(AI-08, INT-01)* 🛑 Q-06
-- [ ] **T4.08** Reports: RFQs, customers, service enquiries, sales quotations, ledger balances, 3PL activity, payments — filters + CSV. *(RPT-01)*
+- [ ] **T4.08** Reports: RFQs, customers, service enquiries, sales quotations, ledger balances, 3PL activity, payments, referral partners, commissions — filters + CSV. *(RPT-01)*
 - [ ] **T4.09** Admin dashboard polish: KPIs, quick actions.
 - [ ] **T4.10** Performance & cost review (caching, AI token use).
 - [ ] **T4.11** *(Optional, quoted separately)* Arabic: enable `ar` locale, RTL QA, translatable content fields (`{ en, ar }`) in models + admin editors, AI Arabic replies. *(PAGE-05, OUT-06)*
+- [ ] **T4.13** *(Optional, quoted separately)* Advanced partner dashboard; automated partner eKYC via a provider adapter. *(COM-05, OUT-08)*
 - [ ] **T4.12** Phase 4 review.
 
 ## Phase 5 — Launch & handover
 - [ ] **T5.01** Replace all `[PLACEHOLDER]` data with client data; script fails if any placeholder remains published.
-- [ ] **T5.02** Production deploy (`docker-compose.prod.yml` on VPS, MongoDB Atlas / managed Redis if chosen), domain `binshahidtrading.com`, DNS, email SPF/DKIM/DMARC.
+- [ ] **T5.02** Production deploy (`docker-compose.prod.yml` on VPS, MongoDB Atlas / managed Redis if chosen), domain `binshahidnexus.com`, DNS, email SPF/DKIM/DMARC.
 - [ ] **T5.03** Backups verified: Mongo (Atlas backups or `mongodump` cron to off-site) + Redis AOF + media bucket — restore drill done, monitoring (Sentry, uptime). *(SEC-04)*
 - [ ] **T5.04** Final traceability check: every row in `10-TRACEABILITY.md` ☑.
 - [ ] **T5.05** Admin user guide (`docs/ADMIN-GUIDE.md`) + handover.

@@ -59,3 +59,19 @@ export function tierForQty(tiers: readonly PriceTier[], qty: number): PriceTier 
   }
   return best;
 }
+
+/**
+ * Parse an admin-typed amount like "1250" or "1,250.50" into minor units without floats.
+ * Returns null for anything else (negative, more than 2 decimals, letters).
+ */
+export function parseMajorToMinor(input: string): number | null {
+  const m = /^(\d{1,9})(?:\.(\d{1,2}))?$/.exec(input.trim().replaceAll(",", ""));
+  if (!m) return null;
+  return Number(m[1]) * MINOR_PER_MAJOR + Number((m[2] ?? "").padEnd(2, "0"));
+}
+
+/** Minor units → "1250.50" for an input field (no currency, no thousands separator). */
+export function minorToMajorInput(amountMinor: number): string {
+  assertMinor(amountMinor);
+  return `${Math.trunc(amountMinor / MINOR_PER_MAJOR)}.${String(Math.abs(amountMinor % MINOR_PER_MAJOR)).padStart(2, "0")}`;
+}

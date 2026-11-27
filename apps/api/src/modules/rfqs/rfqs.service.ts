@@ -34,7 +34,6 @@ export function createRfqsService({ storage, notifier, settings, catalogue, fall
       if (new Set(ids).size !== ids.length) throw badRequest("Each product can appear only once.");
       const validIds = ids.filter((id) => /^[a-f\d]{24}$/i.test(id));
       const products = await catalogue.findForRfq(validIds);
-      const showPrices = (await settings.get("feature-flags")).showPricesPublic;
 
       const problems: { productId: string; code: string; message: string }[] = [];
       const lines = input.lines.map((l) => {
@@ -46,7 +45,8 @@ export function createRfqsService({ storage, notifier, settings, catalogue, fall
         }
         // CAT-04: MOQ is enforced on the server, whatever the browser sent.
         if (l.qty < offer.moq) problems.push({ productId: l.productId, code: "below_moq", message: `Minimum order quantity is ${offer.moq}.` });
-        const tier = showPrices && offer.showPrice ? tierForQty(offer.priceTiers, l.qty) : null;
+        // Indicative price snapshot for the sales team only; never sent back to the visitor (CAT-02).
+        const tier = offer.showPrice ? tierForQty(offer.priceTiers, l.qty) : null;
         return { product: p._id, sku: p.sku, name: p.name, qty: l.qty, moqAtRequest: offer.moq, indicativeUnitPriceMinor: tier?.unitPriceMinor ?? null };
       });
       if (problems.length) throw badRequest("Some products need attention.", problems);

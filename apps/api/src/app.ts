@@ -68,7 +68,7 @@ export interface AppDeps {
 export function createApp({ env, logger, checks = {}, redis, cache = noCache, adapters = createMockAdapters(), settings, notifier = createMemoryNotifier(), budget }: AppDeps): Express {
   const settingsService = settings ?? createSettingsService(cache, defaultSettings(env));
   const mediaService = createMediaService(adapters.storage);
-  const catalogue = createCatalogueService(cache, async () => (await settingsService.get("feature-flags")).showPricesPublic);
+  const catalogue = createCatalogueService(cache);
   const shared = { storage: adapters.storage, notifier, settings: settingsService, catalogue, fallbackRecipients: env.NOTIFY_EMAILS };
   const enquiries = createServiceRequestsService(shared);
   const faqs = createFaqsService(cache);

@@ -48,6 +48,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
   const invalid = resolved.some((r) => r.error);
   const currency = products[0]?.currency;
   const subtotal = resolved.reduce((s, r) => s + (r.totalMinor ?? 0), 0);
+  const priced = resolved.some((r) => r.unitPriceMinor !== null);
 
   const form = useForm<z.input<typeof rfqSubmitSchema>, unknown, z.output<typeof rfqSubmitSchema>>({
     resolver: zodResolver(rfqSubmitSchema),
@@ -189,10 +190,14 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 flex items-baseline justify-between border-t border-sand-200 pt-3">
-                <span className="text-sm text-muted-foreground">{t("rfq.subtotal")}</span>
-                <span className="font-display text-xl font-extrabold">{currency ? formatMoney(subtotal, currency) : "—"}</span>
-              </p>
+              {priced ? (
+                <p className="mt-2 flex items-baseline justify-between border-t border-sand-200 pt-3">
+                  <span className="text-sm text-muted-foreground">{t("rfq.subtotal")}</span>
+                  <span className="font-display text-xl font-extrabold">{currency ? formatMoney(subtotal, currency) : "—"}</span>
+                </p>
+              ) : (
+                <p className="mt-2 border-t border-sand-200 pt-3 text-xs text-muted-foreground">{t("rfq.pricesInQuotation")}</p>
+              )}
             </div>
             <Disclaimer>{t("disclaimer.indicativePrice")}</Disclaimer>
           </aside>

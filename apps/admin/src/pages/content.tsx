@@ -8,7 +8,9 @@ import {
   serviceContentSchema,
   type PageKey,
   type ServiceKey,
+  type VaPackage,
 } from "@binshahid/shared/schemas";
+import { minorToMajorInput, parseMajorToMinor } from "@binshahid/shared/money";
 import { Button } from "~/components/ui/button";
 import { Alert, Card, PageHeader } from "~/components/ui/card";
 import { Field, Input, Textarea, Toggle } from "~/components/ui/field";
@@ -25,7 +27,7 @@ interface Doc {
 }
 type Selected = { kind: "services"; key: ServiceKey } | { kind: "pages"; key: PageKey };
 type Item = { title: string; body: string };
-type Pkg = { model: string; title: string; body: string; items: string[] };
+type Pkg = VaPackage;
 
 function schemaFor(sel: Selected) {
   if (sel.kind === "services") return serviceContentSchema;
@@ -265,9 +267,11 @@ function Packages({ packages, errors, onChange }: { packages: Pkg[]; errors: Rec
     <fieldset className="flex flex-col gap-3 rounded-xl border border-border p-4">
       <legend className="px-1 text-sm font-semibold">{t("content.fields.packages")}</legend>
       <p className="text-xs text-muted-foreground">{t("content.hints.packages")}</p>
+      {errors.packages && <p role="alert" className="text-xs font-medium text-destructive">{t(errors.packages)}</p>}
       {packages.map((p, i) => (
-        <div key={p.model} className="grid gap-2 rounded-lg bg-muted/40 p-3 md:grid-cols-2">
-          <Field id={`pkg-${i}-t`} label={t(`content.packageModels.${p.model}`)} error={errors[`packages.${i}.title`]}>
+        <div key={p.tier} className="grid gap-2 rounded-lg bg-muted/40 p-3 md:grid-cols-2">
+          <p className="text-sm font-semibold md:col-span-2">{t(`content.packageTiers.${p.tier}`)}</p>
+          <Field id={`pkg-${i}-t`} label={t("content.fields.packageTitle")} error={errors[`packages.${i}.title`]}>
             <Input id={`pkg-${i}-t`} value={p.title} onChange={(e) => update(i, { title: e.target.value })} />
           </Field>
           <Field id={`pkg-${i}-b`} label={t("content.fields.itemBody")} error={errors[`packages.${i}.body`]}>
@@ -276,8 +280,41 @@ function Packages({ packages, errors, onChange }: { packages: Pkg[]; errors: Rec
           <Field id={`pkg-${i}-i`} label={t("content.fields.packageItems")} hint={t("content.hints.onePerLine")} className="md:col-span-2">
             <Textarea id={`pkg-${i}-i`} rows={4} value={p.items.join("\n")} onChange={(e) => update(i, { items: e.target.value.split("\n") })} onBlur={(e) => update(i, { items: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean) })} />
           </Field>
+          {(["AE", "SA"] as const).map((c) => (
+            <PriceField key={c} id={`pkg-${i}-p${c}`} label={t(`content.fields.packagePrice${c}`)} value={p.monthlyPriceMinor[c]} onChange={(v) => update(i, { monthlyPriceMinor: { ...p.monthlyPriceMinor, [c]: v } })} />
+          ))}
+          <Field id={`pkg-${i}-c`} label={t("content.fields.packageConditions")} error={errors[`packages.${i}.conditions`]} className="md:col-span-2">
+            <Textarea id={`pkg-${i}-c`} rows={2} value={p.conditions} onChange={(e) => update(i, { conditions: e.target.value })} />
+          </Field>
         </div>
       ))}
     </fieldset>
+  );
+}
+
+/** Money input in major units; stores minor units or null (empty = "Price in quotation"). */
+function PriceField({ id, label, value, onChange }: { id: string; label: string; value: number | null; onChange: (v: number | null) => void }) {
+  const { t } = useTranslation();
+  const [text, setText] = useState(value == null ? "" : minorToMajorInput(value));
+  const [bad, setBad] = useState(false);
+  return (
+    <Field id={id} label={label} error={bad ? t("validation.amount") : undefined}>
+      <Input
+        id={id}
+        inputMode="decimal"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={() => {
+          if (text.trim() === "") {
+            setBad(false);
+            onChange(null);
+            return;
+          }
+          const minor = parseMajorToMinor(text);
+          setBad(minor === null);
+          if (minor !== null) onChange(minor);
+        }}
+      />
+    </Field>
   );
 }

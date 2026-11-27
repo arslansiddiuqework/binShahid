@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { VA_PRICING_MODELS } from "../enums.ts";
+import { VA_PACKAGE_TIERS } from "../enums.ts";
 
 /**
  * CMS content (T1.01, TECH-03). Service pages, About and legal pages are editable in the admin.
@@ -16,6 +16,17 @@ export type PageKey = (typeof PAGE_KEYS)[number];
 const text = (min: number, max: number) => z.string().trim().min(min, { error: "validation.required" }).max(max, { error: "validation.tooLong" });
 const item = z.object({ title: text(1, 120), body: text(1, 500) });
 
+const monthlyPrice = z.number().int().min(0).max(100_000_000).nullable();
+export const vaPackageSchema = z.object({
+  tier: z.enum(VA_PACKAGE_TIERS),
+  title: text(1, 80),
+  body: text(1, 300),
+  items: z.array(text(1, 160)).min(1).max(10),
+  monthlyPriceMinor: z.object({ AE: monthlyPrice, SA: monthlyPrice }),
+  conditions: z.string().trim().max(300),
+});
+export type VaPackage = z.infer<typeof vaPackageSchema>;
+
 export const serviceContentSchema = z.object({
   title: text(5, 160),
   intro: text(10, 1000),
@@ -25,10 +36,14 @@ export const serviceContentSchema = z.object({
   highlights: z.array(item).max(10),
   processTitle: text(2, 120),
   processSteps: z.array(item).min(2).max(8),
-  /** Virtual Assistant packages (VA-02); prices are shown as "Price on request" unless set in a quotation. */
+  /**
+   * Virtual Assistant packages (VA-02): exactly Basic, Standard, Premium, each with inclusions, an optional
+   * monthly price per market (minor units; null = "price in quotation") and conditions.
+   */
   packages: z
-    .array(z.object({ model: z.enum(VA_PRICING_MODELS), title: text(1, 80), body: text(1, 300), items: z.array(text(1, 160)).max(8) }))
-    .max(3)
+    .array(vaPackageSchema)
+    .length(3)
+    .refine((ps) => VA_PACKAGE_TIERS.every((tier) => ps.some((p) => p.tier === tier)), { error: "validation.vaPackages" })
     .optional(),
 });
 export type ServiceContent = z.infer<typeof serviceContentSchema>;

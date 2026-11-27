@@ -122,8 +122,9 @@ function SiteFields({ register, errors }: { register: Reg; errors: Record<string
     ["whatsappNumber", "whatsappNumber", "input"],
     ["addresses.AE", "addressAE", "textarea"],
     ["addresses.SA", "addressSA", "textarea"],
-    ["social.linkedin", "linkedin", "input"],
+    ["social.facebook", "facebook", "input"],
     ["social.instagram", "instagram", "input"],
+    ["social.linkedin", "linkedin", "input"],
     ["defaultSeo.title", "seoTitle", "input"],
     ["defaultSeo.description", "seoDescription", "textarea"],
     ["analytics.ga4Id", "ga4Id", "input"],
@@ -139,7 +140,7 @@ function SiteFields({ register, errors }: { register: Reg; errors: Record<string
   );
 }
 
-const FLAG_KEYS = ["customerPortal", "showPricesPublic", "offersCustomsBrokerage", "offersInsurance", "offersDoorToDoor", "aiPricingAnswers", "whatsappNotifications", "arabicEnabled"] as const;
+const FLAG_KEYS = ["customerPortal", "offersCustomsBrokerage", "offersInsurance", "offersDoorToDoor", "aiPricingAnswers", "whatsappNotifications", "arabicEnabled"] as const;
 function FlagFields({ register }: { register: Reg }) {
   const { t } = useTranslation();
   return (

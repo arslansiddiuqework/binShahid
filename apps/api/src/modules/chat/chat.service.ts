@@ -143,7 +143,7 @@ export function createChatService({ ai, settings, faqs, leads, budget, logger }:
                 if (call.name === "handoff_to_human") {
                   handoffInput.parse(call.input);
                   handoff = true;
-                  const url = whatsappUrl(site.whatsappNumber, "Hello BinShahid Trading, I was chatting with your assistant.");
+                  const url = whatsappUrl(site.whatsappNumber, "Hello BinShahid Nexus, I was chatting with your assistant.");
                   return { toolUseId: call.id, content: JSON.stringify({ message: aiSettings.handoffMessage, whatsapp: url ? "available" : "not configured; offer the contact form instead" }) };
                 }
                 return { toolUseId: call.id, content: JSON.stringify({ error: "Unknown tool" }), isError: true };

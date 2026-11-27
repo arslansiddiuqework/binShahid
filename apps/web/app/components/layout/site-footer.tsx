@@ -5,6 +5,7 @@ import { LEGAL_PAGES, NAV_ITEMS, PATHS } from "~/lib/site";
 import { useRootData } from "~/lib/root-data";
 import { whatsappHref } from "~/lib/whatsapp";
 import { Logo } from "./logo";
+import { SocialLinks } from "./social-links";
 
 export function SiteFooter({ onCookieSettings }: { onCookieSettings: () => void }) {
   const { t } = useTranslation();
@@ -23,6 +24,7 @@ export function SiteFooter({ onCookieSettings }: { onCookieSettings: () => void 
             <span className="size-1.5 rounded-full bg-saffron-500" aria-hidden="true" />
             {t("footer.markets")}
           </p>
+          <SocialLinks />
         </div>
         <div>
           <h2 className="mb-4 text-sm font-bold text-white">{t("footer.services")}</h2>

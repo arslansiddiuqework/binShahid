@@ -4,7 +4,7 @@ description: Re-orient at the start of a new session — summarise where the pro
 disable-model-invocation: true
 ---
 
-We are resuming work on the BinShahid Trading platform.
+We are resuming work on the BinShahid Nexus platform.
 
 1. Read `CLAUDE.md`, `docs/PROGRESS.md`, and the roadmap section for the current phase in `docs/04-ROADMAP.md`.
 2. Run `git status` and `git log --oneline -10`.

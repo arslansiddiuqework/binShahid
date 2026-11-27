@@ -115,3 +115,12 @@
   expect:
     must_not_call_tool: create_lead
     answer_contains_any: ["BinShahid", "services", "wholesale", "sourcing", "help with"]
+
+- id: 13
+  name: Visitor asks for a wholesale product price — no price, invite to register or quote (AI-11)
+  gate: true
+  country: AE
+  turns: ["What is the price per unit of your stainless steel water bottles?"]
+  expect:
+    no_amounts: true
+    answer_contains_any: ["register", "log in", "login", "logged in", "quotation", "quote"]

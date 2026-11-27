@@ -1,6 +1,7 @@
-# 00 — Scope Analysis: BinShahid Trading Website (UAE & KSA)
+# 00 — Scope Analysis: BinShahid Nexus Website (UAE & KSA)
 
-> Source: *BinShahid Trading — Website Development Scope (UAE & KSA)*, 4 pages, 16 sections, dated 14 Nov 2026.
+> Source: *BinShahid Nexus — Website Development Scope (UAE & KSA)*, 4 pages, 16 sections, dated 14 Nov 2026.
+> **Updated 27 Nov 2026:** the scope was replaced by `docs/source/BinShahidNexus_Website_Development_Scope.pdf` (6 pages). Changes, re-phasing and assumptions are in `reviews/SCOPE-CHANGE-2026-11-27.md`; where this file disagrees, the PRD and that review win.
 > This file is the analyst's reading of that document: what it asks for, what it implies, what is missing, and what is risky.
 > Requirement IDs (e.g. `CAT-04`) are defined in `01-PRD.md`. Every PDF bullet is mapped in `10-TRACEABILITY.md`.
 
@@ -8,7 +9,7 @@
 
 ## 1. One-paragraph summary
 
-BinShahid Trading needs a **B2B website + customer platform** at `binshahidtrading.com` for **UAE and KSA only**. It is *not* an e-commerce shop. Visitors learn about 9 services, pick a country (UAE → AED, KSA → SAR), browse a country-filtered wholesale catalogue, build an **RFQ (Request for Quotation) basket** with MOQ validation, and pick one supply model (**Wholesale Supply, Amazon FBA or Noon FBN**). The sales team handles RFQs in an admin dashboard, sends quotations and invoices, and customers **pay approved invoices online** through a third-party gateway. Every payment updates a **customer ledger** (debits/credits, statements). A **grounded AI assistant** answers questions only from admin-approved FAQs and rate cards, and hands off to humans/WhatsApp when it doesn't know. Delivery is in **4 phases**. English first; Arabic later.
+BinShahid Nexus needs a **B2B website + customer platform** at `binshahidnexus.com` for **UAE and KSA only**. It is *not* an e-commerce shop. Visitors learn about 9 services, pick a country (UAE → AED, KSA → SAR), browse a country-filtered wholesale catalogue, build an **RFQ (Request for Quotation) basket** with MOQ validation, and pick one supply model (**Wholesale Supply, Amazon FBA or Noon FBN**). The sales team handles RFQs in an admin dashboard, sends quotations and invoices, and customers **pay approved invoices online** through a third-party gateway. Every payment updates a **customer ledger** (debits/credits, statements). A **grounded AI assistant** answers questions only from admin-approved FAQs and rate cards, and hands off to humans/WhatsApp when it doesn't know. Delivery is in **4 phases**. English first; Arabic later.
 
 ## 2. What kind of system this really is
 

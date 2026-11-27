@@ -94,9 +94,9 @@ export const VA_SERVICES = [
 ] as const;
 export type VaService = (typeof VA_SERVICES)[number];
 
-/** VA package pricing models (VA-02). */
-export const VA_PRICING_MODELS = ["monthly", "per_listing", "custom_project"] as const;
-export type VaPricingModel = (typeof VA_PRICING_MODELS)[number];
+/** VA packages (VA-02, updated scope §7): exactly three, by the client's budget. */
+export const VA_PACKAGE_TIERS = ["basic", "standard", "premium"] as const;
+export type VaPackageTier = (typeof VA_PACKAGE_TIERS)[number];
 
 /** Private label project stage (PL-04). */
 export const PL_STAGES = ["idea", "sourcing", "product_ready", "already_selling"] as const;

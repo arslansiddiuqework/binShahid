@@ -7,8 +7,6 @@ export interface FeatureFlags {
   offersCustomsBrokerage: boolean;
   offersInsurance: boolean;
   offersDoorToDoor: boolean;
-  /** Global switch; each product/market still has its own `showPrice` (Q-14). */
-  showPricesPublic: boolean;
 }
 
 export interface PublicConfig {
@@ -20,6 +18,8 @@ export interface PublicConfig {
   contactEmail: string;
   contactPhone: string;
   addresses: { AE: string; SA: string };
+  /** SOC-01: admin-managed; empty strings are hidden. */
+  social: SocialLinks;
   flags: FeatureFlags;
   /** Cloudflare Turnstile site key; the widget loads only when set. */
   turnstileSiteKey: string;
@@ -31,5 +31,12 @@ export const DEFAULT_FLAGS: FeatureFlags = {
   offersCustomsBrokerage: false,
   offersInsurance: false,
   offersDoorToDoor: false,
-  showPricesPublic: true,
 };
+
+export interface SocialLinks {
+  facebook: string;
+  instagram: string;
+  linkedin: string;
+}
+
+export const SOCIAL_NETWORKS = ["facebook", "instagram", "linkedin"] as const satisfies readonly (keyof SocialLinks)[];

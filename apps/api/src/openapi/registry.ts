@@ -10,7 +10,7 @@ export const registry = new OpenAPIRegistry();
 export function buildOpenApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: "3.1.0",
-    info: { title: "BinShahid Trading API", version: API_VERSION, description: "UAE and KSA B2B platform API" },
+    info: { title: "BinShahid Nexus API", version: API_VERSION, description: "UAE and KSA B2B platform API" },
     servers: [{ url: "/v1" }],
   });
 }

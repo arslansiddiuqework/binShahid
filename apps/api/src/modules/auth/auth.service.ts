@@ -6,7 +6,7 @@ import { decryptSecret, encryptSecret } from "../../lib/crypto.ts";
 import { badRequest, conflict, unauthorized } from "../../lib/errors.ts";
 
 const INVALID = "Email or password is incorrect";
-const TOTP_ISSUER = "BinShahid Trading";
+const TOTP_ISSUER = "BinShahid Nexus";
 
 /** Hash used when the email doesn't exist, so response time doesn't reveal valid emails. */
 let dummyHash: string | undefined;

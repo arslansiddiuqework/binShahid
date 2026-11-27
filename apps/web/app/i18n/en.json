@@ -1,10 +1,10 @@
 {
   "brand": {
-    "name": "BinShahid Trading",
+    "name": "BinShahid Nexus",
     "first": "BinShahid",
-    "second": "Trading",
+    "second": "Nexus",
     "tagline": "B2B trading partner for the UAE and KSA",
-    "logoAlt": "BinShahid Trading home"
+    "logoAlt": "BinShahid Nexus home"
   },
   "nav": {
     "home": "Home",
@@ -41,14 +41,14 @@
     "currency_SA": "SAR",
     "notSet": "Choose market",
     "menuTitle": "Choose your market",
-    "menuHint": "Availability, MOQs, prices and currency follow your market.",
+    "menuHint": "Availability, MOQs and currency follow your market.",
     "gateEyebrow": "Before you browse",
     "gateTitle": "Which market are you buying for?",
     "gateBody": "We serve the UAE and KSA. Product availability, minimum order quantities, prices and currency depend on your market.",
     "pick": "Browse for {{country}}",
-    "pickHint": "Prices in {{currency}}",
+    "pickHint": "Currency {{currency}}",
     "switchNote": "Your RFQ basket is kept separately for each market.",
-    "current": "Showing {{country}} catalogue · prices in {{currency}}",
+    "current": "Showing {{country}} catalogue · currency {{currency}}",
     "change": "Change market"
   },
   "common": {
@@ -77,7 +77,7 @@
     "payments": "Payments are processed securely by our payment provider. We do not store your card details.",
     "ai": "Our assistant answers from approved information only. For custom quotes, our team will contact you.",
     "rates": "We show rates only once they're approved and published. Your exact price depends on your volumes and requirements, so we confirm it in a quotation.",
-    "services": "We advertise only services provided by BinShahid Trading or authorised partners. Scope is confirmed in your quotation."
+    "services": "We advertise only services provided by BinShahid Nexus or authorised partners. Scope is confirmed in your quotation."
   },
   "validation": {
     "required": "This field is required.",
@@ -95,7 +95,7 @@
     "formErrors": "Please check the highlighted fields."
   },
   "home": {
-    "metaTitle": "BinShahid Trading — Wholesale, Amazon FBA, Noon FBN and sourcing for the UAE and KSA",
+    "metaTitle": "BinShahid Nexus — Wholesale, Amazon FBA, Noon FBN and sourcing for the UAE and KSA",
     "metaDescription": "B2B trading partner for the UAE and KSA: wholesale supply, Amazon FBA and Noon FBN preparation, China sourcing and logistics, 3PL, virtual assistant and private label support.",
     "heroEyebrow": "B2B trading for the UAE and KSA",
     "heroTitle": "Wholesale supply, marketplace fulfilment and sourcing — with one trading partner",
@@ -145,7 +145,7 @@
     "servicesBody": "From wholesale stock to sourcing, warehousing and marketplace operations — enquire about one service or combine several.",
     "countryEyebrow": "Two markets",
     "countryTitle": "Built for the UAE and KSA",
-    "countryBody": "Choose your market to see the products available there, with minimum order quantities and indicative prices in your currency.",
+    "countryBody": "Choose your market to see the products available there and their minimum order quantities. Registered customers see indicative prices in their currency after they log in.",
     "howEyebrow": "How it works",
     "howTitle": "From enquiry to supply in four clear steps",
     "how": [
@@ -175,7 +175,7 @@
       },
       {
         "title": "Quoted, never guessed",
-        "body": "Prices on the site are indicative. Your final price is confirmed in writing."
+        "body": "Any prices we share are indicative. Your final price is confirmed in writing."
       },
       {
         "title": "One partner, many services",
@@ -194,14 +194,14 @@
     "quoteTileBody": "Not sure which service fits? Tell us what you need and we'll advise."
   },
   "about": {
-    "metaTitle": "About BinShahid Trading",
-    "metaDescription": "Company profile, founder introduction and business capabilities of BinShahid Trading, serving businesses in the UAE and KSA.",
+    "metaTitle": "About BinShahid Nexus",
+    "metaDescription": "Company profile, founder introduction and business capabilities of BinShahid Nexus, serving businesses in the UAE and KSA.",
     "eyebrow": "About us",
     "title": "A B2B trading company focused on the UAE and KSA",
-    "intro": "[PLACEHOLDER] Company profile to be supplied by BinShahid Trading. Introduce the company, its history and the businesses it serves.",
+    "intro": "[PLACEHOLDER] Company profile to be supplied by BinShahid Nexus. Introduce the company, its history and the businesses it serves.",
     "profileTitle": "Company profile",
     "profileBody": [
-      "[PLACEHOLDER] Paragraph about who BinShahid Trading is and what it does.",
+      "[PLACEHOLDER] Paragraph about who BinShahid Nexus is and what it does.",
       "[PLACEHOLDER] Paragraph about the customers and markets it serves in the UAE and KSA."
     ],
     "founderEyebrow": "Founder",
@@ -243,7 +243,7 @@
       "cardBody": "Country-specific catalogue with MOQs, quantity tiers and RFQ basket."
     },
     "amazonFba": {
-      "metaTitle": "Amazon FBA preparation and supply | BinShahid Trading",
+      "metaTitle": "Amazon FBA preparation and supply | BinShahid Nexus",
       "metaDescription": "Request eligible products for Amazon FBA in the UAE or KSA, with preparation such as labelling, FNSKU barcodes, polybagging and bundling.",
       "cardTitle": "Amazon FBA",
       "cardBody": "Eligible products prepared and labelled for Amazon fulfilment.",
@@ -292,7 +292,7 @@
       "formIntro": "Fields marked as required help us quote accurately."
     },
     "noonFbn": {
-      "metaTitle": "Noon FBN preparation and supply | BinShahid Trading",
+      "metaTitle": "Noon FBN preparation and supply | BinShahid Nexus",
       "metaDescription": "Request eligible products for Fulfilled by Noon (FBN) in the UAE or KSA, with labelling, barcode, polybag and bundling preparation.",
       "cardTitle": "Noon FBN",
       "cardBody": "Eligible products prepared for Fulfilled by Noon.",
@@ -341,7 +341,7 @@
       "formIntro": "Fields marked as required help us quote accurately."
     },
     "china": {
-      "metaTitle": "China sourcing and logistics to the UAE and KSA | BinShahid Trading",
+      "metaTitle": "China sourcing and logistics to the UAE and KSA | BinShahid Nexus",
       "metaDescription": "Product and supplier sourcing in China with logistics to the UAE or KSA by sea, air or express courier. Request an itemised quotation.",
       "cardTitle": "China Sourcing & Logistics",
       "cardBody": "Product and supplier sourcing in China, shipped to the UAE or KSA.",
@@ -412,7 +412,7 @@
       "formIntro": "Approximate figures are fine — we'll confirm details with you."
     },
     "threePl": {
-      "metaTitle": "3PL warehousing and fulfilment services | BinShahid Trading",
+      "metaTitle": "3PL warehousing and fulfilment services | BinShahid Nexus",
       "metaDescription": "Third-party logistics in the UAE and KSA: warehousing, storage, inbound receiving, inventory handling, pick and pack, labelling, FNSKU, bundling and repacking.",
       "cardTitle": "3PL",
       "cardBody": "Warehousing, receiving, labelling, pick and pack, and dispatch coordination.",
@@ -454,10 +454,21 @@
         }
       ],
       "formTitle": "Request a 3PL quotation",
-      "formIntro": "Share approximate volumes — we'll confirm the details with you."
+      "formIntro": "Share approximate volumes — we'll confirm the details with you.",
+      "comingSoon": {
+        "metaTitle": "3PL services — coming soon | BinShahid Nexus",
+        "metaDescription": "3PL warehousing and fulfilment services for the UAE and KSA are coming soon. Contact BinShahid Nexus or message us on WhatsApp.",
+        "eyebrow": "3PL · Coming soon",
+        "title": "3PL warehousing and fulfilment is coming soon",
+        "intro": "We're preparing third-party logistics services for businesses in the UAE and KSA. Contact us or message us on WhatsApp and we'll keep you updated.",
+        "notice": "Services, rates and the 3PL request form will be published here when they launch.",
+        "servicesTitle": "Services we're preparing",
+        "ctaTitle": "Want to hear when 3PL launches?",
+        "ctaBody": "Tell us about your products and volumes through the Contact page or WhatsApp. Any rates are confirmed in a quotation."
+      }
     },
     "va": {
-      "metaTitle": "Virtual assistant for Amazon and Noon sellers | BinShahid Trading",
+      "metaTitle": "Virtual assistant for Amazon and Noon sellers | BinShahid Nexus",
       "metaDescription": "Virtual assistant support for Amazon and Noon: account support, listing creation and optimisation, SEO content, catalogue management, store operations and customer support.",
       "cardTitle": "Virtual Assistant",
       "cardBody": "Amazon and Noon account, listing and store operations support.",
@@ -466,37 +477,37 @@
       "intro": "Hand day-to-day marketplace work to our team — from listings and content to catalogue updates and customer messages.",
       "servicesTitle": "What our VAs handle",
       "packagesTitle": "Ways to work with us",
-      "packagesBody": "Choose a monthly package, pay per listing, or scope a custom project. Package details and prices are confirmed in your quotation.",
+      "packagesBody": "Three monthly packages to match your budget. Anything that doesn't fit a package is handled through a custom quotation.",
       "packages": {
-        "monthly": {
-          "title": "Monthly package",
-          "body": "Ongoing support each month for an agreed set of tasks.",
+        "basic": {
+          "title": "Basic",
+          "body": "[PLACEHOLDER] Essential support for a smaller store.",
           "items": [
-            "Agreed monthly task scope",
-            "Regular progress updates",
-            "Amazon and/or Noon"
+            "[PLACEHOLDER] Listing updates",
+            "[PLACEHOLDER] Order and customer message support",
+            "[PLACEHOLDER] Amazon or Noon"
           ]
         },
-        "per_listing": {
-          "title": "Per listing",
-          "body": "Pay for each listing created or optimised.",
+        "standard": {
+          "title": "Standard",
+          "body": "[PLACEHOLDER] Regular support for a growing catalogue.",
           "items": [
-            "Listing creation or optimisation",
-            "SEO-focused content",
-            "Good for one-off batches"
+            "[PLACEHOLDER] Listing creation and optimisation",
+            "[PLACEHOLDER] SEO content",
+            "[PLACEHOLDER] Catalogue management"
           ]
         },
-        "custom_project": {
-          "title": "Custom project",
-          "body": "A scoped project for a specific goal.",
+        "premium": {
+          "title": "Premium",
+          "body": "[PLACEHOLDER] Wider store operations support.",
           "items": [
-            "Defined scope and deliverables",
-            "Catalogue clean-ups or migrations",
-            "Quoted per project"
+            "[PLACEHOLDER] Everything in Standard",
+            "[PLACEHOLDER] Store operations",
+            "[PLACEHOLDER] Customer and order support"
           ]
         }
       },
-      "packagePrice": "Price on request",
+      "packagePrice": "Price in quotation",
       "packageCta": "Ask about this option",
       "processTitle": "How we get started",
       "process": [
@@ -518,10 +529,12 @@
         }
       ],
       "formTitle": "Request virtual assistant support",
-      "formIntro": "Tell us a little about your store."
+      "formIntro": "Tell us a little about your store.",
+      "monthlyPrice": "{{price}} / month (indicative)",
+      "customTitle": "Need something else?"
     },
     "amazonPl": {
-      "metaTitle": "Amazon private label support | BinShahid Trading",
+      "metaTitle": "Amazon private label support | BinShahid Nexus",
       "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging coordination and launch preparation as agreed.",
       "cardTitle": "Amazon Private Label",
       "cardBody": "From product research to launch preparation, as agreed.",
@@ -578,7 +591,7 @@
       "formIntro": "Share where you are today — an idea is enough."
     },
     "noonPl": {
-      "metaTitle": "Noon private label and brand support | BinShahid Trading",
+      "metaTitle": "Noon private label and brand support | BinShahid Nexus",
       "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging and label coordination, and guidance on Noon brand requirements.",
       "cardTitle": "Noon Private Label & Brand Support",
       "cardBody": "Listing, brand presentation and packaging support for Noon.",
@@ -691,7 +704,7 @@
     "whatsappHint": "If different from your phone number.",
     "phonePlaceholder": "+971 50 000 0000",
     "emailPlaceholder": "name@company.com",
-    "consent": "I agree that BinShahid Trading may contact me about this enquiry and process my details as described in the Privacy Policy.",
+    "consent": "I agree that BinShahid Nexus may contact me about this enquiry and process my details as described in the Privacy Policy.",
     "privacyLink": "Privacy Policy",
     "attachments": "Attachments",
     "attachmentsHint": "PDF, JPG, PNG or XLSX, up to 10 MB each, max 5 files.",
@@ -798,15 +811,16 @@
         "private_label_noon": "Noon private label & brand support"
       },
       "vaPackage": {
-        "monthly": "Monthly package",
-        "per_listing": "Per listing",
-        "custom_project": "Custom project",
+        "basic": "Basic",
+        "standard": "Standard",
+        "premium": "Premium",
+        "custom": "Custom requirement",
         "not_sure": "Not sure yet"
       }
     }
   },
   "enquiry": {
-    "metaTitle": "Enquiry received | BinShahid Trading",
+    "metaTitle": "Enquiry received | BinShahid Nexus",
     "eyebrow": "Thank you",
     "title": "We've received your enquiry",
     "body": "Our team will review your details and contact you. Please keep your reference number for any follow-up.",
@@ -820,8 +834,8 @@
     "browse": "Browse wholesale catalogue"
   },
   "contact": {
-    "metaTitle": "Contact BinShahid Trading / Request a Quote",
-    "metaDescription": "Contact BinShahid Trading by WhatsApp, email or phone, or request a quotation for wholesale supply, FBA, FBN, sourcing, 3PL, VA or private label.",
+    "metaTitle": "Contact BinShahid Nexus / Request a Quote",
+    "metaDescription": "Contact BinShahid Nexus by WhatsApp, email or phone, or request a quotation for wholesale supply, FBA, FBN, sourcing, 3PL, VA or private label.",
     "eyebrow": "Contact / Request a Quote",
     "title": "Let's talk about your requirement",
     "intro": "Send us a message or request a quote. For quick questions, WhatsApp is the fastest way to reach our team.",
@@ -837,7 +851,7 @@
     "formIntro": "Tell us what you need and we'll reply with next steps."
   },
   "catalogue": {
-    "metaTitle": "Wholesale products catalogue | BinShahid Trading",
+    "metaTitle": "Wholesale products catalogue | BinShahid Nexus",
     "metaDescription": "Browse wholesale products available in the UAE or KSA with minimum order quantities and indicative tier pricing. Add products to your RFQ basket.",
     "eyebrow": "Wholesale products",
     "title": "Wholesale catalogue",
@@ -852,7 +866,8 @@
     "clearFilters": "Clear filters",
     "moq": "MOQ {{moq}}",
     "fromPrice": "From {{price}}",
-    "priceOnRequest": "Price on request",
+    "priceOnRequest": "Price in quotation",
+    "pricesForCustomers": "Prices for registered customers",
     "view": "View product",
     "fba": "FBA eligible",
     "fbn": "FBN eligible",
@@ -897,7 +912,7 @@
     "increase": "Increase quantity"
   },
   "rfq": {
-    "metaTitle": "Your RFQ basket | BinShahid Trading",
+    "metaTitle": "Your RFQ basket | BinShahid Nexus",
     "eyebrow": "Request for quotation",
     "title": "Your RFQ basket",
     "intro": "Review quantities, then submit your RFQ. This isn't a checkout — our team reviews every request and sends a quotation.",
@@ -908,7 +923,8 @@
     "unitPrice": "Indicative unit price",
     "lineTotal": "Indicative value",
     "subtotal": "Indicative total",
-    "subtotalNote": "Products with prices on request are not included.",
+    "subtotalNote": "Products priced in the quotation are not included.",
+    "pricesInQuotation": "Prices are confirmed in your quotation. Registered customers see indicative prices after they log in.",
     "continue": "Continue to your details",
     "keepBrowsing": "Add more products",
     "unavailable": "Not available in {{country}}",
@@ -947,7 +963,7 @@
       "terms": {
         "title": "Terms of Use",
         "body": [
-          "[PLACEHOLDER] Terms of use to be supplied and approved by BinShahid Trading's legal adviser."
+          "[PLACEHOLDER] Terms of use to be supplied and approved by BinShahid Nexus's legal adviser."
         ]
       },
       "privacy": {
@@ -977,7 +993,7 @@
     "legal": "Legal",
     "contact": "Contact",
     "markets": "Markets served: UAE and KSA",
-    "rights": "© {{year}} BinShahid Trading. All rights reserved.",
+    "rights": "© {{year}} BinShahid Nexus. All rights reserved.",
     "cookieSettings": "Cookie settings"
   },
   "chat": {
@@ -1018,7 +1034,7 @@
     "policy": "Cookie Policy"
   },
   "notFound": {
-    "metaTitle": "Page not found | BinShahid Trading",
+    "metaTitle": "Page not found | BinShahid Nexus",
     "title": "We couldn't find that page",
     "body": "The page may have moved. Try one of these instead."
   },
@@ -1032,5 +1048,21 @@
     "invalid": "Some details need attention. Check the form and try again.",
     "submit": "Something went wrong while sending. Please try again or contact us on WhatsApp.",
     "basketChanged": "Some products in your basket need attention — see the notes next to them."
+  },
+  "priceGate": {
+    "heading": "Pricing",
+    "title": "Prices for registered customers",
+    "body": "Wholesale prices are shown to registered customers after they log in. Add this product to your RFQ basket for a quotation, message us on WhatsApp, or ask our assistant.",
+    "quote": "Get a Quote",
+    "whatsapp": "WhatsApp",
+    "assistant": "Ask our assistant",
+    "whatsappMessage": "Hello, I'd like a quotation for {{product}}."
+  },
+  "social": {
+    "label": "Social media",
+    "link": "BinShahid Nexus on {{network}} (opens in a new tab)",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn"
   }
 }

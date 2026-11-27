@@ -29,8 +29,14 @@ interface LeanProduct {
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/**
+ * Who is asking. CAT-02 / AI-11 (updated scope, 27 Nov 2026): prices only for registered, logged-in
+ * customers. Every public route is `visitor` until customer login ships (T2.14).
+ */
+export type PriceViewer = "visitor" | "customer";
+
 /** Turns a product into its public view for one market. Returns null when it isn't offered there. */
-export function toPublicProduct(p: LeanProduct, country: Country, showPricesPublic: boolean): PublicProduct | null {
+export function toPublicProduct(p: LeanProduct, country: Country, viewer: PriceViewer = "visitor"): PublicProduct | null {
   const offer = p.countryOffers.find((o) => o.country === country);
   if (!offer?.available || !p.category) return null;
   return {
@@ -48,21 +54,20 @@ export function toPublicProduct(p: LeanProduct, country: Country, showPricesPubl
     currency: COUNTRY_CURRENCY[country],
     stockStatus: offer.stockStatus,
     moq: offer.moq,
-    priceTiers: showPricesPublic && offer.showPrice ? [...offer.priceTiers].sort((a, b) => a.minQty - b.minQty).map(({ minQty, unitPriceMinor }) => ({ minQty, unitPriceMinor })) : [],
+    priceTiers: viewer === "customer" && offer.showPrice ? [...offer.priceTiers].sort((a, b) => a.minQty - b.minQty).map(({ minQty, unitPriceMinor }) => ({ minQty, unitPriceMinor })) : [],
   };
 }
 
 /** Public catalogue (CAT-01, CAT-02, CAT-10): published products available in the market only. */
-export function createCatalogueService(cache: Cache, showPricesPublic: () => Promise<boolean>) {
-  async function loadAll(country: Country): Promise<PublicProduct[]> {
-    const showPrices = await showPricesPublic();
-    return cache.getOrSet(cacheKey("catalogue", country, showPrices ? "p" : "np", "all"), TTL, async () => {
+export function createCatalogueService(cache: Cache) {
+  async function loadAll(country: Country, viewer: PriceViewer = "visitor"): Promise<PublicProduct[]> {
+    return cache.getOrSet(cacheKey("catalogue", country, viewer, "all"), TTL, async () => {
       // `trusted()` marks operators built by the server; user input stays sanitised (sanitizeFilter).
       const docs = (await ProductModel.find({ published: true, countryOffers: trusted({ $elemMatch: { country, available: true } }) })
         .populate("category", "slug name icon")
         .sort({ name: 1 })
         .lean()) as unknown as LeanProduct[];
-      return docs.map((d) => toPublicProduct(d, country, showPrices)).filter((p): p is PublicProduct => p !== null);
+      return docs.map((d) => toPublicProduct(d, country, viewer)).filter((p): p is PublicProduct => p !== null);
     });
   }
 
@@ -80,10 +85,10 @@ export function createCatalogueService(cache: Cache, showPricesPublic: () => Pro
         .filter((c) => c.count > 0);
     },
 
-    async get(slug: string, country: Country): Promise<{ product: PublicProduct | null; exists: boolean; name?: string }> {
+    async get(slug: string, country: Country, viewer: PriceViewer = "visitor"): Promise<{ product: PublicProduct | null; exists: boolean; name?: string }> {
       const doc = (await ProductModel.findOne({ slug, published: true }).populate("category", "slug name icon").lean()) as unknown as LeanProduct | null;
       if (!doc) return { product: null, exists: false };
-      return { product: toPublicProduct(doc, country, await showPricesPublic()), exists: true, name: doc.name };
+      return { product: toPublicProduct(doc, country, viewer), exists: true, name: doc.name };
     },
 
     async eligible(marketplace: Marketplace, country: Country): Promise<PublicProduct[]> {

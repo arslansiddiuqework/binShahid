@@ -12,11 +12,11 @@ const esc = (s: unknown) =>
 const INDICATIVE = "Prices shown are indicative and subject to confirmation in your final quotation.";
 
 function layout(title: string, rows: [string, string][], intro: string, footer?: string) {
-  const text = [title, "", intro, "", ...rows.map(([k, v]) => `${k}: ${v}`), ...(footer ? ["", footer] : []), "", "BinShahid Trading — UAE and KSA"].join("\n");
+  const text = [title, "", intro, "", ...rows.map(([k, v]) => `${k}: ${v}`), ...(footer ? ["", footer] : []), "", "BinShahid Nexus — UAE and KSA"].join("\n");
   const html = `<div style="font-family:Arial,sans-serif;color:#0b1f3a;max-width:600px">
 <h2 style="margin:0 0 12px">${esc(title)}</h2><p>${esc(intro)}</p>
 <table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:6px 8px;border-bottom:1px solid #ede6da;color:#5b6576;width:40%">${esc(k)}</td><td style="padding:6px 8px;border-bottom:1px solid #ede6da">${esc(v)}</td></tr>`).join("")}</table>
-${footer ? `<p style="color:#5b6576;font-size:13px">${esc(footer)}</p>` : ""}<p style="color:#5b6576;font-size:12px">BinShahid Trading — UAE and KSA</p></div>`;
+${footer ? `<p style="color:#5b6576;font-size:13px">${esc(footer)}</p>` : ""}<p style="color:#5b6576;font-size:12px">BinShahid Nexus — UAE and KSA</p></div>`;
   return { text, html };
 }
 
@@ -25,7 +25,7 @@ export function customerConfirmation(kind: "rfq" | "enquiry", to: string, name: 
   const { text, html } = layout(
     title,
     [["Reference", reference], ["Status", "New"]],
-    `Hello ${name}, thank you for contacting BinShahid Trading. Our team will review your request and reply with next steps.`,
+    `Hello ${name}, thank you for contacting BinShahid Nexus. Our team will review your request and reply with next steps.`,
     kind === "rfq" ? INDICATIVE : undefined,
   );
   return { to, subject: title, text, html };

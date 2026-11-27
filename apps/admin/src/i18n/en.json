@@ -84,6 +84,7 @@
       "whatsappNumber": "WhatsApp number (digits only, with country code)",
       "addressAE": "Address — UAE",
       "addressSA": "Address — KSA",
+      "facebook": "Facebook URL",
       "linkedin": "LinkedIn URL",
       "instagram": "Instagram URL",
       "seoTitle": "Default SEO title",
@@ -100,10 +101,6 @@
       "customerPortal": {
         "label": "Customer portal",
         "help": "Customers can log in to see quotations, invoices and statements (Q-04)."
-      },
-      "showPricesPublic": {
-        "label": "Show prices publicly",
-        "help": "Global switch; each product and market also has its own price setting (Q-14)."
       },
       "offersCustomsBrokerage": {
         "label": "Customs brokerage offered",
@@ -144,7 +141,7 @@
         "lead.new": "New chatbot lead",
         "payment.updated": "Payment update"
       },
-      "placeholder": "sales@binshahidtrading.com"
+      "placeholder": "sales@binshahidnexus.com"
     },
     "ai": {
       "enabled": "Assistant enabled",
@@ -224,7 +221,9 @@
     "totp": "Enter the 6-digit code.",
     "invalidChoice": "Choose one of the options.",
     "minOne": "Choose at least one option.",
-    "url": "Enter a full URL starting with https://"
+    "url": "Enter a full URL starting with https://",
+    "vaPackages": "Keep exactly one Basic, one Standard and one Premium package.",
+    "amount": "Enter an amount like 1250 or 1250.50."
   },
   "common": {
     "loading": "Loading"
@@ -407,19 +406,18 @@
       "founderBioHtml": "Founder bio",
       "capabilities": "Capabilities",
       "bodyHtml": "Page text",
-      "draft": "Show as draft"
+      "draft": "Show as draft",
+      "packagePriceAE": "Monthly price (AED)",
+      "packagePriceSA": "Monthly price (SAR)",
+      "packageConditions": "Conditions",
+      "packageTitle": "Name shown on the site"
     },
     "hints": {
       "metaTitle": "Shown in search results and browser tabs (up to 90 characters).",
       "metaDescription": "Shown under the title in search results (20–200 characters).",
       "onePerLine": "One per line.",
       "draft": "Keep on until the legal adviser approves the text.",
-      "packages": "Prices are shown as \"Price on request\"; final prices go in the quotation."
-    },
-    "packageModels": {
-      "monthly": "Monthly package",
-      "per_listing": "Per listing",
-      "custom_project": "Custom project"
+      "packages": "Exactly three packages. Leave a price empty to show \"Price in quotation\". Prices are indicative and confirmed in the quotation."
     },
     "addItem": "Add item",
     "removeItem": "Remove item {{n}}",
@@ -441,6 +439,11 @@
       "link": "Link",
       "undo": "Undo",
       "redo": "Redo"
+    },
+    "packageTiers": {
+      "basic": "Basic",
+      "standard": "Standard",
+      "premium": "Premium"
     }
   },
   "chats": {

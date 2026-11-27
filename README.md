@@ -1,6 +1,6 @@
-# BinShahid Trading — B2B Platform (UAE & KSA)
+# BinShahid Nexus — B2B Platform (UAE & KSA)
 
-Monorepo for **binshahidtrading.com**.
+Monorepo for **binshahidnexus.com**.
 
 | Folder | What it is | Local URL |
 |---|---|---|

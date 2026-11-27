@@ -40,7 +40,7 @@ const baseSchema = z.object({
   EMAIL_PROVIDER: z.enum(["smtp", "resend", "mock"]).default("smtp"),
   SMTP_HOST: z.string().default("localhost"),
   SMTP_PORT: z.coerce.number().int().default(1025),
-  EMAIL_FROM: z.string().default("BinShahid Trading <no-reply@binshahidtrading.com>"),
+  EMAIL_FROM: z.string().default("BinShahid Nexus <no-reply@binshahidnexus.com>"),
   RESEND_API_KEY: z.string().optional(),
   WHATSAPP_PROVIDER: z.enum(["mock", "cloud_api"]).default("mock"),
   CRM_PROVIDER: z.enum(["none", "mock"]).default("none"),

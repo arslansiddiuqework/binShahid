@@ -7,10 +7,10 @@ import { COUNTRIES, type AdminRole } from "../enums.ts";
  */
 const text = (max = 300) => z.string().trim().max(max);
 const phone = z.string().trim().max(30);
+const socialUrl = z.url({ protocol: /^https$/, error: "validation.url" }).max(300).or(z.literal(""));
 
 export const featureFlagsSchema = z.object({
   customerPortal: z.boolean(),
-  showPricesPublic: z.boolean(),
   offersCustomsBrokerage: z.boolean(),
   offersInsurance: z.boolean(),
   offersDoorToDoor: z.boolean(),
@@ -27,7 +27,8 @@ export const siteSettingsSchema = z.object({
   phone,
   whatsappNumber: z.string().regex(/^\d{0,15}$/, { error: "validation.phone" }),
   addresses: z.object({ AE: text(300), SA: text(300) }),
-  social: z.object({ linkedin: z.url({ error: "validation.url" }).or(z.literal("")), instagram: z.url({ error: "validation.url" }).or(z.literal("")) }),
+  /** SOC-01: shown in header/footer and on the Contact page; an empty link is hidden. */
+  social: z.object({ facebook: socialUrl, instagram: socialUrl, linkedin: socialUrl }),
   defaultSeo: z.object({ title: text(70), description: text(160) }),
   analytics: z.object({ ga4Id: text(30) }),
 });

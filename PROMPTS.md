@@ -96,7 +96,7 @@ Write the content for the <page name> page following docs/07-CONTENT-RULES.md an
 
 **Prepare deployment**
 ```
-Prepare a production deployment plan for binshahidtrading.com using docker-compose.prod.yml on a VPS with Caddy (HTTPS), MongoDB Atlas (or self-hosted Mongo with backups), managed Redis and S3/R2 storage: env vars, DNS, email SPF/DKIM/DMARC, backups, monitoring, and a go-live checklist. Write it to docs/DEPLOYMENT.md. Don't deploy anything.
+Prepare a production deployment plan for binshahidnexus.com using docker-compose.prod.yml on a VPS with Caddy (HTTPS), MongoDB Atlas (or self-hosted Mongo with backups), managed Redis and S3/R2 storage: env vars, DNS, email SPF/DKIM/DMARC, backups, monitoring, and a go-live checklist. Write it to docs/DEPLOYMENT.md. Don't deploy anything.
 ```
 
 **Check full coverage of the scope PDF**

@@ -87,13 +87,14 @@ describe("public catalogue (CAT-01, CAT-02, CAT-10)", () => {
     expect(sa.body.items).toEqual([]);
   });
 
-  it("hides prices when showPrice is off and requires a valid market", async () => {
+  it("never returns prices to visitors, even when a price is set, and requires a valid market (CAT-02, AI-11)", async () => {
     const res = await request(app).get("/v1/public/catalogue/products?country=AE").expect(200);
-    const jar = res.body.items.find((p: { sku: string }) => p.sku === "PH-2");
-    expect(jar.priceTiers).toEqual([]);
+    for (const p of res.body.items as { priceTiers: unknown[] }[]) expect(p.priceTiers).toEqual([]);
     const bottle = res.body.items.find((p: { sku: string }) => p.sku === "PH-1");
     expect(bottle).toMatchObject({ currency: "AED", moq: 48 });
-    expect(bottle.priceTiers).toEqual([{ minQty: 48, unitPriceMinor: 1000 }, { minQty: 240, unitPriceMinor: 900 }]);
+    expect(JSON.stringify(res.body)).not.toMatch(/unitPriceMinor/);
+    const detail = await request(app).get("/v1/public/catalogue/products/bottle?country=AE").expect(200);
+    expect(detail.body.product.priceTiers).toEqual([]);
     await request(app).get("/v1/public/catalogue/products?country=QA").expect(400);
     await request(app).get("/v1/public/catalogue/products").expect(400);
   });

@@ -10,5 +10,5 @@ export const PLACEHOLDER_SITE: Partial<SettingsValue<"site-settings">> = {
     AE: "[PLACEHOLDER] Company address, United Arab Emirates",
     SA: "[PLACEHOLDER] Company address, Kingdom of Saudi Arabia",
   },
-  defaultSeo: { title: "BinShahid Trading", description: "[PLACEHOLDER] B2B trading partner for the UAE and KSA" },
+  defaultSeo: { title: "BinShahid Nexus", description: "[PLACEHOLDER] B2B trading partner for the UAE and KSA" },
 };

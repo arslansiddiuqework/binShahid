@@ -23,7 +23,7 @@ export function pageMeta({
     { property: "og:title", content: title },
     { property: "og:type", content: "website" },
     { property: "og:url", content: url },
-    { property: "og:site_name", content: "BinShahid Trading" },
+    { property: "og:site_name", content: "BinShahid Nexus" },
     { name: "twitter:card", content: "summary_large_image" },
     { tagName: "link", rel: "canonical", href: url },
   ];
@@ -34,7 +34,7 @@ export function pageMeta({
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "BinShahid Trading",
+    name: "BinShahid Nexus",
     ...(siteUrl ? { url: siteUrl } : {}),
     areaServed: [
       { "@type": "Country", name: "United Arab Emirates" },

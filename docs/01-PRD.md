@@ -1,7 +1,7 @@
 # 01 — Product Requirements Document (PRD)
 
-**Product:** BinShahid Trading B2B Website & Customer Platform
-**Domain:** binshahidtrading.com
+**Product:** BinShahid Nexus B2B Website & Customer Platform
+**Domain:** binshahidnexus.com
 **Markets:** UAE (AED) and KSA (SAR) **only**
 **Language:** English at launch; Arabic (RTL) in a later phase
 
@@ -22,6 +22,13 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | PAGE-06 | MUST | P1 | Main navigation, exactly: Home, About Us, Wholesale Products, Amazon FBA, Noon FBN, China Sourcing & Logistics, 3PL, Virtual Assistant, Amazon Private Label, Noon Private Label & Brand Support, Contact / Request a Quote | Nav labels match exactly; mobile menu; grouped "Services" dropdown allowed on small screens but labels unchanged |
 | PAGE-07 | SHOULD | P1 | Legal pages: Terms, Privacy, Cookies, Payment & Refund terms | Linked in footer; CMS-editable |
 | PAGE-08 | SHOULD | P1 | Home page | Hero, services grid (9 tiles: Wholesale Products, the 7 service pages, and Contact / Request a Quote), country selector CTA, how-it-works, trust/capabilities, WhatsApp CTA, enquiry CTA |
+| PAGE-09 | MUST | P1 | 3PL page shown as "Coming Soon" in Phase 1 (3PL is built in Phase 2) | 3PL nav label unchanged; page shows a Coming Soon notice, the planned services and Contact / WhatsApp CTAs; no 3PL form or rates |
+| SOC-01 | MUST | P1 | Social media links: Facebook, Instagram, LinkedIn in header/footer and on the Contact page, managed by admin | URLs in `site-settings`; an empty link is hidden; links open in a new tab with `rel="noopener noreferrer"` and an accessible label |
+| STORY-01 | MUST | P1 | Client Success Stories section: videos and screenshots (incl. account/sales screenshots), playable on the page | Stories list section on Home + `/success-stories` page with a story detail; video plays inline |
+| STORY-02 | MUST | P1 | Admin can add, edit, publish and unpublish each story | Admin screen; unpublished stories never in public API |
+| STORY-03 | MUST | P1 | Videos embedded from a video platform (YouTube/Vimeo) or uploaded, as agreed | Embed URLs allow-listed to YouTube/Vimeo (privacy-enhanced embed); uploaded video 🛑 Q-18 |
+| STORY-04 | MUST | P1 | Published only with the client's written consent; sensitive details can be hidden or blurred | Story cannot be published unless `consentConfirmed` with consent date + reference; client name can be hidden; screenshots are uploaded already blurred (admin note) |
+| STORY-05 | MUST | P1 | Results are examples of past clients, not a guarantee of future sales or outcomes | Disclaimer on the section, page and each story |
 
 ## 2. Markets & country settings (PDF §2)
 
@@ -37,7 +44,7 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
 | CAT-01 | MUST | P2 | Customer selects country before browsing; only products available in that country shown | Catalogue route shows country gate if no country set; query filters by availability |
-| CAT-02 | MUST | P2 | Product page: images, name, description/specifications, SKU, availability, MOQ, country price where enabled | Price hidden when `showPrice=false` for that country, replaced by "Price on request" |
+| CAT-02 | MUST | P2 | Product page: images, name, description/specifications, SKU, availability, MOQ; the country price only for registered, logged-in customers | Public API never returns prices; visitors see Get a Quote, WhatsApp and AI chat options and a "Log in to see prices" note; logged-in customers see their price (after login exists, T2.14) |
 | CAT-03 | MUST | P2 | Enter quantities for one or many products, add to RFQ basket | Basket persists across pages (local + server); edit/remove lines |
 | CAT-04 | MUST | P2 | Validate MOQ | Cannot submit a line below MOQ; clear inline error |
 | CAT-05 | MUST | P2 | Quantity-based price tiers | Tier table on product page; basket shows tier unit price |
@@ -46,6 +53,42 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | CAT-08 | MUST | P2 | Admin: create, edit, categorise, publish/unpublish products; manage images, SKUs, stock, country availability, MOQ, pricing | All fields editable in admin; unpublished never visible publicly; CSV import (SHOULD) |
 | CAT-09 | MUST | P2 | Prices indicative, subject to confirmation in final quotation | Disclaimer shown on product pages, basket and RFQ confirmation |
 | CAT-10 | SHOULD | P2 | Category browsing, search, filters | Category pages; text search by name/SKU |
+
+## 3A. Customer login, special pricing, points & offers (PDF §3A)
+
+| ID | Pri | Phase | Requirement | AC |
+|---|---|---|---|---|
+| CUST-03 | MUST | P2 | Wholesale customers register and log in; prices visible only after login | Register (email verification) + login + reset password; visitors directed to Get a Quote / WhatsApp / AI chat |
+| PRC-01 | MUST | P2 | Direct customers see standard country prices; no discount (can use points) | Category `direct` default on self-registration |
+| PRC-02 | MUST | P2 | Special student / referred customers: admin assigns the category and sets a discount % or special price | Category `referred`; per-customer discount % or per-product special price; shown only to that customer |
+| PRC-03 | MUST | all | Discounts, points and offers confirmed in the final quotation; never applied without admin approval | Shown as indicative to the customer; quotation lines carry them only when admin adds them |
+| OFR-01 | MUST | P2 | Admin applies a special offer on any item: offer price or discount, start/end date or specific days | `special-offers` with product, country, type, value, window, weekdays |
+| OFR-02 | MUST | P2 | Offer ends automatically after its period | Active-window check at read time; no job needed to expire |
+| PTS-01 | MUST | P3 | All registered customers can have client-wise reward points | Append-only points ledger per customer |
+| PTS-02 | MUST | P3 | Customers view their points after login | Portal shows balance + history |
+| PTS-03 | MUST | P3 | Redeem against approved quotations/invoices by admin rules | Admin applies redemption on a quotation/invoice; rules in settings 🛑 Q-16 |
+
+## 3B. Referral partner programme (PDF §3B)
+
+| ID | Pri | Phase | Requirement | AC |
+|---|---|---|---|---|
+| REF-01 | MUST | P2 | Admin creates referral partners; each has a login and a unique referral code/link | Unique code; link `/r/<code>` sets an attribution cookie |
+| REF-02 | MUST | P2 | Partner onboarding: name, ID type (Emirates ID / Iqama / National ID), ID number, expiry, nationality, contact, payout details, front + back of the card | All fields validated; card images private |
+| REF-03 | MUST | P2 | Admin verifies identity manually (documents + video call / in-person); records method, date, verifier | Status `pending_verification` → `active` only on admin approval |
+| REF-04 | MUST | P2 | One ID number = one partner account | Unique index on a keyed hash of the ID number |
+| REF-05 | MUST | P2 | Re-verification on ID expiry; admin can suspend any time | Expired ID → `reverification_required`; suspended partners can't log in or earn |
+| REF-06 | MUST | P2 | Payout account name must match the verified partner name; ID data encrypted, only authorised admins, collected with consent | Field-level encryption; role check; consent checkbox + timestamp |
+| REF-07 | MUST | P2 | Partner registers clients (name, business, email, phone, country) → activation email → client sets password | Client `pending` until activated; then `confirmed` |
+| REF-08 | MUST | P2 | Activated client is linked to that partner and sees country prices with the partner discount | Link stored on the customer |
+| REF-09 | MUST | P2 | Customers arriving via referral link or entering a partner code at registration are linked the same way | Cookie or code at sign-up |
+| REF-10 | MUST | P2 | One client = one partner; only admin changes the link; self-referral blocked | Audit-logged change; partner's own email/phone/ID can't be a client |
+| REF-11 | MUST | P2 | Partners view their clients' status (Pending / Confirmed) and orders | Partner portal list; no prices/notes beyond what the partner may see |
+| REF-12 | MUST | P2 | Admin sets discount, commission rate (percentage or fixed), commission period and conditions per partner; admin notified of new partner registrations and client confirmations | Partner terms form; notification events `partner.registered`, `partner.client_confirmed` |
+| COM-01 | MUST | P3 | Commission only on approved invoices with verified successful payment | Created from the verified payment webhook |
+| COM-02 | MUST | P3 | Commission reversed if the payment is refunded | Reversal entry, never an edit |
+| COM-03 | MUST | P3 | Partner-wise commission ledger: Pending, Approved, Paid; statements and reports | Exact statuses; statement PDF/CSV |
+| COM-04 | MUST | P3 | Payouts made manually by admin (bank transfer), only recorded in the system | Record payout ref/date; no online payout |
+| COM-05 | SHOULD | P4 | Advanced partner dashboard (optional); automated eKYC (optional, quoted separately) | Not built unless the client orders it |
 
 ## 4. Service request forms (PDF §4, §5, §7, §8, §6)
 
@@ -61,25 +104,25 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | CHN-04 | MUST | P1 | Only advertise services actually provided; don't promise customs brokerage, insurance or door-to-door unless available | Admin feature flags `offersCustomsBrokerage`, `offersInsurance`, `offersDoorToDoor` (default **off**) control copy and form options |
 | VA-04 | SHOULD | P1 | VA enquiry form | Fields: marketplace(s), services needed, no. of SKUs/listings, preferred package, notes |
 | PL-04 | SHOULD | P1 | Private label enquiry forms (Amazon / Noon) | Fields: product idea/category, target marketplace & country, budget range, stage, notes |
-| TPL-06 | SHOULD | P1 | 3PL enquiry form | Fields: country, products/SKUs, monthly volume (units/cartons/pallets), services needed, start date |
+| TPL-06 | SHOULD | P2 | 3PL enquiry form (P1 page is Coming Soon, no form) | Fields: country, products/SKUs, monthly volume (units/cartons/pallets), services needed, start date |
 | FORM-01 | SHOULD | P1 | All forms: common contact block (name, company, country UAE/KSA, email, phone/WhatsApp), consent checkbox, Turnstile, optional file upload | Spam-protected; files ≤10 MB, PDF/JPG/PNG/XLSX only |
 
 ## 5. 3PL services & operations (PDF §6)
 
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
-| TPL-01 | MUST | P1 (info) / P4 (rates) | Service info + configurable rates for: warehousing, storage, inbound receiving, inventory handling, pick and pack, dispatch coordination, labelling, barcode/FNSKU labelling, bundling/kitting, repacking | All 10 services seeded as service items |
-| TPL-02 | MUST | P4 | Pricing units: per unit, per order, per carton, per pallet, per CBM, per shipment, per month | Enum with exactly these (+ combinations like "per pallet per month" via unit + period) |
-| TPL-03 | MUST | P4 | Admin sets minimum charges, service conditions, country rates, quantity tiers, effective dates | Rate shows publicly only if published and today within effective range |
-| TPL-04 | MUST | P3 | Admin records inbound receipts, SKU/quantity, stock movements, storage records, pick/pack activity, dispatch references | Per-customer records; stock on hand computed from movements |
-| TPL-05 | MUST | P4 | Public site shows only approved services and published rates; custom needs → quotation request | Unpublished rates never in API responses; "Request custom quote" CTA |
+| TPL-01 | MUST | P2 (P1 page = Coming Soon, PAGE-09) | Service info + configurable rates for: warehousing, storage, inbound receiving, inventory handling, pick and pack, dispatch coordination, labelling, barcode/FNSKU labelling, bundling/kitting, repacking | All 10 services seeded as service items |
+| TPL-02 | MUST | P2 | Pricing units: per unit, per order, per carton, per pallet, per CBM, per shipment, per month | Enum with exactly these (+ combinations like "per pallet per month" via unit + period) |
+| TPL-03 | MUST | P2 | Admin sets minimum charges, service conditions, country rates, quantity tiers, effective dates | Rate shows publicly only if published and today within effective range |
+| TPL-04 | MUST | P2 | Admin records inbound receipts, SKU/quantity, stock movements, storage records, pick/pack activity, dispatch references | Per-customer records; stock on hand computed from movements |
+| TPL-05 | MUST | P2 | Public site shows only approved services and published rates; custom needs → quotation request | Unpublished rates never in API responses; "Request custom quote" CTA |
 
 ## 6. Virtual Assistant & Private Label (PDF §7, §8)
 
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
 | VA-01 | MUST | P1 | Services: Amazon & Noon account support, listing creation & optimisation, SEO content, catalogue management, store operations, customer/order support | Listed on VA page |
-| VA-02 | MUST | P1 | Offer as monthly packages, per-listing fees or custom projects | Package cards (CMS) |
+| VA-02 | MUST | P1 | Three packages based on the client's budget: **Basic, Standard, Premium**, each with inclusions, monthly price and conditions; anything else → custom quotation request | Exactly 3 package cards (CMS) + "Request a custom quote" CTA; prices `[PLACEHOLDER]` until Q-03 |
 | VA-03 | MUST | P1 | Admin manages descriptions, package inclusions, prices, FAQs | Editable in CMS |
 | PL-01 | MUST | P1 | Amazon PL: product research, supplier coordination, brand positioning, listing content, packaging coordination, launch preparation as agreed | Content on page |
 | PL-02 | MUST | P1 | Noon PL & Brand Support: listing preparation, brand presentation, catalogue content, packaging/label coordination, guidance on Noon brand requirements | Content on page |
@@ -126,13 +169,14 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | AI-07 | MUST | P1 | If price not configured / unusual / custom → collect details and refer to human team | Lead created with transcript |
 | AI-08 | MUST | P1 | Collect name, company, country, email/WhatsApp, service, quantity, shipment/product details → admin dashboard / email / CRM | Lead record + notification |
 | AI-09 | MUST | P1 | Human handoff / WhatsApp alternative | WhatsApp button always visible in widget |
+| AI-11 | MUST | P1 | Never disclose wholesale product prices to visitors who are not registered and logged in; invite them to register or request a quote | No AI tool returns product prices for anonymous sessions; eval case |
 | AI-10 | SHOULD | P1 | Cost & abuse controls: rate limits, monthly budget cap, transcripts stored, PII-aware | Config values in admin settings |
 
 ## 10. Admin & notifications (PDF §12)
 
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
-| ADM-01 | MUST | P1→P4 | Manage content, services, FAQs, rate cards, products, country settings, stock, MOQ, customers, ledger, invoices, payment status, RFQs | Each available by its phase |
+| ADM-01 | MUST | P1→P4 | Manage content, services, FAQs, rate cards, products, country settings, stock, MOQ, customers, client success stories, social links, referral partners, discounts, reward points, special offers, commissions, ledger, invoices, payment status, RFQs | Each available by its phase |
 | ADM-02 | MUST | P2 | RFQ statuses: New, Under Review, Quotation Sent, Accepted, Closed | Exact enum; status history with timestamps & actor |
 | ADM-03 | MUST | P1 (email) / P4 (full) | Notify admin/sales of new RFQs, service enquiries, chatbot leads, payment updates | Configurable recipients per event |
 | ADM-04 | MUST | P1 email / P4 WhatsApp | Email and/or WhatsApp notifications | Email via provider; WhatsApp via Business API adapter |
@@ -142,7 +186,7 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
-| SEC-01 | MUST | P1 admin / P3 customer | Secure admin & customer login | Hashed passwords, rate-limited login, optional 2FA for admins, secure cookies |
+| SEC-01 | MUST | P1 admin / P2 customer & partner | Secure admin & customer login | Hashed passwords, rate-limited login, optional 2FA for admins, secure cookies |
 | SEC-02 | MUST | P1 | Role-based permissions | Roles in `00-SCOPE-ANALYSIS.md` §3 |
 | SEC-03 | MUST | P1 | SSL | HTTPS only, HSTS |
 | SEC-04 | MUST | P1 | Routine backups | Daily DB backup + media backup; restore tested |
@@ -150,7 +194,7 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | TECH-01 | MUST | P1 | SEO-friendly structure | Metadata, sitemap.xml, robots.txt, schema.org Organization/Service/Product, clean URLs |
 | TECH-02 | MUST | P1 | Analytics | GA4 or Plausible + Search Console; form-submit events |
 | TECH-03 | MUST | P1 | CMS | Pages/services/FAQs editable without code |
-| RPT-01 | MUST | P4 | Reports: RFQs, customers, service enquiries, sales quotations, ledger balances, 3PL activity, payments | Date filters + CSV export |
+| RPT-01 | MUST | P4 | Reports: RFQs, customers, service enquiries, sales quotations, ledger balances, 3PL activity, payments, referral partners, commissions | Date filters + CSV export |
 | INT-01 | MUST | all | Integrations (gateway, WhatsApp, CRM, email) scoped with provider fees & API needs | Each behind an adapter; `docs/INTEGRATIONS.md` notes fees/keys |
 
 ## 12. Out of scope (PDF §15) — DO NOT BUILD
@@ -162,6 +206,8 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | OUT-03 | Public shopping-cart checkout (payment is for approved quotes/invoices only) |
 | OUT-04 | Inventing real prices, rates, MOQs, stock, minimum charges, payment terms — client supplies them; use clearly-marked placeholders |
 | OUT-05 | Gateway selection/merchant approval/bank settlement/fees (client dependency) |
+| OUT-07 | Automated online partner payouts (payouts are manual, recorded only) |
+| OUT-08 | Automated partner eKYC at launch (optional paid integration, quoted separately; launch = manual verification) |
 | OUT-06 | Arabic translation content, mobile apps, unlisted features — quoted separately (but code stays Arabic-ready) |
 
 ## 13. Client decisions required — see `09-OPEN-QUESTIONS.md`

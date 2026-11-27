@@ -41,7 +41,7 @@ export const PLACEHOLDER_CATEGORIES: SeedCategory[] = [
   { slug: "office-stationery", name: "[PLACEHOLDER] Office & stationery", icon: "pen" },
 ];
 
-const desc = "[PLACEHOLDER] Product description supplied by BinShahid Trading.";
+const desc = "[PLACEHOLDER] Product description supplied by BinShahid Nexus.";
 const specs = (material: string, pack: string) => [
   { key: "Material", value: `[PLACEHOLDER] ${material}` },
   { key: "Carton pack", value: `[PLACEHOLDER] ${pack}` },

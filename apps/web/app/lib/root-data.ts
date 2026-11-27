@@ -17,6 +17,7 @@ const FALLBACK: RootData = {
     contactEmail: "",
     contactPhone: "",
     addresses: { AE: "", SA: "" },
+    social: { facebook: "", instagram: "", linkedin: "" },
     flags: DEFAULT_FLAGS,
     apiUrl: "",
     turnstileSiteKey: "",

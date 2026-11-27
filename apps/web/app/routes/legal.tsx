@@ -18,7 +18,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
   if (!loaderData) return [{ title: i18n.t("notFound.metaTitle") }];
-  return pageMeta({ title: `${loaderData.content?.title ?? i18n.t(`legal.pages.${loaderData.page}.title`)} | BinShahid Trading`, path: `${PATHS.legal}/${loaderData.page}`, siteUrl: rootSiteUrl(matches) });
+  return pageMeta({ title: `${loaderData.content?.title ?? i18n.t(`legal.pages.${loaderData.page}.title`)} | BinShahid Nexus`, path: `${PATHS.legal}/${loaderData.page}`, siteUrl: rootSiteUrl(matches) });
 }
 
 /** Legal pages (PAGE-07) — drafts until the client's adviser supplies the text. */

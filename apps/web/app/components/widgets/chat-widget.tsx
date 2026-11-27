@@ -15,6 +15,7 @@ import { PATHS } from "~/lib/site";
 import { useRootData } from "~/lib/root-data";
 import { sendChat, submitLead, SubmissionError } from "~/lib/submit";
 import { whatsappHref } from "~/lib/whatsapp";
+import { OPEN_CHAT_EVENT } from "~/lib/chat-events";
 
 type View = "chat" | "form" | "sent";
 type Msg = { role: "user" | "assistant"; text: string; handoff?: boolean };
@@ -56,6 +57,9 @@ export function ChatWidget() {
 
   useEffect(() => {
     sessionToken.current = readToken();
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
   }, []);
   useEffect(() => {
     listEnd.current?.scrollIntoView({ block: "end" });

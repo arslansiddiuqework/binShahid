@@ -1,6 +1,6 @@
-# START HERE — BinShahid Trading × Claude Code (beginner guide)
+# START HERE — BinShahid Nexus × Claude Code (beginner guide)
 
-This kit turns the BinShahid Trading scope PDF into a project that **Claude Code** can build step by step, like a professional dev team.
+This kit turns the BinShahid Nexus scope PDF into a project that **Claude Code** can build step by step, like a professional dev team.
 
 **Tech stack:** Node.js + Express (backend) · React (website + admin panel) · MongoDB (database) · Redis (speed, sessions, background jobs) · Docker (runs everything with one command).
 You don't need to know how to code. Your job: give the prompts, review, test in the browser, and answer business questions.

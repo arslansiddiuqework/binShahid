@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { trusted } from "mongoose";
 import { connectMongo } from "../config/db.ts";
 import { parseEnv } from "../config/env.ts";
 import { createLogger } from "../config/logger.ts";
@@ -73,6 +73,12 @@ async function main() {
   for (const [key, c] of Object.entries(SEED_SERVICES) as [ServiceKey, unknown][]) content += (await ServiceContentModel.updateOne({ key }, { $setOnInsert: { key, content: c, published: true } }, { upsert: true })).upsertedCount;
   for (const [key, c] of Object.entries(SEED_PAGES) as [PageKey, unknown][]) content += (await PageModel.updateOne({ key }, { $setOnInsert: { key, content: c, published: true } }, { upsert: true })).upsertedCount;
   console.log(`Content: ${content} pages/services added`);
+  // Updated scope (27 Nov 2026): VA packages are Basic / Standard / Premium. Replace only the old format.
+  const va = await ServiceContentModel.updateOne(
+    { key: "va", "content.packages.model": trusted({ $exists: true }) },
+    { $set: { "content.packages": SEED_SERVICES.va.packages } },
+  );
+  if (va.modifiedCount) console.log("Content: VA packages moved to Basic / Standard / Premium");
 }
 
 main()

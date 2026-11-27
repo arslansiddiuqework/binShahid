@@ -15,9 +15,9 @@ Stored in a `settings` collection, one document per `key`, cached in Redis and c
 
 | Key | Fields |
 |---|---|
-| `site-settings` | companyName, logo, contactEmail, phone, whatsappNumber, address(es) per country, social links, default SEO, analytics IDs |
+| `site-settings` | companyName, logo, contactEmail, phone, whatsappNumber, address(es) per country, social links (`facebook`, `instagram`, `linkedin` URLs, SOC-01), default SEO, analytics IDs |
 | `country-settings` | per country: code, label ("UAE"/"KSA"), currency (AED/SAR), vatRate, vatEnabled, timezone (Asia/Dubai / Asia/Riyadh), enabled |
-| `feature-flags` | customerPortal, showPricesPublic, offersCustomsBrokerage, offersInsurance, offersDoorToDoor, aiPricingAnswers, whatsappNotifications, arabicEnabled |
+| `feature-flags` | customerPortal, *(showPricesPublic removed 27 Nov 2026: prices are login-only, CAT-02)*, offersCustomsBrokerage, offersInsurance, offersDoorToDoor, aiPricingAnswers, whatsappNotifications, arabicEnabled |
 | `navigation` | main nav (11 items, PAGE-06), footer links |
 | `notification-settings` | recipients per event: rfq.new, enquiry.new, lead.new, payment.updated (emails, WhatsApp numbers) |
 | `ai-settings` | enabled, model, monthlyBudgetUSD, maxMessagesPerSession, handoff message, disclaimer text |
@@ -27,16 +27,19 @@ Stored in a `settings` collection, one document per `key`, cached in Redis and c
 | Collection | Key fields | Access |
 |---|---|---|
 | `admins` (login; passwordHash = argon2, totpSecret encrypted) | name, email, roles[]: `super_admin` \| `sales` \| `accounts` \| `operations` \| `content_editor`, 2FA (optional) | super_admin manages |
-| `customers` (login only if `customerPortal` flag; passwordHash, emailVerifiedAt) | businessName, contactPerson, country, email, phone, whatsapp, billingAddress, shippingAddress, vatNumber?, status (active/inactive), internalNotes (admin-only, removed by `toPortalJSON`) | customer reads/updates own profile (not notes) |
+| `customers` (login only if `customerPortal` flag; passwordHash, emailVerifiedAt) | businessName, contactPerson, country, email, phone, whatsapp, billingAddress, shippingAddress, vatNumber?, status (active/inactive), internalNotes (admin-only, removed by `toPortalJSON`), **category** (`direct` \| `referred`, PRC-01/02), discountPercent?, specialPrices[] {product, country, unitPriceMinor}, **partner?** (ref referral-partners, set once; admin-only change, REF-10), referralStatus (`pending` \| `confirmed`), activationTokenHash?, activatedAt? | customer reads/updates own profile (not notes) |
+
+| `referral-partners` (login; passwordHash, REF-01..06) | name, email, phone, nationality, idType (`emirates_id` \| `iqama` \| `national_id`), idNumberEnc (AES-GCM), idNumberHash (HMAC, **unique**), idExpiry, idFrontMedia, idBackMedia (private), payout {accountName, bankName, ibanEnc}, consentAt, code (unique), status (`pending_verification` \| `active` \| `reverification_required` \| `suspended`), verification {method `video_call`\|`in_person`, at, by, notes}, terms {discountPercent?, commissionType `percent`\|`fixed`, commissionValue, periodMonths?, conditions} | ID fields only for `super_admin` / `accounts` |
 
 ## Content
 
 | Collection | Key fields |
 |---|---|
 | `pages` | title, slug, blocks (hero, rich text, process steps, FAQ block, CTA, form embed), SEO |
-| `services` | name, slug, summary, description, processSteps[], disclaimers[], formType (`fba_fbn` \| `china` \| `3pl` \| `va` \| `private_label_amazon` \| `private_label_noon` \| `general`), packages[] (for VA: name, inclusions[], pricingModel `monthly`\|`per_listing`\|`custom_project`, price?) , published |
+| `services` | name, slug, summary, description, processSteps[], disclaimers[], formType (`fba_fbn` \| `china` \| `3pl` \| `va` \| `private_label_amazon` \| `private_label_noon` \| `general`), packages[] (for VA: exactly `basic` \| `standard` \| `premium` — tier, name, inclusions[], monthlyPrice?, conditions; VA-02) , published |
 | `faqs` | question, answer (approved text), category (service enum + `general`, `wholesale`, `moq`), countries[] (AE/SA/both), status `draft`\|`published`, lastReviewedAt, reviewedBy |
 | `media` | file, alt (required) |
+| `success-stories` (STORY-01..05) | title, clientName, showClientName (bool), country?, service, summary, video {provider `youtube`\|`vimeo`, videoId}?, screenshots[] {media, alt, caption}, consent {confirmed, date, reference}, order, published (cannot be true unless consent.confirmed) |
 
 ## Catalogue & RFQ
 
@@ -52,6 +55,13 @@ marketplace (`amazon`\|`noon`), destinationCountry, lines[] {product/sku, qty}, 
 
 ### China request details (CHN-02)
 productType, supplierKnown (bool), supplierName?, originCity?, destinationCountry, destinationCity, destinationType (`warehouse`\|`port`\|`address`), destinationDetail, cartons, dimensions {l,w,h,unit}, grossWeightKg, shippingMethod (`sea`\|`air`\|`express`\|`not_sure`), insuranceRequested? (only if flag on), notes
+
+### Offers & points
+| Collection | Key fields |
+|---|---|
+| `special-offers` (OFR-01/02) | product, country, type (`price`\|`percent`), value, startsAt, endsAt?, weekdays[]? (0–6), active; live when active and now in window — no expiry job |
+| `points-entries` (append-only, PTS-01..03) | customer, type (`award`\|`redeem`\|`adjustment`\|`reversal`), points (+/−), reference (quotation/invoice), reason, createdBy |
+| `commission-entries` (append-only, COM-01..04) | partner, customer, invoice, payment, amountMinor, currency, status (`pending`\|`approved`\|`paid`), reversalOf?, payout {ref, paidAt, by}? |
 
 ## Quote-to-cash
 

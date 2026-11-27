@@ -33,6 +33,8 @@ export default function RfqBasket({ loaderData }: Route.ComponentProps) {
   const currency = products[0]?.currency;
   const subtotal = resolved.reduce((sum, r) => sum + (r.totalMinor ?? 0), 0);
   const unpriced = resolved.some((r) => r.product && r.unitPriceMinor === null);
+  // Visitors never get prices (CAT-02); the total appears only when at least one line is priced.
+  const priced = resolved.some((r) => r.unitPriceMinor !== null);
 
   return (
     <>
@@ -68,12 +70,14 @@ export default function RfqBasket({ loaderData }: Route.ComponentProps) {
                     <dt className="text-muted-foreground">{t("rfq.product")}</dt>
                     <dd className="font-semibold">{t("rfq.lines", { count: basket.lines.length })}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between border-t border-sand-200 pt-3">
-                    <dt className="text-muted-foreground">{t("rfq.subtotal")}</dt>
-                    <dd className="font-display text-2xl font-extrabold text-ink-900">{currency ? formatMoney(subtotal, currency) : "—"}</dd>
-                  </div>
+                  {priced && (
+                    <div className="flex items-baseline justify-between border-t border-sand-200 pt-3">
+                      <dt className="text-muted-foreground">{t("rfq.subtotal")}</dt>
+                      <dd className="font-display text-2xl font-extrabold text-ink-900">{currency ? formatMoney(subtotal, currency) : "—"}</dd>
+                    </div>
+                  )}
                 </dl>
-                {unpriced && <p className="mt-2 text-xs text-muted-foreground">{t("rfq.subtotalNote")}</p>}
+                {priced ? unpriced && <p className="mt-2 text-xs text-muted-foreground">{t("rfq.subtotalNote")}</p> : <p className="mt-3 border-t border-sand-200 pt-3 text-xs text-muted-foreground">{t("rfq.pricesInQuotation")}</p>}
                 {hasErrors && (
                   <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
                     {t("rfq.fixErrors")}

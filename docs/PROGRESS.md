@@ -4,12 +4,22 @@
 > A new session should read this file first to know where things stand.
 
 ## Current status
-- **Phase:** 0 complete → 1 (website launch) in progress
-- **Next task:** T1.13 run the AI eval suite (needs owner OK: real API cost), then T1.15–T1.19, T1.21
+- **Phase:** 0 complete → 1 (website launch) in progress — **scope updated 27 Nov 2026 (BinShahid Nexus, see `reviews/SCOPE-CHANGE-2026-11-27.md`)**
+- **Next task:** T1.27 Client Success Stories, then T1.13 (run evals once an `ANTHROPIC_API_KEY` is in `.env`), T1.15–T1.19, T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
-- **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12 (see `09-OPEN-QUESTIONS.md`)
+- **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12, Q-16–Q-21 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-27 — Updated scope (BinShahid Nexus): docs re-planned; T1.22–T1.26 done
+- Scope: new PDF saved to `docs/source/`; change review in `docs/reviews/SCOPE-CHANGE-2026-11-27.md`; PRD (PAGE-09, SOC-01, STORY-01..05, CUST-03, PRC-*, OFR-*, PTS-*, REF-*, COM-*, AI-11, OUT-07/08), roadmap re-phased (T1.22–T1.27, T2.14–T2.22, T3.13–T3.15, T4.13), traceability, data model, content rules C-14..C-17, open questions Q-14 answered + Q-16..Q-21, ADR-013.
+- T1.22 rebrand: BinShahid Nexus / binshahidnexus.com in code, seed, `.env.example`, docs, logo. Dev DB settings/content renamed with a one-off update.
+- T1.23 prices login-only: public catalogue API never returns prices (`PriceViewer`), `showPricesPublic` removed; product page shows "Prices for registered customers" with Get a Quote / WhatsApp / Ask our assistant (opens the chat); basket hides totals without prices; AI rule 11 + eval case 13; FAQ wording.
+- T1.24 3PL Coming Soon page (no form, no rates) + "Coming soon" badge on the home tile.
+- T1.25 VA packages Basic / Standard / Premium with optional monthly price per market (admin editor with money input → minor units); seed migrates the old format.
+- T1.26 social links: Facebook added; links in the footer and on Contact, hidden when empty, https only. Settings reads now fill new default fields.
+- Tests: `pnpm check` green (shared 13, web 6, admin 3, api 42); integration 67 + new settings default-merge and VA package tests; E2E 54/54 at 375/768/1280 against the Docker stack. Browser: product page at 375px, 3PL at 375px, VA at 768px, footer social links at 375px.
+- Note: the local stack needs `MONGO_HOST_PORT=27018 ADMIN_PORT=5174` here because another project uses 27017 and 5173.
 
 ### 2026-11-23 — T1.12 AI chatbot v1; T1.13 eval suite built (not yet run)
 - Done: Claude adapter (`adapters/ai/claude.ts`, @anthropic-ai/sdk 1.x) behind `AiProvider`; `POST /v1/public/chat` (chat rate limit, Turnstile on first message); tools `search_faqs`, `create_lead`, `handoff_to_human`; system prompt in `apps/api/src/ai/system-prompt.ts`; guardrails (`ai/guardrails.ts`); `chat-sessions` transcripts with token/cost tracking; monthly budget counter in Redis; per-session message cap; admin **AI chats** screen for sales (flags, leads, cost, transcript). Website widget is now a real conversation, falling back to WhatsApp + the lead form when the assistant is off, over budget or at its limit. Design notes in ADR-012.

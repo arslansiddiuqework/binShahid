@@ -139,7 +139,7 @@ export const SEED_FAQS: { question: string; answer: string; category: FaqCategor
   },
   {
     "question": "Are the prices on the website final?",
-    "answer": "No. Prices shown are indicative and subject to confirmation in your final quotation.",
+    "answer": "No. Wholesale prices are shown to registered customers after they log in. They are indicative and subject to confirmation in your final quotation. Visitors can request a quote through the RFQ basket, WhatsApp or our assistant.",
     "category": "wholesale",
     "order": 0
   },

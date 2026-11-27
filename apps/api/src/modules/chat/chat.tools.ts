@@ -11,7 +11,7 @@ export const CHAT_TOOLS: AiTool[] = [
   {
     name: "search_faqs",
     description:
-      "Search BinShahid Trading's published, approved FAQs. Use it before answering any question about services, MOQs, pricing, processes, shipping or policies. Returns matching question/answer pairs, or an empty list when nothing approved matches.",
+      "Search BinShahid Nexus's published, approved FAQs. Use it before answering any question about services, MOQs, pricing, processes, shipping or policies. Returns matching question/answer pairs, or an empty list when nothing approved matches.",
     inputSchema: {
       type: "object",
       properties: {

@@ -8,7 +8,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
   "amazonFba": {
     "title": "Supply and preparation for Amazon FBA",
     "intro": "Choose eligible products from our catalogue and tell us your destination market and preparation needs. We review your request and send a quotation before any supply is confirmed.",
-    "metaTitle": "Amazon FBA preparation and supply | BinShahid Trading",
+    "metaTitle": "Amazon FBA preparation and supply | BinShahid Nexus",
     "metaDescription": "Request eligible products for Amazon FBA in the UAE or KSA, with preparation such as labelling, FNSKU barcodes, polybagging and bundling.",
     "highlightsTitle": "What's included",
     "highlights": [
@@ -52,7 +52,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
   "noonFbn": {
     "title": "Supply and preparation for Noon FBN",
     "intro": "Request FBN-eligible products for the UAE or KSA and tell us how they should be prepared. Our team reviews every request and sends a quotation first.",
-    "metaTitle": "Noon FBN preparation and supply | BinShahid Trading",
+    "metaTitle": "Noon FBN preparation and supply | BinShahid Nexus",
     "metaDescription": "Request eligible products for Fulfilled by Noon (FBN) in the UAE or KSA, with labelling, barcode, polybag and bundling preparation.",
     "highlightsTitle": "What's included",
     "highlights": [
@@ -96,7 +96,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
   "china": {
     "title": "Source in China. Ship to the UAE or KSA.",
     "intro": "Tell us what you're looking for — or which supplier you already use — and where it needs to go. We send an itemised quotation that separates product, freight and destination costs.",
-    "metaTitle": "China sourcing and logistics to the UAE and KSA | BinShahid Trading",
+    "metaTitle": "China sourcing and logistics to the UAE and KSA | BinShahid Nexus",
     "metaDescription": "Product and supplier sourcing in China with logistics to the UAE or KSA by sea, air or express courier. Request an itemised quotation.",
     "highlightsTitle": "What we can help with",
     "highlights": [
@@ -140,7 +140,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
   "threePl": {
     "title": "Warehousing and fulfilment support, quoted for your volumes",
     "intro": "Store and handle your stock with us. Tell us your products, monthly volumes and the services you need, and we'll send a quotation for your requirements.",
-    "metaTitle": "3PL warehousing and fulfilment services | BinShahid Trading",
+    "metaTitle": "3PL warehousing and fulfilment services | BinShahid Nexus",
     "metaDescription": "Third-party logistics in the UAE and KSA: warehousing, storage, inbound receiving, inventory handling, pick and pack, labelling, FNSKU, bundling and repacking.",
     "highlightsTitle": "Our 3PL services",
     "highlights": [],
@@ -167,7 +167,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
   "va": {
     "title": "Marketplace support for your Amazon and Noon stores",
     "intro": "Hand day-to-day marketplace work to our team — from listings and content to catalogue updates and customer messages.",
-    "metaTitle": "Virtual assistant for Amazon and Noon sellers | BinShahid Trading",
+    "metaTitle": "Virtual assistant for Amazon and Noon sellers | BinShahid Nexus",
     "metaDescription": "Virtual assistant support for Amazon and Noon: account support, listing creation and optimisation, SEO content, catalogue management, store operations and customer support.",
     "highlightsTitle": "What our VAs handle",
     "highlights": [],
@@ -192,41 +192,35 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
     ],
     "packages": [
       {
-        "model": "monthly",
-        "title": "Monthly package",
-        "body": "Ongoing support each month for an agreed set of tasks.",
-        "items": [
-          "Agreed monthly task scope",
-          "Regular progress updates",
-          "Amazon and/or Noon"
-        ]
+        "tier": "basic",
+        "title": "Basic",
+        "body": "[PLACEHOLDER] Essential support for a smaller store.",
+        "items": ["[PLACEHOLDER] Listing updates", "[PLACEHOLDER] Order and customer message support", "[PLACEHOLDER] Amazon or Noon"],
+        "monthlyPriceMinor": { "AE": null, "SA": null },
+        "conditions": "[PLACEHOLDER] Inclusions, limits and conditions confirmed in your quotation."
       },
       {
-        "model": "per_listing",
-        "title": "Per listing",
-        "body": "Pay for each listing created or optimised.",
-        "items": [
-          "Listing creation or optimisation",
-          "SEO-focused content",
-          "Good for one-off batches"
-        ]
+        "tier": "standard",
+        "title": "Standard",
+        "body": "[PLACEHOLDER] Regular support for a growing catalogue.",
+        "items": ["[PLACEHOLDER] Listing creation and optimisation", "[PLACEHOLDER] SEO content", "[PLACEHOLDER] Catalogue management", "[PLACEHOLDER] Amazon and/or Noon"],
+        "monthlyPriceMinor": { "AE": null, "SA": null },
+        "conditions": "[PLACEHOLDER] Inclusions, limits and conditions confirmed in your quotation."
       },
       {
-        "model": "custom_project",
-        "title": "Custom project",
-        "body": "A scoped project for a specific goal.",
-        "items": [
-          "Defined scope and deliverables",
-          "Catalogue clean-ups or migrations",
-          "Quoted per project"
-        ]
+        "tier": "premium",
+        "title": "Premium",
+        "body": "[PLACEHOLDER] Wider store operations support.",
+        "items": ["[PLACEHOLDER] Everything in Standard", "[PLACEHOLDER] Store operations", "[PLACEHOLDER] Customer and order support", "[PLACEHOLDER] Regular reporting"],
+        "monthlyPriceMinor": { "AE": null, "SA": null },
+        "conditions": "[PLACEHOLDER] Inclusions, limits and conditions confirmed in your quotation."
       }
     ]
   },
   "amazonPl": {
     "title": "Build your own brand on Amazon",
     "intro": "We support private label projects from research to launch preparation. The scope is agreed with you and confirmed in your quotation.",
-    "metaTitle": "Amazon private label support | BinShahid Trading",
+    "metaTitle": "Amazon private label support | BinShahid Nexus",
     "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging coordination and launch preparation as agreed.",
     "highlightsTitle": "How we support your project",
     "highlights": [
@@ -278,7 +272,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
   "noonPl": {
     "title": "Present your brand on Noon with confidence",
     "intro": "Get help preparing your brand and listings for Noon, from catalogue content to packaging and label coordination.",
-    "metaTitle": "Noon private label and brand support | BinShahid Trading",
+    "metaTitle": "Noon private label and brand support | BinShahid Nexus",
     "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging and label coordination, and guidance on Noon brand requirements.",
     "highlightsTitle": "How we support your brand",
     "highlights": [
@@ -328,8 +322,8 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
 export const SEED_PAGES: Record<PageKey, Record<string, unknown>> = {
   "about": {
     "title": "A B2B trading company focused on the UAE and KSA",
-    "intro": "[PLACEHOLDER] Company profile to be supplied by BinShahid Trading. Introduce the company, its history and the businesses it serves.",
-    "profileHtml": "<p>[PLACEHOLDER] Paragraph about who BinShahid Trading is and what it does.</p><p>[PLACEHOLDER] Paragraph about the customers and markets it serves in the UAE and KSA.</p>",
+    "intro": "[PLACEHOLDER] Company profile to be supplied by BinShahid Nexus. Introduce the company, its history and the businesses it serves.",
+    "profileHtml": "<p>[PLACEHOLDER] Paragraph about who BinShahid Nexus is and what it does.</p><p>[PLACEHOLDER] Paragraph about the customers and markets it serves in the UAE and KSA.</p>",
     "founderName": "[PLACEHOLDER] Founder name",
     "founderRole": "[PLACEHOLDER] Founder & Managing Director",
     "founderBioHtml": "<p>[PLACEHOLDER] Founder introduction and background to be supplied by the client.</p>",
@@ -344,7 +338,7 @@ export const SEED_PAGES: Record<PageKey, Record<string, unknown>> = {
   },
   "terms": {
     "title": "Terms of Use",
-    "bodyHtml": "<p>[PLACEHOLDER] Terms of use to be supplied and approved by BinShahid Trading's legal adviser.</p>",
+    "bodyHtml": "<p>[PLACEHOLDER] Terms of use to be supplied and approved by BinShahid Nexus's legal adviser.</p>",
     "draft": true
   },
   "privacy": {

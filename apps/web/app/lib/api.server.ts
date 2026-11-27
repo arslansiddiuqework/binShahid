@@ -49,8 +49,8 @@ export const catalogueApi = {
 };
 
 export interface PublicSettings {
-  site: { companyName: string; contactEmail: string; phone: string; whatsappNumber: string; addresses: { AE: string; SA: string } };
-  flags: { customerPortal: boolean; showPricesPublic: boolean; offersCustomsBrokerage: boolean; offersInsurance: boolean; offersDoorToDoor: boolean; arabicEnabled: boolean };
+  site: { companyName: string; contactEmail: string; phone: string; whatsappNumber: string; addresses: { AE: string; SA: string }; social?: { facebook?: string; instagram?: string; linkedin?: string } };
+  flags: { customerPortal: boolean; offersCustomsBrokerage: boolean; offersInsurance: boolean; offersDoorToDoor: boolean; arabicEnabled: boolean };
 }
 
 let settingsCache: { at: number; value: PublicSettings } | null = null;

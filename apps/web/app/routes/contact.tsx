@@ -12,6 +12,7 @@ import { useRootData } from "~/lib/root-data";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { whatsappHref } from "~/lib/whatsapp";
+import { SocialLinks } from "~/components/layout/social-links";
 
 export function meta({ matches }: Route.MetaArgs) {
   return pageMeta({ title: i18n.t("contact.metaTitle"), description: i18n.t("contact.metaDescription"), path: PATHS.contact, siteUrl: rootSiteUrl(matches) });
@@ -64,6 +65,7 @@ export default function Contact() {
                   </div>
                 ))}
               </div>
+              <SocialLinks tone="dark" />
               <div className="pattern-dots flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-sand-300 bg-sand-50 text-xs text-muted-foreground">
                 {t("contact.mapPlaceholder")}
               </div>

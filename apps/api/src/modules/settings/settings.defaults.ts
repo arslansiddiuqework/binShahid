@@ -8,13 +8,13 @@ import type { Env } from "../../config/env.ts";
 export function defaultSettings(env: Env): { [K in SettingsKey]: SettingsValue<K> } {
   return {
     "site-settings": {
-      companyName: "BinShahid Trading",
+      companyName: "BinShahid Nexus",
       contactEmail: "",
       phone: "",
       whatsappNumber: "",
       addresses: { AE: "", SA: "" },
-      social: { linkedin: "", instagram: "" },
-      defaultSeo: { title: "BinShahid Trading", description: "B2B trading partner for the UAE and KSA" },
+      social: { facebook: "", instagram: "", linkedin: "" },
+      defaultSeo: { title: "BinShahid Nexus", description: "B2B trading partner for the UAE and KSA" },
       analytics: { ga4Id: "" },
     },
     "country-settings": {
@@ -25,7 +25,6 @@ export function defaultSettings(env: Env): { [K in SettingsKey]: SettingsValue<K
     },
     "feature-flags": {
       customerPortal: env.CUSTOMER_PORTAL_ENABLED,
-      showPricesPublic: true,
       offersCustomsBrokerage: false,
       offersInsurance: false,
       offersDoorToDoor: false,

@@ -120,7 +120,7 @@ export default function Home() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <ServiceTile to={PATHS.wholesale} icon={<WHOLESALE_ICON aria-hidden="true" />} title={t("services.wholesale.cardTitle")} body={t("services.wholesale.cardBody")} featured />
           {SERVICES.map((s) => (
-            <ServiceTile key={s.key} to={s.path} icon={<s.icon aria-hidden="true" />} title={t(`services.${s.key}.cardTitle`)} body={t(`services.${s.key}.cardBody`)} />
+            <ServiceTile key={s.key} to={s.path} icon={<s.icon aria-hidden="true" />} title={t(`services.${s.key}.cardTitle`)} body={t(`services.${s.key}.cardBody`)} comingSoon={s.comingSoon} />
           ))}
           <ServiceTile to={PATHS.contact} icon={<MessageSquareQuote aria-hidden="true" />} title={t("nav.contact")} body={t("home.quoteTileBody")} />
         </div>
@@ -211,7 +211,7 @@ export default function Home() {
   );
 }
 
-function ServiceTile({ to, icon, title, body, featured }: { to: string; icon: React.ReactNode; title: string; body: string; featured?: boolean }) {
+function ServiceTile({ to, icon, title, body, featured, comingSoon }: { to: string; icon: React.ReactNode; title: string; body: string; featured?: boolean; comingSoon?: boolean }) {
   const { t } = useTranslation();
   return (
     <Link
@@ -224,7 +224,10 @@ function ServiceTile({ to, icon, title, body, featured }: { to: string; icon: Re
     >
       <span className="flex size-12 items-center justify-center rounded-2xl bg-ink-900 text-saffron-400 transition group-hover:scale-105 [&_svg]:size-6">{icon}</span>
       <div className="flex flex-1 flex-col gap-1.5">
-        <h3 className="text-base font-bold">{title}</h3>
+        <h3 className="flex flex-wrap items-center gap-2 text-base font-bold">
+          {title}
+          {comingSoon && <span className="rounded-full bg-saffron-100 px-2 py-0.5 text-[11px] font-semibold text-saffron-800">{t("common.comingSoon")}</span>}
+        </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
       </div>
       <span className="inline-flex items-center gap-1 text-sm font-semibold text-saffron-700">

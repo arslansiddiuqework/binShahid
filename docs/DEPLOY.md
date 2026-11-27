@@ -12,8 +12,8 @@ Point these records at the server's IP:
 
 | Environment | Website | Admin | API |
 |---|---|---|---|
-| Staging | `staging.binshahidtrading.com` | `admin.staging.binshahidtrading.com` | `api.staging.binshahidtrading.com` |
-| Production | `binshahidtrading.com` (+ `www`) | `admin.binshahidtrading.com` | `api.binshahidtrading.com` |
+| Staging | `staging.binshahidnexus.com` | `admin.staging.binshahidnexus.com` | `api.staging.binshahidnexus.com` |
+| Production | `binshahidnexus.com` (+ `www`) | `admin.binshahidnexus.com` | `api.binshahidnexus.com` |
 
 Caddy requests TLS certificates automatically on first start (SEC-03); ports 80/443 must be reachable.
 
@@ -62,5 +62,5 @@ Roll back by checking out the previous tag/commit and running the same command.
 ## 6. Still to do before launch (Phase 5)
 - Backups: Atlas backups or daily `mongodump` to off-site storage, Redis AOF, media bucket versioning; restore drill (T5.03, SEC-04).
 - Monitoring: Sentry DSN, uptime checks (T5.03).
-- Email domain: SPF, DKIM, DMARC for `binshahidtrading.com` (T5.02).
+- Email domain: SPF, DKIM, DMARC for `binshahidnexus.com` (T5.02).
 - Replace every `[PLACEHOLDER]` value with client data (T5.01).

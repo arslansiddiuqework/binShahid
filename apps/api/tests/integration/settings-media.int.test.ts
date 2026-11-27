@@ -96,7 +96,20 @@ describe("settings (T0.04, TECH-03)", () => {
     const res = await request(app).get("/v1/public/settings").expect(200);
     expect(res.body.countries.map((c: { code: string }) => c.code)).toEqual(["AE", "SA"]);
     expect(res.body.flags).toHaveProperty("offersCustomsBrokerage");
-    expect(JSON.stringify(res.body)).not.toMatch(/recipients|monthlyBudget|handoffMessage|aiPricingAnswers/);
+    expect(JSON.stringify(res.body)).not.toMatch(/recipients|monthlyBudget|handoffMessage|aiPricingAnswers|showPricesPublic/);
+  });
+
+  it("fills fields added after a document was saved and drops removed ones (SOC-01, CAT-02)", async () => {
+    const site = (await SettingsModel.findOne({ key: "site-settings" }).lean())?.value as Record<string, unknown>;
+    const flags = (await SettingsModel.findOne({ key: "feature-flags" }).lean())?.value as Record<string, unknown>;
+    // A document saved before Facebook and before prices became login-only.
+    await SettingsModel.updateOne({ key: "site-settings" }, { $set: { value: { ...site, social: { linkedin: "https://www.linkedin.com/company/example", instagram: "" } } } });
+    await SettingsModel.updateOne({ key: "feature-flags" }, { $set: { value: { ...flags, showPricesPublic: true } } });
+    await redis.del(["cache:settings:site-settings", "cache:settings:feature-flags"]);
+    const res = await request(app).get("/v1/public/settings").expect(200);
+    expect(res.body.site.social).toEqual({ facebook: "", instagram: "", linkedin: "https://www.linkedin.com/company/example" });
+    expect(res.body.flags).not.toHaveProperty("showPricesPublic");
+    await sup.agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", sup.csrf).send({ ...site, social: { facebook: "http://insecure.example", instagram: "", linkedin: "" } }).expect(400);
   });
 });
 

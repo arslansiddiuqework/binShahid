@@ -9,7 +9,7 @@ test("wholesale RFQ flow with MOQ validation (submits to the API)", async ({ pag
   await page.goto("/wholesale-products");
   await expect(page.getByRole("heading", { name: "Which market are you buying for?" })).toBeVisible();
   await page.getByRole("button", { name: /Browse for UAE/ }).click();
-  await expect(page.getByText("Showing UAE catalogue · prices in AED")).toBeVisible();
+  await expect(page.getByText("Showing UAE catalogue · currency AED")).toBeVisible();
 
   await page.getByRole("link", { name: /Stainless steel water bottle/ }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Stainless steel water bottle");
@@ -20,9 +20,11 @@ test("wholesale RFQ flow with MOQ validation (submits to the API)", async ({ pag
   await page.getByRole("button", { name: /Add to RFQ basket/ }).click();
   await expect(page.getByText("Minimum order quantity is 48.")).toBeVisible();
 
+  // Visitors never see prices (CAT-02): Quote / WhatsApp / assistant instead.
+  await expect(page.getByText("Prices for registered customers").first()).toBeVisible();
+  await expect(page.getByText(/AED \d/)).toHaveCount(0);
   await qty.fill("240");
   await page.getByRole("button", { name: /Add to RFQ basket/ }).click();
-  await expect(page.getByText("AED 2,160.00")).toBeVisible();
   await page.getByRole("link", { name: "View RFQ basket" }).click();
 
   await expect(page).toHaveURL(/\/rfq$/);

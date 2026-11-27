@@ -1,11 +1,15 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Coins } from "lucide-react";
+import { ArrowRight, Bot, Coins, LockKeyhole, MessageCircle, MessageSquareQuote } from "lucide-react";
 import { COUNTRIES, COUNTRY_CURRENCY, type StockStatus } from "@binshahid/shared/enums";
 import { formatMoney } from "@binshahid/shared/money";
 import { ProductImage } from "~/components/art/product-image";
 import { CountryForm, Flag } from "~/components/layout/country-selector";
 import { Badge } from "~/components/ui/badge";
+import { Button } from "~/components/ui/button";
+import { openChat } from "~/lib/chat-events";
+import { useRootData } from "~/lib/root-data";
+import { whatsappHref } from "~/lib/whatsapp";
 import type { PublicProduct } from "~/lib/catalogue";
 import { PATHS } from "~/lib/site";
 import { Eyebrow } from "./sections";
@@ -53,7 +57,7 @@ export function ProductCard({ product }: { product: PublicProduct }) {
           <div className="flex flex-col">
             <span className="text-xs text-muted-foreground">{t("catalogue.moq", { moq: product.moq })}</span>
             <span className="font-display text-base font-extrabold text-ink-900">
-              {from ? t("catalogue.fromPrice", { price: formatMoney(from.unitPriceMinor, product.currency) }) : t("catalogue.priceOnRequest")}
+              {from ? t("catalogue.fromPrice", { price: formatMoney(from.unitPriceMinor, product.currency) }) : t("catalogue.pricesForCustomers")}
             </span>
           </div>
           <span className="flex size-9 items-center justify-center rounded-full bg-ink-900 text-saffron-400 transition group-hover:bg-saffron-500 group-hover:text-ink-900">
@@ -62,6 +66,42 @@ export function ProductCard({ product }: { product: PublicProduct }) {
         </div>
       </div>
     </Link>
+  );
+}
+
+/**
+ * Shown instead of prices to visitors (CAT-02, updated scope §3): prices are for registered, logged-in
+ * customers only, so visitors get Get a Quote, WhatsApp and the assistant.
+ */
+export function PriceGate({ productName }: { productName: string }) {
+  const { t } = useTranslation();
+  const { config } = useRootData();
+  const wa = whatsappHref(config.whatsappNumber, t("priceGate.whatsappMessage", { product: productName }));
+  return (
+    <div className="flex flex-col gap-4 px-5 py-5">
+      <p className="flex items-start gap-3 text-sm text-body">
+        <LockKeyhole className="mt-0.5 size-5 shrink-0 text-saffron-700" aria-hidden="true" />
+        <span>
+          <span className="block font-display text-lg font-bold text-ink-900">{t("priceGate.title")}</span>
+          {t("priceGate.body")}
+        </span>
+      </p>
+      <div className="grid gap-2 sm:grid-cols-3">
+        <Button asChild>
+          <a href="#qty">
+            <MessageSquareQuote aria-hidden="true" /> {t("priceGate.quote")}
+          </a>
+        </Button>
+        <Button asChild variant="outline">
+          <a href={wa} {...(config.whatsappNumber ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            <MessageCircle aria-hidden="true" /> {t("priceGate.whatsapp")}
+          </a>
+        </Button>
+        <Button variant="outline" onClick={openChat}>
+          <Bot aria-hidden="true" /> {t("priceGate.assistant")}
+        </Button>
+      </div>
+    </div>
   );
 }
 

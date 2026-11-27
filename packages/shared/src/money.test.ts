@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatMoney, multiplyMinor, tierForQty } from "./money.ts";
+import { formatMoney, minorToMajorInput, multiplyMinor, parseMajorToMinor, tierForQty } from "./money.ts";
 
 describe("money", () => {
   it("formats AED and SAR with two decimals and separators", () => {
@@ -27,5 +27,21 @@ describe("money", () => {
     expect(tierForQty(tiers, 50)?.unitPriceMinor).toBe(1000);
     expect(tierForQty(tiers, 499)?.unitPriceMinor).toBe(900);
     expect(tierForQty(tiers, 10000)?.unitPriceMinor).toBe(800);
+  });
+});
+
+describe("parseMajorToMinor / minorToMajorInput", () => {
+  it("parses whole and decimal amounts into minor units without floats", () => {
+    expect(parseMajorToMinor("1250")).toBe(125000);
+    expect(parseMajorToMinor("1,250.5")).toBe(125050);
+    expect(parseMajorToMinor(" 0.07 ")).toBe(7);
+    expect(parseMajorToMinor("19.99")).toBe(1999);
+  });
+  it("rejects negatives, extra decimals and text", () => {
+    for (const bad of ["-5", "1.234", "abc", "", "1e3"]) expect(parseMajorToMinor(bad)).toBeNull();
+  });
+  it("formats minor units back for an input", () => {
+    expect(minorToMajorInput(125050)).toBe("1250.50");
+    expect(minorToMajorInput(7)).toBe("0.07");
   });
 });

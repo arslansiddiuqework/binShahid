@@ -57,6 +57,12 @@ for (const path of PAGES) {
   });
 }
 
+test("3PL shows Coming Soon without a form (PAGE-09)", async ({ page }) => {
+  await page.goto("/3pl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("coming soon");
+  await expect(page.locator("main form")).toHaveCount(0);
+});
+
 test("unknown pages return 404", async ({ page }) => {
   const response = await page.goto("/no-such-page");
   expect(response?.status()).toBe(404);

@@ -1,6 +1,6 @@
-# CLAUDE.md — BinShahid Trading B2B Platform
+# CLAUDE.md — BinShahid Nexus B2B Platform
 
-You are the lead engineer building **binshahidtrading.com**: a B2B website + customer platform for **UAE and KSA only**.
+You are the lead engineer building **binshahidnexus.com**: a B2B website + customer platform for **UAE and KSA only**.
 Source of truth = the scope PDF, translated into `docs/`. Read the relevant doc before each task.
 
 ## Read-first map

@@ -110,9 +110,9 @@ Versions were checked against npm, Docker Hub and endoflife.date on 21 Nov 2026.
 
 ```
                          ┌──────────── Caddy (HTTPS) ────────────┐
- Visitor / Customer ───► │ binshahidtrading.com      → web       │
- Admin ────────────────► │ admin.binshahidtrading.com → admin    │
-                         │ api.binshahidtrading.com  → api       │
+ Visitor / Customer ───► │ binshahidnexus.com      → web       │
+ Admin ────────────────► │ admin.binshahidnexus.com → admin    │
+                         │ api.binshahidnexus.com  → api       │
                          └──────┬───────────────┬────────────┬───┘
                                 │               │            │
                 ┌───────────────▼──┐  ┌─────────▼───────┐  ┌─▼──────────────────────────┐

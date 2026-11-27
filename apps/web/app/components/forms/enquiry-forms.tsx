@@ -13,7 +13,7 @@ import {
   SERVICE_FORM_TYPES,
   SHIPPING_METHODS,
   THREEPL_SERVICES,
-  VA_PRICING_MODELS,
+  VA_PACKAGE_TIERS,
   VA_SERVICES,
   VOLUME_UNITS,
   type Country,
@@ -486,7 +486,7 @@ export function VaForm() {
           <Field id={`${id}-pp`} label={t("forms.preferredPackage")} optional>
             <Select id={`${id}-pp`} {...register("preferredPackage")}>
               <option value="">{t("forms.selectPlaceholder")}</option>
-              {[...VA_PRICING_MODELS, "not_sure" as const].map((p) => (
+              {[...VA_PACKAGE_TIERS, "custom" as const, "not_sure" as const].map((p) => (
                 <option key={p} value={p}>
                   {t(`forms.options.vaPackage.${p}`)}
                 </option>
