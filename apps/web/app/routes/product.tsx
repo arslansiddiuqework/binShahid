@@ -12,6 +12,7 @@ import { Breadcrumbs, Disclaimer, Section } from "~/components/sections/sections
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { useBasket } from "~/lib/basket";
+import { track } from "~/lib/analytics";
 import { catalogueApi } from "~/lib/api.server";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
@@ -97,6 +98,7 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
     setTouched(true);
     if (error) return;
     basket.upsert({ productId: product.id, slug: product.slug, sku: product.sku, qty });
+    track({ name: "rfq_add_product", params: { sku: product.sku, country: product.country } });
     setAdded(true);
   };
 

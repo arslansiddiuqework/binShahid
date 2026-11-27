@@ -4,6 +4,7 @@ import type { ServiceFormType } from "@binshahid/shared/enums";
 import { useRootData } from "~/lib/root-data";
 import { PATHS } from "~/lib/site";
 import { submitEnquiry, SubmissionError } from "~/lib/submit";
+import { track } from "~/lib/analytics";
 
 /** Sends a validated enquiry to the API and moves to the confirmation page with its reference. */
 export function useEnquirySubmit(type: ServiceFormType) {
@@ -17,6 +18,7 @@ export function useEnquirySubmit(type: ServiceFormType) {
     setError(null);
     try {
       const { reference } = await submitEnquiry(config.apiUrl, type, payload, files, turnstileToken);
+      track({ name: "generate_lead", params: { form_type: type } });
       await navigate(`${PATHS.enquiryReceived}?${new URLSearchParams({ ref: reference, service: type })}`);
     } catch (err) {
       setError(err instanceof SubmissionError ? err.key : "errors.submit");

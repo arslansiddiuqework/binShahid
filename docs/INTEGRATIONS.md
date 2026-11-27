@@ -23,3 +23,10 @@ Every third party sits behind an adapter in `apps/api/src/adapters/<kind>/` with
 2. Add its value to the env enum in `config/env.ts` and a branch in `createAdapters`.
 3. Add the env vars to `.env.example`, `docker-compose.yml` and `docker-compose.prod.yml` together.
 4. Write tests against the provider's sandbox, then record the decision in `DECISIONS.md`.
+
+## Analytics — Google Analytics 4 (T1.16, TECH-02)
+- **Key:** GA4 measurement ID (`G-…`) in Admin → Settings → Site (`site-settings.analytics.ga4Id`). Public, not a secret. Empty = analytics off.
+- **Fees:** free tier. Search Console (free) is set up at launch with the sitemap (T5.02).
+- **Privacy:** loads only after the visitor clicks "Accept analytics"; Consent Mode v2 with ad storage/user data/personalisation always denied and Google signals off; withdrawing consent (footer → Cookie settings → Essential only) sends `denied` and deletes `_ga*` cookies. Events carry no personal data.
+- **Events:** `page_view` (on route change), `generate_lead` (`form_type`: service form type, `rfq`, `chat`, `chat_form`; RFQ also `country`, `supply_model`, `line_count`), `rfq_add_product` (`sku`, `country`), `contact_whatsapp` (`location` path), `chat_open`, `chat_message` (`message_count`). Mark `generate_lead` as a key event in GA4.
+- **CSP (T1.19):** allow `script-src https://www.googletagmanager.com` and `connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`.

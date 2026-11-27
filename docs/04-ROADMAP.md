@@ -42,7 +42,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T1.13** AI eval suite v1 (`tests/ai-evals`) — must-refuse & must-handoff cases pass 100%. *(AI-06)*
 - [x] **T1.14** Email notifications: new enquiry, new lead → recipients from `notification-settings`. *(ADM-03, ADM-04)* 🛑 Q-05
 - [x] **T1.15** SEO: metadata per page, sitemap, robots, schema.org, OG images, clean slugs. *(TECH-01)*
-- [ ] **T1.16** Analytics + consent-aware loading + form/lead events. *(TECH-02)*
+- [x] **T1.16** Analytics + consent-aware loading + form/lead events. *(TECH-02)*
 - [ ] **T1.17** Compliance content pass with `compliance-reviewer` agent (no GCC, no guarantees, no unoffered services, indicative-price wording). *(CTRY-01, CHN-04, PL-03, MKT-04)*
 - [ ] **T1.18** Responsive & accessibility QA (375/768/1280; Lighthouse ≥ 90). *(PAGE-04)*
 - [ ] **T1.19** Security baseline: HTTPS/HSTS, security headers, admin 2FA option, login rate limit, legal pages (draft). *(SEC-01..05, PAGE-07)*

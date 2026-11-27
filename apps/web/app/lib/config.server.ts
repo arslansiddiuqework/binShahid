@@ -1,5 +1,6 @@
 import { DEFAULT_FLAGS, type PublicConfig } from "./config";
 import { publicSettings } from "./api.server";
+import { GA4_ID_PATTERN } from "@binshahid/shared/schemas";
 
 /** Builds the public config from the API's settings, falling back to env vars. Never put secrets here. */
 export async function getPublicConfig(): Promise<PublicConfig> {
@@ -20,6 +21,7 @@ export async function getPublicConfig(): Promise<PublicConfig> {
       instagram: safeHttps(s?.site.social?.instagram),
       linkedin: safeHttps(s?.site.social?.linkedin),
     },
+    ga4Id: GA4_ID_PATTERN.test(s?.site.analytics?.ga4Id ?? "") ? (s?.site.analytics?.ga4Id as string) : "",
     flags: s
       ? {
           offersCustomsBrokerage: s.flags.offersCustomsBrokerage,

@@ -22,6 +22,8 @@ export interface PublicConfig {
   addresses: { AE: string; SA: string };
   /** SOC-01: admin-managed; empty strings are hidden. */
   social: SocialLinks;
+  /** GA4 measurement ID from admin settings; analytics loads only after cookie consent (TECH-02). */
+  ga4Id: string;
   flags: FeatureFlags;
   /** Cloudflare Turnstile site key; the widget loads only when set. */
   turnstileSiteKey: string;

@@ -21,6 +21,7 @@ import { loadRfqData } from "~/lib/rfq.server";
 import { pageMeta } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { submitRfq, SubmissionError } from "~/lib/submit";
+import { track } from "~/lib/analytics";
 import { useRootData } from "~/lib/root-data";
 import { resolveLines } from "~/lib/rfq-lines";
 
@@ -105,6 +106,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
               setLineErrors({});
               try {
                 const result = await submitRfq(config.apiUrl, v, files, token);
+                track({ name: "generate_lead", params: { form_type: "rfq", country: v.country, supply_model: v.supplyModel, line_count: v.lines.length } });
                 basket.clear();
                 await navigate(`${PATHS.rfqConfirmation}?${new URLSearchParams({ ref: result.reference })}`);
               } catch (err) {

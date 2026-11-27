@@ -230,7 +230,8 @@
     "date": "Enter a valid date.",
     "videoUrl": "Use a YouTube or Vimeo link starting with https://",
     "storyMedia": "Add a video link or at least one screenshot.",
-    "storyConsent": "Record the client's written consent (date and reference) before publishing."
+    "storyConsent": "Record the client's written consent (date and reference) before publishing.",
+    "ga4Id": "Use a GA4 measurement ID like G-AB12CD34EF, or leave empty."
   },
   "common": {
     "loading": "Loading"

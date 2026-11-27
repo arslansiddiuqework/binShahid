@@ -16,6 +16,7 @@ import { useRootData } from "~/lib/root-data";
 import { sendChat, submitLead, SubmissionError } from "~/lib/submit";
 import { whatsappHref } from "~/lib/whatsapp";
 import { OPEN_CHAT_EVENT } from "~/lib/chat-events";
+import { track } from "~/lib/analytics";
 
 type View = "chat" | "form" | "sent";
 type Msg = { role: "user" | "assistant"; text: string; handoff?: boolean };
@@ -56,6 +57,9 @@ export function ChatWidget() {
   const listEnd = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (open) track({ name: "chat_open", params: { location: window.location.pathname } });
+  }, [open]);
+  useEffect(() => {
     sessionToken.current = readToken();
     const onOpen = () => setOpen(true);
     window.addEventListener(OPEN_CHAT_EVENT, onOpen);
@@ -85,6 +89,8 @@ export function ChatWidget() {
         saveToken(res.sessionToken);
       }
       if (res.unavailable) setAiOff(true);
+      track({ name: "chat_message", params: { message_count: messages.filter((m) => m.role === "user").length + 1 } });
+      if (res.leadCreated) track({ name: "generate_lead", params: { form_type: "chat" } });
       setMessages((m) => [...m, { role: "assistant", text: res.unavailable ? t("chat.unavailable") : res.reply, handoff: res.handoff || Boolean(res.unavailable) }]);
     } catch (err) {
       setChatError(err instanceof SubmissionError ? err.key : "errors.submit");
@@ -207,6 +213,7 @@ export function ChatWidget() {
                   setLeadError(null);
                   try {
                     await submitLead(config.apiUrl, v);
+                    track({ name: "generate_lead", params: { form_type: "chat_form" } });
                     reset();
                     setView("sent");
                   } catch (err) {

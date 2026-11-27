@@ -7,6 +7,8 @@ import { COUNTRIES, type AdminRole } from "../enums.ts";
  */
 const text = (max = 300) => z.string().trim().max(max);
 const phone = z.string().trim().max(30);
+/** Google Analytics 4 measurement ID, e.g. G-AB12CD34EF (TECH-02). */
+export const GA4_ID_PATTERN = /^G-[A-Z0-9]{4,15}$/;
 const socialUrl = z.url({ protocol: /^https$/, error: "validation.url" }).max(300).or(z.literal(""));
 
 export const featureFlagsSchema = z.object({
@@ -30,7 +32,7 @@ export const siteSettingsSchema = z.object({
   /** SOC-01: shown in header/footer and on the Contact page; an empty link is hidden. */
   social: z.object({ facebook: socialUrl, instagram: socialUrl, linkedin: socialUrl }),
   defaultSeo: z.object({ title: text(70), description: text(160) }),
-  analytics: z.object({ ga4Id: text(30) }),
+  analytics: z.object({ ga4Id: z.string().trim().regex(GA4_ID_PATTERN, { error: "validation.ga4Id" }).or(z.literal("")) }),
 });
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 

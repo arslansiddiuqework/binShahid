@@ -99,6 +99,14 @@ describe("settings (T0.04, TECH-03)", () => {
     expect(JSON.stringify(res.body)).not.toMatch(/recipients|monthlyBudget|handoffMessage|aiPricingAnswers|showPricesPublic/);
   });
 
+  it("accepts only a GA4 measurement ID and exposes it publicly (TECH-02)", async () => {
+    const value = await settings.get("site-settings");
+    await sup.agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", sup.csrf).send({ ...value, analytics: { ga4Id: "UA-12345-1" } }).expect(400);
+    await sup.agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", sup.csrf).send({ ...value, analytics: { ga4Id: "G-AB12CD34EF" } }).expect(200);
+    const pub = await request(app).get("/v1/public/settings").expect(200);
+    expect(pub.body.site.analytics).toEqual({ ga4Id: "G-AB12CD34EF" });
+  });
+
   it("fills fields added after a document was saved and drops removed ones (SOC-01, CAT-02)", async () => {
     const site = (await SettingsModel.findOne({ key: "site-settings" }).lean())?.value as Record<string, unknown>;
     const flags = (await SettingsModel.findOne({ key: "feature-flags" }).lean())?.value as Record<string, unknown>;

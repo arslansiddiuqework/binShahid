@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isRouteErrorResponse, Link, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { isRouteErrorResponse, Link, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { Route } from "./+types/root";
 import i18n, { DEFAULT_LANG, DIRECTION } from "./i18n";
@@ -14,6 +14,7 @@ import { getPublicConfig } from "~/lib/config.server";
 import { getCountry } from "~/lib/country.server";
 import type { RootData } from "~/lib/root-data";
 import { PATHS } from "~/lib/site";
+import { disableAnalytics, enableAnalytics, pageView, track } from "~/lib/analytics";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -58,6 +59,27 @@ export default function App({ loaderData }: Route.ComponentProps) {
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => setShowBanner(consent === null), [consent]);
+
+  // TECH-02: GA4 loads only after "Accept all"; withdrawing consent stops it and clears its cookies.
+  const location = useLocation();
+  const ga4Id = loaderData.config.ga4Id;
+  useEffect(() => {
+    if (consent === "all" && ga4Id) enableAnalytics(ga4Id);
+    else disableAnalytics();
+  }, [consent, ga4Id]);
+  useEffect(() => {
+    if (consent === "all") pageView(location.pathname, document.title);
+  }, [consent, location.pathname]);
+
+  // WhatsApp clicks from anywhere on the site (header, footer, pages, chat).
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href^='https://wa.me/']");
+      if (a) track({ name: "contact_whatsapp", params: { location: window.location.pathname } });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   return (
     <BasketProvider country={loaderData.country}>
