@@ -20,7 +20,8 @@
     "audit": "Audit log",
     "faqs": "FAQs",
     "content": "Content",
-    "chats": "AI chats"
+    "chats": "AI chats",
+    "stories": "Success stories"
   },
   "auth": {
     "signInTitle": "Sign in to the admin panel",
@@ -211,7 +212,9 @@
     "network": "Can't reach the server. Check your connection.",
     "forbidden": "You don't have permission to do this.",
     "notFound": "Page not found",
-    "back": "Back to dashboard"
+    "back": "Back to dashboard",
+    "conflict": "That value is already used. Choose another (for example a different URL slug).",
+    "invalid": "Some fields need attention. Check the form and try again."
   },
   "validation": {
     "required": "This field is required.",
@@ -223,7 +226,11 @@
     "minOne": "Choose at least one option.",
     "url": "Enter a full URL starting with https://",
     "vaPackages": "Keep exactly one Basic, one Standard and one Premium package.",
-    "amount": "Enter an amount like 1250 or 1250.50."
+    "amount": "Enter an amount like 1250 or 1250.50.",
+    "date": "Enter a valid date.",
+    "videoUrl": "Use a YouTube or Vimeo link starting with https://",
+    "storyMedia": "Add a video link or at least one screenshot.",
+    "storyConsent": "Record the client's written consent (date and reference) before publishing."
   },
   "common": {
     "loading": "Loading"
@@ -465,5 +472,67 @@
     "assistant": "Assistant",
     "tools": "Tools used",
     "blocked": "Blocked because"
+  },
+  "stories": {
+    "title": "Success stories",
+    "intro": "Client videos and screenshots shown on the website. Publish only with the client's written consent, and blur sensitive details (account IDs, customer data) in screenshots before uploading. The website always shows that results are examples, not a guarantee.",
+    "new": "New story",
+    "edit": "Edit story",
+    "delete": "Delete",
+    "confirmDelete": "Delete this story? This can't be undone.",
+    "storyTitle": "Title",
+    "slug": "URL slug",
+    "slugHint": "Lowercase words and dashes, for example amazon-launch-uae.",
+    "clientName": "Client name",
+    "showClientName": "Show the client's name on the website",
+    "showClientNameHelp": "Leave off if the client asked to stay anonymous.",
+    "service": "Service",
+    "country": "Market",
+    "countryNone": "Not shown",
+    "summary": "Summary",
+    "summaryHint": "One or two sentences for the story card (20–400 characters). Only real results the client approved.",
+    "body": "Full story",
+    "bodyHint": "Optional plain text. Separate paragraphs with a blank line.",
+    "videoUrl": "Video link",
+    "videoHint": "YouTube or Vimeo link. Uploaded video files are not supported yet (Q-18).",
+    "screenshots": "Screenshots",
+    "screenshotsHint": "Choose images from the media library. Upload blurred versions first in Media library.",
+    "image": "Image",
+    "chooseImage": "Choose an image",
+    "alt": "Alt text",
+    "caption": "Caption (optional)",
+    "addShot": "Add screenshot",
+    "removeShot": "Remove screenshot {{n}}",
+    "noImages": "No images in the media library yet. Upload them in Media library first.",
+    "consentTitle": "Written consent",
+    "consentHint": "Required before publishing (STORY-04). Keep the signed consent in your records; enter its date and reference here.",
+    "consentConfirmed": "The client gave written consent to publish this story, video and screenshots",
+    "consentDate": "Consent date",
+    "consentRef": "Consent reference",
+    "consentRefHint": "For example the form number or email subject.",
+    "status": "Status",
+    "order": "Order",
+    "save": "Save story",
+    "cancel": "Cancel",
+    "media": "Media",
+    "hasVideo": "Video",
+    "shotCount_one": "{{count}} screenshot",
+    "shotCount_other": "{{count}} screenshots",
+    "consentOk": "Recorded",
+    "consentMissing": "Missing",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "services": {
+      "wholesale": "Wholesale supply",
+      "fba_fbn": "Amazon FBA / Noon FBN",
+      "china": "China sourcing & logistics",
+      "3pl": "3PL",
+      "va": "Virtual assistant",
+      "private_label_amazon": "Amazon private label",
+      "private_label_noon": "Noon private label & brand support"
+    },
+    "consent": "Consent"
   }
 }

@@ -13,6 +13,8 @@ export default [
   route("amazon-private-label", "routes/service.tsx", { id: "service-amazon-pl" }),
   route("noon-private-label-brand-support", "routes/service.tsx", { id: "service-noon-pl" }),
   route("contact", "routes/contact.tsx"),
+  route("success-stories", "routes/stories.tsx"),
+  route("success-stories/:slug", "routes/story.tsx"),
   route("rfq", "routes/rfq.tsx"),
   route("rfq/submit", "routes/rfq-submit.tsx"),
   route("rfq/confirmation", "routes/rfq-confirmation.tsx"),

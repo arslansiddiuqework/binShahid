@@ -5,11 +5,20 @@
 
 ## Current status
 - **Phase:** 0 complete → 1 (website launch) in progress — **scope updated 27 Nov 2026 (BinShahid Nexus, see `reviews/SCOPE-CHANGE-2026-11-27.md`)**
-- **Next task:** T1.27 Client Success Stories, then T1.13 (run evals once an `ANTHROPIC_API_KEY` is in `.env`), T1.15–T1.19, T1.21
+- **Next task:** T1.15 SEO, T1.16 analytics, T1.19 security headers/CSP (allow YouTube/Vimeo frames), T1.17, T1.18, then T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12, Q-16–Q-21 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-27 — T1.27 Client Success Stories
+- Done: shared `storyInputSchema` + `parseVideoUrl` (YouTube/Vimeo only, https, strict host match); `success-stories` model (unique slug; publishing without recorded consent is refused by zod and by a model hook); service with Redis cache cleared on every change and audit entries (`success_story`); public `GET /v1/public/success-stories`, `/:slug`, `/:slug/screenshots/:n` (image bytes streamed by the API only for published stories, so the bucket stays private); admin CRUD for content editors. Storage adapter gained `get()`.
+- Admin **Success stories** screen: title/slug, client name with "show name" switch, service, market, summary/body, video link, screenshots picked from the media library (images only) with alt + caption, written-consent block (confirmed, date, reference), status, order.
+- Website: `/success-stories` (cards, empty state) and `/success-stories/:slug` (inline video, paragraphs, screenshots); Home section shows up to 3 published stories; footer link; sitemap includes stories; results disclaimer on every view. Video is a click-to-play facade: the privacy-enhanced YouTube/Vimeo iframe loads only after the visitor presses play.
+- Seed: 2 `[PLACEHOLDER]` drafts (Q-17). Uploaded video files wait for Q-18.
+- Tests: `stories.int.test.ts` (6: consent required, media required, YouTube/Vimeo only, images from the library only, publish/hide name/serve screenshot/audit/duplicate slug 409, unpublish clears cache, role checks); `parseVideoUrl` unit tests; content lint now accepts "not a guarantee". `pnpm check` green; integration 75/75; E2E 60/60 (one RFQ-flow run failed once under parallel load and passed on rerun).
+- Browser: list at 375px, video plays inline, story page and Home section at desktop with a temporary `[TEST]` story (removed afterwards). Admin screen not opened in the browser (sign-in needs the dev password, which I can't read here).
+- Note for T1.19: the website CSP must allow `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` and `img-src` for the API origin.
 
 ### 2026-11-27 — Updated scope (BinShahid Nexus): docs re-planned; T1.22–T1.26 done
 - Scope: new PDF saved to `docs/source/`; change review in `docs/reviews/SCOPE-CHANGE-2026-11-27.md`; PRD (PAGE-09, SOC-01, STORY-01..05, CUST-03, PRC-*, OFR-*, PTS-*, REF-*, COM-*, AI-11, OUT-07/08), roadmap re-phased (T1.22–T1.27, T2.14–T2.22, T3.13–T3.15, T4.13), traceability, data model, content rules C-14..C-17, open questions Q-14 answered + Q-16..Q-21, ADR-013.

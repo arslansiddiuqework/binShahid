@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parseVideoUrl } from "./stories.ts";
 import { SUPPLY_MODELS } from "../enums.ts";
 import { generalEnquirySchema, isAllowedUpload, moqError, rfqSubmitSchema } from "./index.ts";
 
@@ -57,5 +58,20 @@ describe("schemas", () => {
     expect(isAllowedUpload({ name: "a.pdf", size: 1000, type: "application/pdf" })).toBe(true);
     expect(isAllowedUpload({ name: "a.exe", size: 1000, type: "" })).toBe(false);
     expect(isAllowedUpload({ name: "a.png", size: 11 * 1024 * 1024, type: "image/png" })).toBe(false);
+  });
+});
+
+describe("parseVideoUrl (STORY-03)", () => {
+  it("accepts YouTube and Vimeo share, watch and embed URLs", () => {
+    expect(parseVideoUrl("https://youtu.be/dQw4w9WgXcQ")).toEqual({ provider: "youtube", videoId: "dQw4w9WgXcQ" });
+    expect(parseVideoUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10")).toEqual({ provider: "youtube", videoId: "dQw4w9WgXcQ" });
+    expect(parseVideoUrl("https://www.youtube.com/shorts/dQw4w9WgXcQ")).toEqual({ provider: "youtube", videoId: "dQw4w9WgXcQ" });
+    expect(parseVideoUrl("https://vimeo.com/76979871")).toEqual({ provider: "vimeo", videoId: "76979871" });
+    expect(parseVideoUrl("https://player.vimeo.com/video/76979871")).toEqual({ provider: "vimeo", videoId: "76979871" });
+  });
+  it("rejects other hosts, http and malformed ids", () => {
+    for (const bad of ["https://evil.example/watch?v=dQw4w9WgXcQ", "http://youtu.be/dQw4w9WgXcQ", "https://youtu.be/short", "javascript:alert(1)", "https://youtube.com.evil.example/watch?v=dQw4w9WgXcQ", ""]) {
+      expect(parseVideoUrl(bad)).toBeNull();
+    }
   });
 });

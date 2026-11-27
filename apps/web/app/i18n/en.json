@@ -77,7 +77,8 @@
     "payments": "Payments are processed securely by our payment provider. We do not store your card details.",
     "ai": "Our assistant answers from approved information only. For custom quotes, our team will contact you.",
     "rates": "We show rates only once they're approved and published. Your exact price depends on your volumes and requirements, so we confirm it in a quotation.",
-    "services": "We advertise only services provided by BinShahid Nexus or authorised partners. Scope is confirmed in your quotation."
+    "services": "We advertise only services provided by BinShahid Nexus or authorised partners. Scope is confirmed in your quotation.",
+    "stories": "These are examples of past clients' results, shared with their written consent. They are not a guarantee of future sales or outcomes."
   },
   "validation": {
     "required": "This field is required.",
@@ -1064,5 +1065,41 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "linkedin": "LinkedIn"
+  },
+  "stories": {
+    "navLabel": "Success Stories",
+    "metaTitle": "Client success stories | BinShahid Nexus",
+    "metaDescription": "Videos and screenshots from BinShahid Nexus clients in the UAE and KSA, shared with their written consent.",
+    "storyMetaTitle": "{{title}} | Success Stories | BinShahid Nexus",
+    "eyebrow": "Client success stories",
+    "title": "Results from our clients",
+    "intro": "Videos and screenshots from businesses we've worked with in the UAE and KSA, published with each client's written consent.",
+    "homeTitle": "Client success stories",
+    "homeBody": "See how we've supported businesses in the UAE and KSA.",
+    "viewAll": "View all stories",
+    "emptyTitle": "Stories coming soon",
+    "emptyBody": "We're preparing client stories with their consent. In the meantime, contact us to talk about your requirement.",
+    "read": "Read story",
+    "readAria": "Read story: {{title}}",
+    "client": "Client: {{name}}",
+    "screenshotsTitle": "Screenshots",
+    "screenshotCount_one": "{{count}} screenshot",
+    "screenshotCount_other": "{{count}} screenshots",
+    "play": "Play video: {{title}}",
+    "videoTitle": "Video: {{title}}",
+    "provider": {
+      "youtube": "YouTube",
+      "vimeo": "Vimeo"
+    },
+    "back": "Back to all stories",
+    "services": {
+      "wholesale": "Wholesale supply",
+      "fba_fbn": "Amazon FBA / Noon FBN",
+      "china": "China sourcing & logistics",
+      "3pl": "3PL",
+      "va": "Virtual assistant",
+      "private_label_amazon": "Amazon private label",
+      "private_label_noon": "Noon private label & brand support"
+    }
   }
 }

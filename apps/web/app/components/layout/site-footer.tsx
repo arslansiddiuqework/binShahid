@@ -49,6 +49,11 @@ export function SiteFooter({ onCookieSettings }: { onCookieSettings: () => void 
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to={PATHS.stories} className={linkCls}>
+                  {t("stories.navLabel")}
+                </Link>
+              </li>
             </ul>
           </div>
           <div>

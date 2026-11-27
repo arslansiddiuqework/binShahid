@@ -26,6 +26,7 @@ const PAGES = [
   "/amazon-private-label",
   "/noon-private-label-brand-support",
   "/contact",
+  "/success-stories",
   "/legal/privacy",
 ];
 
@@ -61,6 +62,14 @@ test("3PL shows Coming Soon without a form (PAGE-09)", async ({ page }) => {
   await page.goto("/3pl");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("coming soon");
   await expect(page.locator("main form")).toHaveCount(0);
+});
+
+test("success stories page shows the results disclaimer and is linked from the footer (STORY-01, STORY-05)", async ({ page }) => {
+  await page.goto("/success-stories");
+  await expect(page.getByText("They are not a guarantee of future sales or outcomes.").first()).toBeVisible();
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Success Stories" }).click();
+  await expect(page).toHaveURL(/\/success-stories$/);
 });
 
 test("unknown pages return 404", async ({ page }) => {

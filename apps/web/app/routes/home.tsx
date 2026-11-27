@@ -10,10 +10,16 @@ import { CtaBand, Eyebrow, Section, SectionHeading } from "~/components/sections
 import { Button } from "~/components/ui/button";
 import { SERVICES, WHOLESALE_ICON } from "~/content/services";
 import { useRootData } from "~/lib/root-data";
+import { storiesApi } from "~/lib/api.server";
+import { StoriesDisclaimer, StoryCard } from "~/components/sections/stories";
 import { pageMeta, rootSiteUrl } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { whatsappHref } from "~/lib/whatsapp";
 import { cn } from "~/lib/cn";
+
+export async function loader() {
+  return { stories: (await storiesApi.list()).slice(0, 3) };
+}
 
 export function meta({ matches }: Route.MetaArgs) {
   return pageMeta({
@@ -27,7 +33,7 @@ export function meta({ matches }: Route.MetaArgs) {
 const MODEL_ICONS = { wholesale: Boxes, amazon_fba: PackageCheck, noon_fbn: Store } as const;
 const WHY_ICONS = [MapPinned, BadgeCheck, Handshake, MessageCircle];
 
-export default function Home() {
+export default function Home({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
   const { config, country } = useRootData();
   const facts = t("home.facts", { returnObjects: true }) as { value: string; label: string }[];
@@ -205,6 +211,24 @@ export default function Home() {
           </div>
         </div>
       </Section>
+
+      {/* Client success stories (STORY-01): only when at least one is published */}
+      {loaderData.stories.length > 0 && (
+        <Section tone="white">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow={t("stories.eyebrow")} title={t("stories.homeTitle")} body={t("stories.homeBody")} />
+            <Link to={PATHS.stories} className="inline-flex items-center gap-1 text-sm font-semibold text-saffron-700 hover:underline">
+              {t("stories.viewAll")} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {loaderData.stories.map((s) => (
+              <StoryCard key={s.slug} story={s} />
+            ))}
+          </div>
+          <StoriesDisclaimer className="mt-8" />
+        </Section>
+      )}
 
       <CtaBand />
     </>

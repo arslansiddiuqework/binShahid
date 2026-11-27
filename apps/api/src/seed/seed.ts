@@ -14,6 +14,7 @@ import { SEED_FAQS } from "./faqs.seed.ts";
 import { PageModel, ServiceContentModel } from "../modules/content/content.models.ts";
 import { SEED_PAGES, SEED_SERVICES } from "./content.seed.ts";
 import type { PageKey, ServiceKey } from "@binshahid/shared/schemas";
+import { StoryModel } from "../modules/stories/story.model.ts";
 
 /**
  * Local/staging seed (T0.09). Writes settings defaults and [PLACEHOLDER] company details.
@@ -65,6 +66,16 @@ async function main() {
     console.log(`FAQs: ${SEED_FAQS.length} starter FAQs added (review them in the admin)`);
   } else {
     console.log("FAQs already present — left unchanged");
+  }
+
+  // Success stories (T1.27): [PLACEHOLDER] drafts only — real stories need the client's written consent (Q-17).
+  await StoryModel.init();
+  if ((await StoryModel.estimatedDocumentCount()) === 0) {
+    await StoryModel.insertMany([
+      { title: "[PLACEHOLDER] Wholesale supply for a UAE retailer", slug: "placeholder-uae-retailer", clientName: "[PLACEHOLDER] Client name", showClientName: false, country: "AE", service: "wholesale", summary: "[PLACEHOLDER] Short summary of the client's situation and what we supplied. Add a video or screenshots and record written consent before publishing.", status: "draft", order: 1 },
+      { title: "[PLACEHOLDER] Amazon FBA preparation for a KSA seller", slug: "placeholder-ksa-fba-seller", clientName: "[PLACEHOLDER] Client name", showClientName: false, country: "SA", service: "fba_fbn", summary: "[PLACEHOLDER] Short summary of the preparation work. Results shown must come from the client and be shared with their written consent.", status: "draft", order: 2 },
+    ]);
+    console.log("Success stories: 2 [PLACEHOLDER] drafts added");
   }
 
   // CMS content: inserted only where missing, never overwriting edits.

@@ -1,5 +1,5 @@
 import type { Country, Marketplace } from "@binshahid/shared/enums";
-import type { FaqCategory, PublicCategory, PublicFaq, PublicProduct } from "@binshahid/shared/schemas";
+import type { FaqCategory, PublicCategory, PublicFaq, PublicProduct, PublicStory } from "@binshahid/shared/schemas";
 
 /**
  * Server-side calls from the website to the API (loaders only). Uses the internal URL in Docker
@@ -69,6 +69,22 @@ export async function publicSettings(): Promise<PublicSettings | null> {
 }
 
 /** Published FAQs for a category (T1.04). Empty list if the API is unavailable. */
+/** Published client success stories (STORY-01); an empty list if the API is down. */
+export const storiesApi = {
+  async list(): Promise<PublicStory[]> {
+    try {
+      const { body } = await apiGet<{ items: PublicStory[] }>("/success-stories", { timeoutMs: 3000 });
+      return body.items ?? [];
+    } catch {
+      return [];
+    }
+  },
+  async get(slug: string): Promise<PublicStory | null> {
+    const { status, body } = await apiGet<PublicStory>(`/success-stories/${encodeURIComponent(slug)}`);
+    return status === 200 ? body : null;
+  },
+};
+
 export async function faqsFor(category: FaqCategory, country?: Country | null): Promise<PublicFaq[]> {
   try {
     const qs = new URLSearchParams({ category, ...(country ? { country } : {}) });

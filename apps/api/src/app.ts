@@ -15,6 +15,8 @@ import { noCache, type Cache } from "./lib/cache.ts";
 import { adminsRoutes } from "./modules/admins/admins.routes.ts";
 import { auditRoutes } from "./modules/audit/audit.routes.ts";
 import { createFaqsService } from "./modules/faqs/faqs.service.ts";
+import { createStoriesService } from "./modules/stories/stories.service.ts";
+import { storiesAdminRoutes, storiesPublicRoutes } from "./modules/stories/stories.routes.ts";
 import { createContentService } from "./modules/content/content.service.ts";
 import { createChatService, memoryBudgetCounter, redisBudgetCounter, type BudgetCounter } from "./modules/chat/chat.service.ts";
 import { chatAdminRoutes, chatPublicRoutes } from "./modules/chat/chat.routes.ts";
@@ -72,6 +74,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   const shared = { storage: adapters.storage, notifier, settings: settingsService, catalogue, fallbackRecipients: env.NOTIFY_EMAILS };
   const enquiries = createServiceRequestsService(shared);
   const faqs = createFaqsService(cache);
+  const stories = createStoriesService(cache, adapters.storage);
   const content = createContentService(cache);
   const rfqs = createRfqsService(shared);
   const leads = createLeadsService({ notifier, settings: settingsService, crm: adapters.crm, fallbackRecipients: env.NOTIFY_EMAILS });
@@ -125,6 +128,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   admin.use(catalogueAdminRoutes(catalogue));
   admin.use(auditRoutes());
   admin.use(faqsAdminRoutes(faqs));
+  admin.use(storiesAdminRoutes(stories));
   admin.use(contentAdminRoutes(content));
   admin.use(chatAdminRoutes(chat));
   v1.use("/admin", admin);
@@ -134,6 +138,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   pub.use(settingsPublicRoutes(settingsService));
   pub.use(catalogueRoutes(catalogue));
   pub.use(faqsPublicRoutes(faqs));
+  pub.use(storiesPublicRoutes(stories));
   pub.use(contentPublicRoutes(content));
   pub.use(chatPublicRoutes(chat, { limiter: rateLimiter("chat", redis), turnstileSecret: env.TURNSTILE_SECRET_KEY }));
   pub.use(

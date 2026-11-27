@@ -71,6 +71,8 @@ export function errorKey(err: unknown): string {
   if (err instanceof ApiError) {
     if (err.code === "network") return "errors.network";
     if (err.status === 403) return "errors.forbidden";
+    if (err.status === 409) return "errors.conflict";
+    if (err.status === 400) return "errors.invalid";
   }
   return "errors.generic";
 }

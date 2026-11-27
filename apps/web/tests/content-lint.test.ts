@@ -18,7 +18,7 @@ const uiStrings = strings(en);
 const seedStrings: { path: string; text: string }[] = [];
 
 // "guarantee" may appear only in sentences that say we do NOT guarantee (C-08).
-const ALLOWED_GUARANTEE = /\b(do not|don't|cannot|can't|never|no) guarantee/i;
+const ALLOWED_GUARANTEE = /\b(do not|don't|cannot|can't|never|no|not a) guarantee/i;
 
 describe("content rules (T0.08, docs/07-CONTENT-RULES.md)", () => {
   it('never uses "GCC" (C-01)', () => {

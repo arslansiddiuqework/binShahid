@@ -12,9 +12,9 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 1 | Responsive desktop/tablet/mobile | PAGE-04 | P1 | T1.03, T1.18 | ☑ |
 | 1 | English launch, Arabic later | PAGE-05 | P1 / P4 | T0.06, T4.11 | ◐ |
 | 1 | Main navigation (11 items) | PAGE-06 | P1 | T1.03 | ☑ |
-| 1 | Client Success Stories: videos + screenshots, playable, admin add/edit/publish/unpublish | STORY-01, STORY-02 | P1 | T1.27 | ☐ |
-| 1 | Videos embedded (YouTube/Vimeo) or uploaded; written consent; blur sensitive details | STORY-03, STORY-04 | P1 | T1.27, Q-18 | ☐ |
-| 1 | Results are examples, not a guarantee | STORY-05 | P1 | T1.27 | ☐ |
+| 1 | Client Success Stories: videos + screenshots, playable, admin add/edit/publish/unpublish | STORY-01, STORY-02 | P1 | T1.27 | ☑ |
+| 1 | Videos embedded (YouTube/Vimeo) or uploaded; written consent; blur sensitive details | STORY-03, STORY-04 | P1 | T1.27, Q-18 | ◐ |
+| 1 | Results are examples, not a guarantee | STORY-05 | P1 | T1.27 | ☑ |
 | 1 | Social links (Facebook, Instagram, LinkedIn) header/footer/contact, admin-managed | SOC-01 | P1 | T1.26 | ☑ |
 | Cover | Brand BinShahid Nexus, binshahidnexus.com | — | P1 | T1.22 | ☑ |
 | 2 | UAE & KSA only; no "GCC" label | CTRY-01 | P1 | T0.08, T1.17 | ☑ |

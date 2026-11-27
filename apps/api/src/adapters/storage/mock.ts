@@ -12,6 +12,10 @@ export function createMockStorageProvider(): StorageProvider & { objects: Map<st
     async getSignedUrl(key) {
       return `mock://storage/${encodeURIComponent(key)}`;
     },
+    async get(key) {
+      const o = objects.get(key);
+      return o ? { body: o.body, contentType: o.contentType } : null;
+    },
     async delete(key) {
       objects.delete(key);
     },

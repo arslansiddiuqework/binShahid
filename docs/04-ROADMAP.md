@@ -52,7 +52,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [x] **T1.24** 3PL page "Coming Soon": notice, planned services, Contact/WhatsApp CTAs; no 3PL form or rates. *(PAGE-09)* 🛑 Q-20
 - [x] **T1.25** Virtual Assistant packages exactly Basic / Standard / Premium (inclusions, monthly price, conditions) + custom quote CTA; admin editor. *(VA-02, VA-03)* 🛑 Q-03
 - [x] **T1.26** Social media links (Facebook, Instagram, LinkedIn) in site settings → header/footer and Contact page. *(SOC-01)* 🛑 Q-17
-- [ ] **T1.27** Client Success Stories: `success-stories` model (video embed, screenshots, consent, hide client name, published), admin screen, Home section + `/success-stories` page, disclaimer. *(STORY-01..05)* 🛑 Q-17/Q-18
+- [x] **T1.27** Client Success Stories: `success-stories` model (video embed, screenshots, consent, hide client name, published), admin screen, Home section + `/success-stories` page, disclaimer. *(STORY-01..05)* 🛑 Q-17/Q-18
 - [ ] **T1.21** Phase 1 review (`/phase-review 1`) + staging deploy for client review.
 
 ## Phase 2 — Wholesale, quotations & 3PL (PDF §14 Phase 2)

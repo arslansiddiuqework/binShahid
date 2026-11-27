@@ -39,7 +39,7 @@ Stored in a `settings` collection, one document per `key`, cached in Redis and c
 | `services` | name, slug, summary, description, processSteps[], disclaimers[], formType (`fba_fbn` \| `china` \| `3pl` \| `va` \| `private_label_amazon` \| `private_label_noon` \| `general`), packages[] (for VA: exactly `basic` \| `standard` \| `premium` — tier, name, inclusions[], monthlyPrice?, conditions; VA-02) , published |
 | `faqs` | question, answer (approved text), category (service enum + `general`, `wholesale`, `moq`), countries[] (AE/SA/both), status `draft`\|`published`, lastReviewedAt, reviewedBy |
 | `media` | file, alt (required) |
-| `success-stories` (STORY-01..05) | title, clientName, showClientName (bool), country?, service, summary, video {provider `youtube`\|`vimeo`, videoId}?, screenshots[] {media, alt, caption}, consent {confirmed, date, reference}, order, published (cannot be true unless consent.confirmed) |
+| `success-stories` (STORY-01..05) | title, slug (unique), clientName, showClientName (bool), country?, service (`wholesale` + service form types except general), summary, body, video {provider `youtube`\|`vimeo`, videoId}?, screenshots[] {media (image), alt, caption}, consent {confirmed, date, reference}, status `draft`\|`published` (published only with consent confirmed + date + reference — enforced in zod **and** the model), order, updatedBy. Screenshots are served by the API only for published stories (`/v1/public/success-stories/:slug/screenshots/:n`); the bucket stays private |
 
 ## Catalogue & RFQ
 

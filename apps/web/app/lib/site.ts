@@ -14,6 +14,7 @@ export const PATHS = {
   amazonPl: "/amazon-private-label",
   noonPl: "/noon-private-label-brand-support",
   contact: "/contact",
+  stories: "/success-stories",
   rfq: "/rfq",
   rfqSubmit: "/rfq/submit",
   rfqConfirmation: "/rfq/confirmation",
