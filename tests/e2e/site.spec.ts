@@ -41,6 +41,8 @@ test("main navigation has exactly the 11 PAGE-06 labels", async ({ page }, info)
     const nav = page.getByRole("navigation", { name: "Main navigation" }).first();
     await expect(nav.getByRole("link")).toHaveText(NAV);
   } else {
+    // The menu needs React to have hydrated; under a parallel dev-server run that can take a moment.
+    await page.waitForLoadState("networkidle");
     await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("dialog").getByRole("navigation").getByRole("link")).toHaveText(NAV);
   }

@@ -96,8 +96,8 @@
     "formErrors": "Please check the highlighted fields."
   },
   "home": {
-    "metaTitle": "BinShahid Nexus — Wholesale, Amazon FBA, Noon FBN and sourcing for the UAE and KSA",
-    "metaDescription": "B2B trading partner for the UAE and KSA: wholesale supply, Amazon FBA and Noon FBN preparation, China sourcing and logistics, 3PL, virtual assistant and private label support.",
+    "metaTitle": "BinShahid Nexus — B2B wholesale, FBA, FBN and sourcing, UAE & KSA",
+    "metaDescription": "B2B partner for the UAE and KSA: wholesale supply, Amazon FBA and Noon FBN preparation, China sourcing, virtual assistant and private label support.",
     "heroEyebrow": "B2B trading for the UAE and KSA",
     "heroTitle": "Wholesale supply, marketplace fulfilment and sourcing — with one trading partner",
     "heroBody": "Browse our wholesale catalogue for your market, request quotations in AED or SAR, and get support for Amazon FBA, Noon FBN, China sourcing, 3PL and marketplace operations.",
@@ -470,7 +470,7 @@
     },
     "va": {
       "metaTitle": "Virtual assistant for Amazon and Noon sellers | BinShahid Nexus",
-      "metaDescription": "Virtual assistant support for Amazon and Noon: account support, listing creation and optimisation, SEO content, catalogue management, store operations and customer support.",
+      "metaDescription": "Virtual assistant support for Amazon and Noon sellers: listings, SEO content, catalogue management, store operations and customer support.",
       "cardTitle": "Virtual Assistant",
       "cardBody": "Amazon and Noon account, listing and store operations support.",
       "eyebrow": "Virtual assistant",
@@ -536,7 +536,7 @@
     },
     "amazonPl": {
       "metaTitle": "Amazon private label support | BinShahid Nexus",
-      "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging coordination and launch preparation as agreed.",
+      "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging and launch preparation.",
       "cardTitle": "Amazon Private Label",
       "cardBody": "From product research to launch preparation, as agreed.",
       "eyebrow": "Amazon private label",
@@ -593,7 +593,7 @@
     },
     "noonPl": {
       "metaTitle": "Noon private label and brand support | BinShahid Nexus",
-      "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging and label coordination, and guidance on Noon brand requirements.",
+      "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging, labels and brand guidance.",
       "cardTitle": "Noon Private Label & Brand Support",
       "cardBody": "Listing, brand presentation and packaging support for Noon.",
       "eyebrow": "Noon private label & brand support",
@@ -853,7 +853,7 @@
   },
   "catalogue": {
     "metaTitle": "Wholesale products catalogue | BinShahid Nexus",
-    "metaDescription": "Browse wholesale products available in the UAE or KSA with minimum order quantities and indicative tier pricing. Add products to your RFQ basket.",
+    "metaDescription": "Browse wholesale products available in the UAE or KSA with minimum order quantities, then add them to your RFQ basket for a quotation.",
     "eyebrow": "Wholesale products",
     "title": "Wholesale catalogue",
     "intro": "Browse products available in your market, check minimum order quantities and add them to your RFQ basket.",

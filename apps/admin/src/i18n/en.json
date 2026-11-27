@@ -420,8 +420,8 @@
       "packageTitle": "Name shown on the site"
     },
     "hints": {
-      "metaTitle": "Shown in search results and browser tabs (up to 90 characters).",
-      "metaDescription": "Shown under the title in search results (20–200 characters).",
+      "metaTitle": "Shown in search results and browser tabs (up to 70 characters).",
+      "metaDescription": "Shown under the title in search results (50–160 characters).",
       "onePerLine": "One per line.",
       "draft": "Keep on until the legal adviser approves the text.",
       "packages": "Exactly three packages. Leave a price empty to show \"Price in quotation\". Prices are indicative and confirmed in the quotation."

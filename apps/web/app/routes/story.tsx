@@ -6,7 +6,7 @@ import i18n from "~/i18n";
 import { CtaBand, PageHero, Section } from "~/components/sections/sections";
 import { StoriesDisclaimer, StoryMeta, StoryScreenshots, StoryVideoPlayer } from "~/components/sections/stories";
 import { storiesApi } from "~/lib/api.server";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -18,7 +18,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 export function meta({ loaderData, matches }: Route.MetaArgs) {
   if (!loaderData) return [{ title: i18n.t("notFound.metaTitle") }];
   const { story } = loaderData;
-  return pageMeta({ title: i18n.t("stories.storyMetaTitle", { title: story.title }), description: story.summary.slice(0, 200), path: `${PATHS.stories}/${story.slug}`, siteUrl: rootSiteUrl(matches) });
+  return pageMeta({ title: i18n.t("stories.storyMetaTitle", { title: story.title }), description: story.summary.slice(0, 200), path: `${PATHS.stories}/${story.slug}`, site: rootSite(matches), image: "stories", breadcrumbs: [{ name: i18n.t("stories.navLabel"), path: PATHS.stories }, { name: story.title }] });
 }
 
 /** One success story: inline video, screenshots and the results disclaimer (STORY-01, STORY-05). */

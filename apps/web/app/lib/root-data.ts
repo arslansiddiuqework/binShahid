@@ -13,6 +13,7 @@ const FALLBACK: RootData = {
   cookieConsent: null,
   config: {
     siteUrl: "",
+    indexable: false,
     whatsappNumber: "",
     contactEmail: "",
     contactPhone: "",

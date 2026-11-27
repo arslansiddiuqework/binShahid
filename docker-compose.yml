@@ -118,6 +118,7 @@ services:
       # Server-side loaders call the API on the internal network; browsers use the published port.
       API_INTERNAL_URL: http://api:4000
       PUBLIC_API_URL: http://localhost:${API_HOST_PORT:-4000}
+      SITE_INDEXABLE: "false"
     depends_on:
       deps: { condition: service_completed_successfully }
 

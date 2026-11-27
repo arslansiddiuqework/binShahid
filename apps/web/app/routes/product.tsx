@@ -15,7 +15,7 @@ import { useBasket } from "~/lib/basket";
 import { catalogueApi } from "~/lib/api.server";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -33,9 +33,11 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
   const product = loaderData.product;
   return pageMeta({
     title: `${loaderData.name} | BinShahid Nexus`,
-    description: i18n.t("catalogue.metaDescription"),
+    description: product ? clip(`${product.name}. ${product.description}`, 160) : i18n.t("catalogue.metaDescription"),
     path: `${PATHS.wholesale}/${loaderData.slug}`,
-    siteUrl: rootSiteUrl(matches),
+    site: rootSite(matches),
+    image: "wholesale",
+    breadcrumbs: [{ name: i18n.t("nav.wholesale"), path: PATHS.wholesale }, { name: loaderData.name }],
     jsonLd: product
       ? [{ "@context": "https://schema.org", "@type": "Product", name: product.name, sku: product.sku, category: product.category.name, description: product.description }]
       : [],
@@ -245,4 +247,11 @@ function Spec({ label, value }: { label: string; value: React.ReactNode }) {
       <dd className="mt-0.5 text-sm font-semibold text-ink-900">{value}</dd>
     </div>
   );
+}
+
+/** Trim to a meta-description length at a word boundary. */
+function clip(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 80 ? cut.lastIndexOf(" ") : cut.length)}…`;
 }

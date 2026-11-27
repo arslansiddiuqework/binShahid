@@ -11,6 +11,8 @@ export interface FeatureFlags {
 
 export interface PublicConfig {
   siteUrl: string;
+  /** SITE_INDEXABLE=true only on the live site; otherwise robots.txt blocks crawlers and pages get noindex. */
+  indexable: boolean;
   /** Browser-facing API base URL (forms post here). */
   apiUrl: string;
   /** Digits only, e.g. 9715XXXXXXXX. Empty until Q-05 is answered. */

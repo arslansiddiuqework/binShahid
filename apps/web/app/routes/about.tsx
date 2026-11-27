@@ -8,7 +8,7 @@ import { CtaBand, Eyebrow, PageHero, Section, SectionHeading } from "~/component
 import { RichText } from "~/components/sections/rich-text";
 import { cmsContent } from "~/lib/api.server";
 import type { AboutContent } from "@binshahid/shared/schemas";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 
 export async function loader() {
@@ -16,7 +16,7 @@ export async function loader() {
 }
 
 export function meta({ matches }: Route.MetaArgs) {
-  return pageMeta({ title: i18n.t("about.metaTitle"), description: i18n.t("about.metaDescription"), path: PATHS.about, siteUrl: rootSiteUrl(matches) });
+  return pageMeta({ title: i18n.t("about.metaTitle"), description: i18n.t("about.metaDescription"), path: PATHS.about, site: rootSite(matches), image: "about", breadcrumbs: [{ name: i18n.t("nav.about") }] });
 }
 
 const VALUE_ICONS = [Eye, Target, ShieldCheck];

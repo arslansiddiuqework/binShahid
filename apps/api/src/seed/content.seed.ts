@@ -168,7 +168,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
     "title": "Marketplace support for your Amazon and Noon stores",
     "intro": "Hand day-to-day marketplace work to our team — from listings and content to catalogue updates and customer messages.",
     "metaTitle": "Virtual assistant for Amazon and Noon sellers | BinShahid Nexus",
-    "metaDescription": "Virtual assistant support for Amazon and Noon: account support, listing creation and optimisation, SEO content, catalogue management, store operations and customer support.",
+    "metaDescription": "Virtual assistant support for Amazon and Noon sellers: listings, SEO content, catalogue management, store operations and customer support.",
     "highlightsTitle": "What our VAs handle",
     "highlights": [],
     "processTitle": "How we get started",
@@ -221,7 +221,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
     "title": "Build your own brand on Amazon",
     "intro": "We support private label projects from research to launch preparation. The scope is agreed with you and confirmed in your quotation.",
     "metaTitle": "Amazon private label support | BinShahid Nexus",
-    "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging coordination and launch preparation as agreed.",
+    "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging and launch preparation.",
     "highlightsTitle": "How we support your project",
     "highlights": [
       {
@@ -273,7 +273,7 @@ export const SEED_SERVICES: Record<ServiceKey, ServiceContent> = {
     "title": "Present your brand on Noon with confidence",
     "intro": "Get help preparing your brand and listings for Noon, from catalogue content to packaging and label coordination.",
     "metaTitle": "Noon private label and brand support | BinShahid Nexus",
-    "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging and label coordination, and guidance on Noon brand requirements.",
+    "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging, labels and brand guidance.",
     "highlightsTitle": "How we support your brand",
     "highlights": [
       {

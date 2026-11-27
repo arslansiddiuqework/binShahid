@@ -12,7 +12,7 @@ import { SERVICES, WHOLESALE_ICON } from "~/content/services";
 import { useRootData } from "~/lib/root-data";
 import { storiesApi } from "~/lib/api.server";
 import { StoriesDisclaimer, StoryCard } from "~/components/sections/stories";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { whatsappHref } from "~/lib/whatsapp";
 import { cn } from "~/lib/cn";
@@ -26,7 +26,7 @@ export function meta({ matches }: Route.MetaArgs) {
     title: i18n.t("home.metaTitle"),
     description: i18n.t("home.metaDescription"),
     path: "/",
-    siteUrl: rootSiteUrl(matches),
+    site: rootSite(matches),
   });
 }
 

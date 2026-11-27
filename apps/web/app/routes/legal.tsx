@@ -7,7 +7,7 @@ import { Badge } from "~/components/ui/badge";
 import { RichText } from "~/components/sections/rich-text";
 import { cmsContent } from "~/lib/api.server";
 import type { LegalContent } from "@binshahid/shared/schemas";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { LEGAL_PAGES, PATHS, type LegalPage } from "~/lib/site";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -18,7 +18,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
   if (!loaderData) return [{ title: i18n.t("notFound.metaTitle") }];
-  return pageMeta({ title: `${loaderData.content?.title ?? i18n.t(`legal.pages.${loaderData.page}.title`)} | BinShahid Nexus`, path: `${PATHS.legal}/${loaderData.page}`, siteUrl: rootSiteUrl(matches) });
+  return pageMeta({ title: `${loaderData.content?.title ?? i18n.t(`legal.pages.${loaderData.page}.title`)} | BinShahid Nexus`, path: `${PATHS.legal}/${loaderData.page}`, site: rootSite(matches), breadcrumbs: [{ name: loaderData.content?.title ?? i18n.t(`legal.pages.${loaderData.page}.title`) }] });
 }
 
 /** Legal pages (PAGE-07) — drafts until the client's adviser supplies the text. */

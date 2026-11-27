@@ -23,7 +23,7 @@ import type { ServiceContent } from "@binshahid/shared/schemas";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
 import { useRootData } from "~/lib/root-data";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { whatsappHref } from "~/lib/whatsapp";
 import { PATHS } from "~/lib/site";
 
@@ -47,7 +47,9 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
     title: soon ? i18n.t("services.threePl.comingSoon.metaTitle") : (loaderData.content?.metaTitle ?? i18n.t(`services.${loaderData.key}.metaTitle`)),
     description: soon ? i18n.t("services.threePl.comingSoon.metaDescription") : (loaderData.content?.metaDescription ?? i18n.t(`services.${loaderData.key}.metaDescription`)),
     path: loaderData.path,
-    siteUrl: rootSiteUrl(matches),
+    site: rootSite(matches),
+    image: loaderData.key,
+    breadcrumbs: [{ name: i18n.t(`nav.${loaderData.key}`) }],
     jsonLd: [
       {
         "@context": "https://schema.org",

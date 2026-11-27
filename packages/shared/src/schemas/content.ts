@@ -30,8 +30,8 @@ export type VaPackage = z.infer<typeof vaPackageSchema>;
 export const serviceContentSchema = z.object({
   title: text(5, 160),
   intro: text(10, 1000),
-  metaTitle: text(5, 90),
-  metaDescription: text(20, 200),
+  metaTitle: text(5, 70),
+  metaDescription: text(50, 160),
   highlightsTitle: text(2, 120),
   highlights: z.array(item).max(10),
   processTitle: text(2, 120),

@@ -12,7 +12,7 @@ import { Input } from "~/components/ui/field";
 import { catalogueApi } from "~/lib/api.server";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -30,7 +30,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export function meta({ matches }: Route.MetaArgs) {
-  return pageMeta({ title: i18n.t("catalogue.metaTitle"), description: i18n.t("catalogue.metaDescription"), path: PATHS.wholesale, siteUrl: rootSiteUrl(matches) });
+  return pageMeta({ title: i18n.t("catalogue.metaTitle"), description: i18n.t("catalogue.metaDescription"), path: PATHS.wholesale, site: rootSite(matches), image: "wholesale", breadcrumbs: [{ name: i18n.t("nav.wholesale") }] });
 }
 
 export default function Catalogue({ loaderData }: Route.ComponentProps) {

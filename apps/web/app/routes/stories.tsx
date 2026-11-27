@@ -7,7 +7,7 @@ import { CtaBand, PageHero, Section } from "~/components/sections/sections";
 import { StoriesDisclaimer, StoryCard } from "~/components/sections/stories";
 import { Button } from "~/components/ui/button";
 import { storiesApi } from "~/lib/api.server";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 
 export async function loader() {
@@ -15,7 +15,7 @@ export async function loader() {
 }
 
 export function meta({ matches }: Route.MetaArgs) {
-  return pageMeta({ title: i18n.t("stories.metaTitle"), description: i18n.t("stories.metaDescription"), path: PATHS.stories, siteUrl: rootSiteUrl(matches) });
+  return pageMeta({ title: i18n.t("stories.metaTitle"), description: i18n.t("stories.metaDescription"), path: PATHS.stories, site: rootSite(matches), image: "stories", breadcrumbs: [{ name: i18n.t("stories.navLabel") }] });
 }
 
 /** Client Success Stories (STORY-01, STORY-05): published stories only, with the results disclaimer. */

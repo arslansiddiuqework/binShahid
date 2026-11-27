@@ -9,13 +9,13 @@ import { Flag } from "~/components/layout/country-selector";
 import { PageHero, Section } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { useRootData } from "~/lib/root-data";
-import { pageMeta, rootSiteUrl } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { whatsappHref } from "~/lib/whatsapp";
 import { SocialLinks } from "~/components/layout/social-links";
 
 export function meta({ matches }: Route.MetaArgs) {
-  return pageMeta({ title: i18n.t("contact.metaTitle"), description: i18n.t("contact.metaDescription"), path: PATHS.contact, siteUrl: rootSiteUrl(matches) });
+  return pageMeta({ title: i18n.t("contact.metaTitle"), description: i18n.t("contact.metaDescription"), path: PATHS.contact, site: rootSite(matches), image: "contact", breadcrumbs: [{ name: i18n.t("nav.contact") }] });
 }
 
 export default function Contact() {

@@ -24,7 +24,8 @@
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose stop",
     "docker:logs": "docker compose logs -f api worker",
-    "ai:eval": "pnpm --filter @binshahid/api ai:eval"
+    "ai:eval": "pnpm --filter @binshahid/api ai:eval",
+    "og:generate": "node scripts/generate-og-images.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

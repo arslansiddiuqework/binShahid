@@ -99,7 +99,7 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 12 | Email and/or WhatsApp notifications | ADM-04 | P1 / P4 | T1.14, T4.06 | ◐ |
 | 13 | Secure admin & customer login, RBAC | SEC-01, SEC-02 | P1 / P2 | T0.05, T2.14, T2.17 | ☐ |
 | 13 | SSL, backups, privacy | SEC-03–05 | P1 | T1.19, T5.03 | ☐ |
-| 13 | SEO, analytics, CMS | TECH-01–03 | P1 | T1.01 ✅, T1.15, T1.16, T0.04 | ◐ |
+| 13 | SEO, analytics, CMS | TECH-01–03 | P1 | T1.01 ✅, T1.15 ✅, T1.16, T0.04 | ◐ |
 | 13 | Basic reports (incl. referral partners, commissions) | RPT-01 | P3 / P4 | T3.15, T4.08 | ☐ |
 | 13 | Integrations scoped with fees & APIs | INT-01 | all | T0.07 | ☐ |
 | 14 | Four development phases | — | — | 04-ROADMAP.md | ☐ |

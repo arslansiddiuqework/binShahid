@@ -6,6 +6,7 @@ export async function getPublicConfig(): Promise<PublicConfig> {
   const s = await publicSettings();
   return {
     siteUrl: (process.env.WEB_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+    indexable: process.env.SITE_INDEXABLE === "true",
     apiUrl: (process.env.PUBLIC_API_URL || process.env.API_URL || "http://localhost:4000").replace(/\/$/, ""),
     whatsappNumber: (s?.site.whatsappNumber || process.env.WHATSAPP_NUMBER || "").replace(/\D/g, ""),
     contactEmail: s?.site.contactEmail || process.env.CONTACT_EMAIL || "[PLACEHOLDER] sales@binshahidnexus.com",

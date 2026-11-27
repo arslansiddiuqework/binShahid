@@ -41,7 +41,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [x] **T1.12** AI chatbot v1: widget + `POST /v1/public/chat` + tools `search_faqs`, `create_lead`, `handoff_to_human`; FAQ-only answers; transcripts in `chat-sessions`; rate limits & budget. *(AI-01, AI-06, AI-07, AI-08, AI-09, AI-10)*
 - [ ] **T1.13** AI eval suite v1 (`tests/ai-evals`) — must-refuse & must-handoff cases pass 100%. *(AI-06)*
 - [x] **T1.14** Email notifications: new enquiry, new lead → recipients from `notification-settings`. *(ADM-03, ADM-04)* 🛑 Q-05
-- [ ] **T1.15** SEO: metadata per page, sitemap, robots, schema.org, OG images, clean slugs. *(TECH-01)*
+- [x] **T1.15** SEO: metadata per page, sitemap, robots, schema.org, OG images, clean slugs. *(TECH-01)*
 - [ ] **T1.16** Analytics + consent-aware loading + form/lead events. *(TECH-02)*
 - [ ] **T1.17** Compliance content pass with `compliance-reviewer` agent (no GCC, no guarantees, no unoffered services, indicative-price wording). *(CTRY-01, CHN-04, PL-03, MKT-04)*
 - [ ] **T1.18** Responsive & accessibility QA (375/768/1280; Lighthouse ≥ 90). *(PAGE-04)*
@@ -113,7 +113,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 
 ## Phase 5 — Launch & handover
 - [ ] **T5.01** Replace all `[PLACEHOLDER]` data with client data; script fails if any placeholder remains published.
-- [ ] **T5.02** Production deploy (`docker-compose.prod.yml` on VPS, MongoDB Atlas / managed Redis if chosen), domain `binshahidnexus.com`, DNS, email SPF/DKIM/DMARC.
+- [ ] **T5.02** Production deploy (`docker-compose.prod.yml` on VPS, MongoDB Atlas / managed Redis if chosen), domain `binshahidnexus.com`, DNS, email SPF/DKIM/DMARC, `SITE_INDEXABLE=true` (live only) + submit the sitemap in Search Console.
 - [ ] **T5.03** Backups verified: Mongo (Atlas backups or `mongodump` cron to off-site) + Redis AOF + media bucket — restore drill done, monitoring (Sentry, uptime). *(SEC-04)*
 - [ ] **T5.04** Final traceability check: every row in `10-TRACEABILITY.md` ☑.
 - [ ] **T5.05** Admin user guide (`docs/ADMIN-GUIDE.md`) + handover.

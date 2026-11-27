@@ -25,6 +25,7 @@ Start from `.env.example` and set at least:
 | `NODE_ENV` | `production` |
 | `WEB_DOMAIN`, `ADMIN_DOMAIN`, `API_DOMAIN`, `ACME_EMAIL` | Domains from the table above |
 | `WEB_URL`, `ADMIN_URL`, `API_URL`, `CORS_ORIGINS` | `https://` URLs of the same domains; `CORS_ORIGINS` = web + admin |
+| `SITE_INDEXABLE` | `false` on staging (robots.txt blocks all, every page `noindex`); **`true` only on the live site at launch** |
 | `MONGO_URI` | MongoDB Atlas connection string (replica set) — or `mongodb://mongo:27017/binshahid?replicaSet=rs0` with `--profile selfhost` |
 | `REDIS_URL` | Managed Redis (`rediss://…`) — or `redis://:PASSWORD@redis:6379` with `--profile selfhost` and `REDIS_PASSWORD` |
 | `SESSION_SECRET`, `CSRF_SECRET` | Long random strings (`openssl rand -base64 48`) |
