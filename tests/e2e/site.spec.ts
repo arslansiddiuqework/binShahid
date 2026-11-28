@@ -109,6 +109,15 @@ test("catalogue compares the three supply models (A3)", async ({ page }) => {
   for (const m of ["Wholesale Supply", "Amazon FBA", "Noon FBN"]) await expect(page.getByText(m, { exact: true }).filter({ visible: true }).first()).toBeVisible();
 });
 
+test("service pages open from in-site links, not only on direct load", async ({ page }) => {
+  // Clicking a link loads data with a client-side request ("/amazon-fba.data"); that used to 404.
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("main").getByRole("link", { name: /^Amazon FBA/ }).first().click();
+  await expect(page).toHaveURL(/\/amazon-fba$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Amazon FBA");
+  await expect(page.getByRole("heading", { name: "We couldn't find that page" })).toHaveCount(0);
+});
+
 test("unknown pages return 404", async ({ page }) => {
   const response = await page.goto("/no-such-page");
   expect(response?.status()).toBe(404);

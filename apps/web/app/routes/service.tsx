@@ -29,8 +29,9 @@ import { whatsappHref } from "~/lib/whatsapp";
 import { PATHS } from "~/lib/site";
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const { pathname } = new URL(request.url);
-  const service = serviceByPath(pathname.replace(/\/$/, "") || "/");
+  // Client-side navigation fetches "/<page>.data" (React Router single fetch), so drop that suffix too.
+  const pathname = new URL(request.url).pathname.replace(/\.data$/, "").replace(/\/$/, "") || "/";
+  const service = serviceByPath(pathname);
   if (!service) throw data("Not found", { status: 404 });
   let eligible: Record<Country, EligibleProduct[]> | null = null;
   if (service.formType === "fba_fbn" && service.marketplace) {

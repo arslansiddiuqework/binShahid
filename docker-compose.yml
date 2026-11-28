@@ -79,6 +79,7 @@ services:
   api:
     <<: *node
     command: pnpm --filter @binshahid/api dev
+    restart: unless-stopped
     ports: ["127.0.0.1:${API_HOST_PORT:-4000}:4000"]
     environment:
       <<: *app-env
@@ -96,6 +97,7 @@ services:
   worker:
     <<: *node
     command: pnpm --filter @binshahid/api dev:worker
+    restart: unless-stopped
     environment:
       <<: *app-env
     healthcheck:
@@ -111,7 +113,11 @@ services:
 
   web:
     <<: *node
-    command: pnpm --filter @binshahid/web exec react-router dev --host 0.0.0.0 --port 3000
+    # Run the binary directly: `pnpm exec` first runs pnpm 12's dependency check, which looks in a
+    # different store than `deps` installs to, and it killed the dev server on every SSR reload.
+    working_dir: /app/apps/web
+    command: ["node_modules/.bin/react-router", "dev", "--host", "0.0.0.0", "--port", "3000"]
+    restart: unless-stopped
     ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
     environment:
       <<: *app-env
@@ -124,7 +130,9 @@ services:
 
   admin:
     <<: *node
-    command: pnpm --filter @binshahid/admin exec vite --host 0.0.0.0 --port 5173
+    working_dir: /app/apps/admin
+    command: ["node_modules/.bin/vite", "--host", "0.0.0.0", "--port", "5173"]
+    restart: unless-stopped
     ports: ["127.0.0.1:${ADMIN_PORT:-5173}:5173"]
     environment:
       VITE_API_PROXY: http://api:4000
