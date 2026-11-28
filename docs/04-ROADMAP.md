@@ -53,7 +53,8 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [x] **T1.25** Virtual Assistant packages exactly Basic / Standard / Premium (inclusions, monthly price, conditions) + custom quote CTA; admin editor. *(VA-02, VA-03)* 🛑 Q-03
 - [x] **T1.26** Social media links (Facebook, Instagram, LinkedIn) in site settings → header/footer and Contact page. *(SOC-01)* 🛑 Q-17
 - [x] **T1.27** Client Success Stories: `success-stories` model (video embed, screenshots, consent, hide client name, published), admin screen, Home section + `/success-stories` page, disclaimer. *(STORY-01..05)* 🛑 Q-17/Q-18
-- [ ] **T1.21** Phase 1 review (`/phase-review 1`) + staging deploy for client review.
+- [ ] **T1.28** Phase 1 audit follow-ups (low, before production — see `reviews/PHASE-1-REVIEW.md`): chat-transcript retention TTL from a setting (🛑 Q-09); self-hosted MongoDB auth (keyFile + least-privilege user) or document Atlas as required; caddy `depends_on` api/web `service_healthy`; 404 `/v1/admin/*` and hide OpenAPI on the public API domain; `validate()` in content/settings routes; Turnstile checked before uploads are buffered. *(SEC-01..05)*
+- [x] **T1.21** Phase 1 review (`/phase-review 1`) — `reviews/PHASE-1-REVIEW.md`, 28 Nov 2026. Staging deploy waits for a server (T5.02).
 
 ## Phase 2 — Wholesale, quotations & 3PL (PDF §14 Phase 2)
 - [x] **T2.01** Country selector (UAE/KSA) in header + gate modal; cookie; currency map AED/SAR; formatting. *(CTRY-02, CTRY-03)*

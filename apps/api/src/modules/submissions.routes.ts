@@ -17,6 +17,7 @@ import { validate } from "../middleware/validate.ts";
 import { parseFormBody, publicUpload } from "../lib/attachments.ts";
 import { badRequest } from "../lib/errors.ts";
 import { verifyTurnstile } from "../lib/turnstile.ts";
+import { hasOperatorKey } from "../middleware/reject-operator-keys.ts";
 import type { LeadsService } from "./leads/leads.service.ts";
 import type { RfqsService } from "./rfqs/rfqs.service.ts";
 import type { ServiceRequestsService } from "./service-requests/service-requests.service.ts";
@@ -41,6 +42,8 @@ function formBody(turnstileSecret: string | undefined): RequestHandler[] {
     async (req, _res, next) => {
       try {
         req.body = parseFormBody(req.body);
+        // Multipart JSON is parsed after the global operator-key check, so check it again here.
+        if (hasOperatorKey(req.body)) throw badRequest("Request contains forbidden keys");
         const token = (req.body as { turnstileToken?: unknown } | undefined)?.turnstileToken;
         await verifyTurnstile(turnstileSecret, token, req.ip);
         next();
@@ -49,6 +52,18 @@ function formBody(turnstileSecret: string | undefined): RequestHandler[] {
       }
     },
   ];
+}
+
+/** Turnstile for JSON bodies (the token is read before zod strips unknown keys). */
+function turnstileFromBody(turnstileSecret: string | undefined): RequestHandler {
+  return async (req, _res, next) => {
+    try {
+      await verifyTurnstile(turnstileSecret, (req.body as { turnstileToken?: unknown } | undefined)?.turnstileToken, req.ip);
+      next();
+    } catch (err) {
+      next(err);
+    }
+  };
 }
 
 /** POST /v1/public/{enquiries,rfqs,leads} — rate-limited, validated, spam-checked. */
@@ -60,7 +75,8 @@ export function publicSubmissionRoutes(s: Services) {
   router.post("/rfqs", s.formsLimiter, ...formBody(s.turnstileSecret), validate({ body: rfqSubmitSchema }), async (req, res) => {
     res.status(201).json(await s.rfqs.create(req.validated.body as z.infer<typeof rfqSubmitSchema>, req.files as Express.Multer.File[] | undefined));
   });
-  router.post("/leads", s.chatLimiter, validate({ body: chatLeadSchema }), async (req, res) => {
+  // Each lead sends team emails and a CRM sync, so the chat form needs the same spam check as other forms.
+  router.post("/leads", s.chatLimiter, turnstileFromBody(s.turnstileSecret), validate({ body: chatLeadSchema }), async (req, res) => {
     res.status(201).json(await s.leads.create(req.validated.body as z.infer<typeof chatLeadSchema>));
   });
   return router;

@@ -962,24 +962,28 @@
     "updated": "Last updated: [PLACEHOLDER]",
     "pages": {
       "terms": {
+        "metaDescription": "Terms of use for the BinShahid Nexus website and B2B services for business customers in the UAE and KSA.",
         "title": "Terms of Use",
         "body": [
           "[PLACEHOLDER] Terms of use to be supplied and approved by BinShahid Nexus's legal adviser."
         ]
       },
       "privacy": {
+        "metaDescription": "How BinShahid Nexus collects, uses and protects personal data from enquiries, quotes and chat in the UAE and KSA.",
         "title": "Privacy Policy",
         "body": [
           "[PLACEHOLDER] Privacy policy to be supplied. It must cover what we collect through forms and chat, why, how long we keep it (Q-09) and how to contact us."
         ]
       },
       "cookies": {
+        "metaDescription": "Which cookies the BinShahid Nexus website uses, why, and how to change your cookie choices at any time.",
         "title": "Cookie Policy",
         "body": [
           "[PLACEHOLDER] Cookie policy to be supplied. Essential cookies: market selection and cookie consent. Analytics cookies load only with consent."
         ]
       },
       "payment-refund": {
+        "metaDescription": "How payments for approved BinShahid Nexus quotations and invoices work, and how refund requests are handled.",
         "title": "Payment & Refund Terms",
         "body": [
           "[PLACEHOLDER] Payment and refund terms to be supplied. Online payments are only for approved quotations and invoices, processed by our payment provider."

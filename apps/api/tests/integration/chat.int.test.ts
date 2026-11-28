@@ -147,4 +147,17 @@ describe("AI chat (T1.12)", () => {
     await sales.agent.get(`/v1/admin/chat-sessions/${list.body.items[0].id}`).expect(200);
     await editor.agent.get("/v1/admin/chat-sessions").expect(403);
   });
+
+  it("needs Turnstile for every new session and for chat-form leads, even with a made-up session token", async () => {
+    // A missing token is rejected before any call to Cloudflare, so no network is needed here.
+    const guarded = createApp({ env: parseEnv({ NODE_ENV: "test", TURNSTILE_SECRET_KEY: "test-secret" }), logger: createLogger("silent"), redis, cache: createCache(redis), adapters: { ...createMockAdapters(), ai }, budget });
+    const sessions = await ChatSessionModel.countDocuments();
+    await request(guarded).post("/v1/public/chat").send({ message: "Hi" }).expect(400);
+    await request(guarded).post("/v1/public/chat").send({ message: "Hi", sessionToken: "x".repeat(40) }).expect(400);
+    expect(await ChatSessionModel.countDocuments()).toBe(sessions);
+    const leads = await LeadModel.countDocuments();
+    const lead = { name: "Test Buyer", country: "AE", email: "buyer@example.com", service: "general", details: "Please call me about wholesale.", consent: true };
+    await request(guarded).post("/v1/public/leads").send(lead).expect(400);
+    expect(await LeadModel.countDocuments()).toBe(leads);
+  });
 });

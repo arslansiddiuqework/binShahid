@@ -31,6 +31,7 @@ const baseSchema = z.object({
   ADMIN_SESSION_COOKIE: z.string().default("bst_admin"),
   /** Fallback team recipients when notification-settings has none (Q-05). */
   NOTIFY_EMAILS: csv,
+  /** Required in production: without it every public form and chat spam check would pass. */
   TURNSTILE_SECRET_KEY: z.string().optional(),
   CUSTOMER_SESSION_COOKIE: z.string().default("bst_customer"),
 
@@ -72,7 +73,7 @@ export function parseEnv(source: Record<string, string | undefined> = process.en
   }
   const env = result.data;
   if (env.NODE_ENV === "production") {
-    const missing = (["SESSION_SECRET", "CSRF_SECRET", "TOTP_ENCRYPTION_KEY"] as const).filter((k) => !env[k]);
+    const missing = (["SESSION_SECRET", "CSRF_SECRET", "TOTP_ENCRYPTION_KEY", "TURNSTILE_SECRET_KEY"] as const).filter((k) => !env[k]);
     if (missing.length) throw new Error(`Missing required production secrets: ${missing.join(", ")}`);
     if (env.CORS_ORIGINS.length === 0) throw new Error("CORS_ORIGINS must be set in production");
   }

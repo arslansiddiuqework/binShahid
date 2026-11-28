@@ -20,9 +20,9 @@ describe("parseEnv (T0.10)", () => {
   });
 
   it("requires secrets and CORS origins in production", () => {
-    expect(() => parseEnv({ NODE_ENV: "production" })).toThrow(/SESSION_SECRET, CSRF_SECRET, TOTP_ENCRYPTION_KEY/);
+    expect(() => parseEnv({ NODE_ENV: "production" })).toThrow(/SESSION_SECRET, CSRF_SECRET, TOTP_ENCRYPTION_KEY, TURNSTILE_SECRET_KEY/);
     expect(() =>
-      parseEnv({ NODE_ENV: "production", SESSION_SECRET: "x".repeat(40), CSRF_SECRET: "y".repeat(20), TOTP_ENCRYPTION_KEY: "k" }),
+      parseEnv({ NODE_ENV: "production", SESSION_SECRET: "x".repeat(40), CSRF_SECRET: "y".repeat(20), TOTP_ENCRYPTION_KEY: "k", TURNSTILE_SECRET_KEY: "t" }),
     ).toThrow(/CORS_ORIGINS/);
   });
 });

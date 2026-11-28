@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next";
 import type { Route } from "./+types/rfq-confirmation";
 import i18n from "~/i18n";
 import { Disclaimer } from "~/components/sections/sections";
-import { pageMeta } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { Confirmation } from "~/components/sections/confirmation";
 
-export function meta(_: Route.MetaArgs) {
-  return pageMeta({ title: i18n.t("rfq.confirmTitle"), path: PATHS.rfqConfirmation, noindex: true });
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({ title: i18n.t("rfq.confirmTitle"), path: PATHS.rfqConfirmation, site: rootSite(matches), noindex: true });
 }
 
 /** RFQ confirmation with reference and indicative-price notice (CAT-07, CAT-09). */

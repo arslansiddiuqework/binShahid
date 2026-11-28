@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import { badRequest } from "../lib/errors.ts";
 
-function hasOperatorKey(value: unknown, depth = 0): boolean {
+export function hasOperatorKey(value: unknown, depth = 0): boolean {
   if (depth > 20 || value === null || typeof value !== "object") return false;
   if (Array.isArray(value)) return value.some((v) => hasOperatorKey(v, depth + 1));
   return Object.entries(value).some(([k, v]) => k.startsWith("$") || k.includes("\0") || hasOperatorKey(v, depth + 1));

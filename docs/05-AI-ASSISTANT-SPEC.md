@@ -5,7 +5,7 @@ Answer visitor questions about BinShahid Nexus's services **using only admin-app
 
 ## Architecture
 ```
-Chat widget ──► POST /v1/public/chat (Express; Redis rate limit; Turnstile on first message)
+Chat widget ──► POST /v1/public/chat (Express; Redis rate limit; Turnstile whenever a new session starts)
                  │
                  ├─ load ai-settings (enabled, model, budget)
                  ├─ build system prompt (below) + country context

@@ -18,7 +18,7 @@ import { Field, Fieldset, Textarea } from "~/components/ui/field";
 import { useBasket } from "~/lib/basket";
 import { cn } from "~/lib/cn";
 import { loadRfqData } from "~/lib/rfq.server";
-import { pageMeta } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { submitRfq, SubmissionError } from "~/lib/submit";
 import { track } from "~/lib/analytics";
@@ -29,8 +29,8 @@ export function loader({ request }: Route.LoaderArgs) {
   return loadRfqData(request);
 }
 
-export function meta(_: Route.MetaArgs) {
-  return pageMeta({ title: i18n.t("rfq.submitTitle"), path: PATHS.rfqSubmit, noindex: true });
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({ title: i18n.t("rfq.submitTitle"), path: PATHS.rfqSubmit, site: rootSite(matches), noindex: true });
 }
 
 const MODEL_ICONS = { wholesale: Boxes, amazon_fba: PackageCheck, noon_fbn: Store } as const;

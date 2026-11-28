@@ -99,6 +99,7 @@ export function ChatWidget() {
     }
   }
   const [leadError, setLeadError] = useState<string | null>(null);
+  const [leadTurnstile, setLeadTurnstile] = useState<string>();
   const wa = whatsappHref(config.whatsappNumber);
   const waExternal = config.whatsappNumber.length > 0;
 
@@ -212,7 +213,7 @@ export function ChatWidget() {
                 onSubmit={handleSubmit(async (v) => {
                   setLeadError(null);
                   try {
-                    await submitLead(config.apiUrl, v);
+                    await submitLead(config.apiUrl, v, leadTurnstile);
                     track({ name: "generate_lead", params: { form_type: "chat_form" } });
                     reset();
                     setView("sent");
@@ -275,6 +276,7 @@ export function ChatWidget() {
                     {t(errorAt(errors, "consent") ?? "")}
                   </p>
                 )}
+                <TurnstileSlot onToken={setLeadTurnstile} />
                 {leadError && (
                   <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
                     {t(leadError)}

@@ -31,7 +31,7 @@ export function createContentService(cache: Cache) {
     },
 
     async updateService(key: ServiceKey, input: unknown, adminId: string) {
-      const content = serviceContentSchema.parse(input);
+      const content = sanitizeHtmlFields(serviceContentSchema.parse(input) as Record<string, unknown>) as ReturnType<typeof serviceContentSchema.parse>;
       const before = await ServiceContentModel.findOne({ key }).lean();
       await ServiceContentModel.updateOne({ key }, { $set: { content, updatedBy: adminId } }, { upsert: true });
       await cache.invalidate(cacheKey("content", "service", key));

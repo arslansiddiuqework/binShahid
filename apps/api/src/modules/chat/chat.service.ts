@@ -65,7 +65,12 @@ interface Deps {
  */
 export function createChatService({ ai, settings, faqs, leads, budget, logger }: Deps) {
   return {
-    async reply(req: ChatRequest): Promise<ChatResponse> {
+    /**
+     * `verifyNewSession` runs (and may throw) whenever a new session is about to be created —
+     * including when the client sends a token we don't know — so the spam check can't be skipped
+     * by inventing a session token.
+     */
+    async reply(req: ChatRequest, opts: { verifyNewSession?: () => Promise<void> } = {}): Promise<ChatResponse> {
       const [aiSettings, site] = await Promise.all([settings.get("ai-settings"), settings.get("site-settings")]);
       const off = (unavailable: Exclude<ChatResponse["unavailable"], false>, sessionToken: string | null = req.sessionToken ?? null): ChatResponse => ({
         sessionToken,
@@ -82,6 +87,7 @@ export function createChatService({ ai, settings, faqs, leads, budget, logger }:
       let token = req.sessionToken;
       let session = token ? await ChatSessionModel.findOne({ tokenHash: hashToken(token) }) : null;
       if (!session) {
+        await opts.verifyNewSession?.();
         token = randomBytes(24).toString("base64url");
         session = await ChatSessionModel.create({ tokenHash: hashToken(token), country: req.country, aiModel: aiSettings.model, messages: [] });
       }

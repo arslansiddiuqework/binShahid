@@ -57,8 +57,8 @@ export async function submitRfq(apiUrl: string, payload: unknown, files: File[],
 }
 
 /** POST /v1/public/leads (AI-08). */
-export async function submitLead(apiUrl: string, payload: unknown) {
-  const res = await post(apiUrl, "/leads", payload);
+export async function submitLead(apiUrl: string, payload: unknown, turnstileToken?: string) {
+  const res = await post(apiUrl, "/leads", payload, [], turnstileToken);
   if (res.ok) return { id: ((await res.json()) as { id: string }).id };
   if (res.status === 429) throw new SubmissionError("errors.rateLimited");
   throw new SubmissionError(res.status === 400 ? "errors.invalid" : "errors.submit");

@@ -5,11 +5,18 @@
 
 ## Current status
 - **Phase:** 0 complete → 1 (website launch) in progress — **scope updated 27 Nov 2026 (BinShahid Nexus, see `reviews/SCOPE-CHANGE-2026-11-27.md`)**
-- **Next task:** T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) and T1.21
+- **Next task:** T1.13 (evals need an `ANTHROPIC_API_KEY` in `.env`) — closes Phase 1 · then T1.28 (audit follow-ups, before production) and Phase 2 (T2.02)
 - **Built so far:** fully working public website (catalogue, RFQs, all enquiry forms, chat leads) on the API; admin for submissions; Docker dev stack
 - **Blocked on client:** Q-01, Q-02, Q-04, Q-05, Q-12, Q-16–Q-21 (see `09-OPEN-QUESTIONS.md`)
 
 ## Log
+
+### 2026-11-28 — T1.21 Phase 1 review
+- Report: `docs/reviews/PHASE-1-REVIEW.md`. Ran `pnpm check` (shared 15, web 18, admin 3, api 42), integration 78/78, E2E 108/108, `pnpm audit --prod` (clean); `security-auditor` and `qa-tester` agents; compliance from T1.17.
+- Fixed from the audit (3 medium): chat Turnstile now runs whenever a new session is created (a made-up session token no longer skips it); production refuses to start without `TURNSTILE_SECRET_KEY` and the Cloudflare call times out after 5 s and fails closed; `POST /v1/public/leads` requires Turnstile and the chat lead form shows the widget. Also: multipart bodies re-checked for `$` keys; service-content HTML sanitised like pages. New test in `chat.int.test.ts`.
+- Fixed from QA: meta descriptions on the 4 legal pages; absolute canonicals on the RFQ/enquiry noindex pages.
+- New task T1.28 for the low audit items (transcript retention, self-hosted Mongo auth, Caddy depends_on, admin routes on the API domain, `validate()` on content/settings routes, Turnstile before upload buffering). Security checklist ticked with evidence; AI-02 traceability corrected to ◐.
+- Verdict: Phase 1 feature-complete; closes when T1.13 passes; no staging server yet. Dev data: QA enquiry SR-AE-2026-000001 left in place.
 
 ### 2026-11-28 — T1.18 Responsive & accessibility QA
 - Tooling: `@axe-core/playwright` 4.14.0 and `lighthouse` 13.6.0 (root dev deps, pinned). `tests/e2e/a11y.spec.ts` runs axe (WCAG 2.2 A/AA) on 15 public pages + open mobile menu + chat panel at 375/768/1280; serious/critical fail. `pnpm lighthouse` (`scripts/lighthouse.ts`, Playwright Chromium over CDP) audits 10 pages on mobile and writes HTML reports to `lighthouse-reports/` (git-ignored).

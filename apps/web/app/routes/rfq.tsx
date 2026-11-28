@@ -12,15 +12,15 @@ import { useBasket } from "~/lib/basket";
 import { resolveLines, type ResolvedLine } from "~/lib/rfq-lines";
 import { cn } from "~/lib/cn";
 import { loadRfqData } from "~/lib/rfq.server";
-import { pageMeta } from "~/lib/seo";
+import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 
 export function loader({ request }: Route.LoaderArgs) {
   return loadRfqData(request);
 }
 
-export function meta(_: Route.MetaArgs) {
-  return pageMeta({ title: i18n.t("rfq.metaTitle"), path: PATHS.rfq, noindex: true });
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({ title: i18n.t("rfq.metaTitle"), path: PATHS.rfq, site: rootSite(matches), noindex: true });
 }
 
 export default function RfqBasket({ loaderData }: Route.ComponentProps) {

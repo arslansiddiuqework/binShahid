@@ -5,13 +5,12 @@ import { validate } from "../../middleware/validate.ts";
 import { verifyTurnstile } from "../../lib/turnstile.ts";
 import type { ChatService } from "./chat.service.ts";
 
-/** POST /v1/public/chat — rate-limited; Turnstile on the first message of a session (docs/05). */
+/** POST /v1/public/chat — rate-limited; Turnstile whenever a new session starts (docs/05). */
 export function chatPublicRoutes(service: ChatService, opts: { limiter: RequestHandler; turnstileSecret?: string | undefined }) {
   const router = Router();
   router.post("/chat", opts.limiter, validate({ body: chatRequestSchema }), async (req, res) => {
     const body = req.validated.body as ChatRequest;
-    if (!body.sessionToken) await verifyTurnstile(opts.turnstileSecret, body.turnstileToken, req.ip);
-    res.json(await service.reply(body));
+    res.json(await service.reply(body, { verifyNewSession: () => verifyTurnstile(opts.turnstileSecret, body.turnstileToken, req.ip) }));
   });
   return router;
 }

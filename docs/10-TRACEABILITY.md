@@ -84,7 +84,7 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 10 | No raw card storage | PAY-08 | P3 | T3.06 | ☐ |
 | 10 | Gateway approval dependency; fees with provider | PAY-09 | P3 | T3.06, Q-01/Q-02 | ☐ |
 | 11 | AI answers on all listed topics | AI-01 | P1 / P4 | T1.12 ✅, T4.04 | ◐ |
-| 11 | Admin FAQ library | AI-02 | P1 / P4 | T1.04, T4.03 | ☐ |
+| 11 | Admin FAQ library | AI-02 | P1 / P4 | T1.04 ✅, T4.03 | ◐ |
 | 11 | Pricing/rate-card DB | AI-03 | P4 | T4.01 | ☐ |
 | 11 | Example 3PL rate items | AI-04 | P2 | T2.21 | ☐ |
 | 11 | Other rate cards (China, VA, listing, PL) | AI-05 | P4 | T4.01 | ☐ |
