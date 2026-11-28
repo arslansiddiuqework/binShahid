@@ -22,6 +22,7 @@ export async function getPublicConfig(): Promise<PublicConfig> {
       linkedin: safeHttps(s?.site.social?.linkedin),
     },
     ga4Id: GA4_ID_PATTERN.test(s?.site.analytics?.ga4Id ?? "") ? (s?.site.analytics?.ga4Id as string) : "",
+    keyFigures: (s?.site.keyFigures ?? []).slice(0, 4).map((f) => ({ value: String(f.value).slice(0, 20), label: String(f.label).slice(0, 60) })),
     flags: s
       ? {
           offersCustomsBrokerage: s.flags.offersCustomsBrokerage,

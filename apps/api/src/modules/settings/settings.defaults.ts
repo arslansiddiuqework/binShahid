@@ -16,6 +16,7 @@ export function defaultSettings(env: Env): { [K in SettingsKey]: SettingsValue<K
       social: { facebook: "", instagram: "", linkedin: "" },
       defaultSeo: { title: "BinShahid Nexus", description: "B2B trading partner for the UAE and KSA" },
       analytics: { ga4Id: "" },
+      keyFigures: [],
     },
     "country-settings": {
       countries: [

@@ -74,6 +74,41 @@ test("success stories page shows the results disclaimer and is linked from the f
   await expect(page).toHaveURL(/\/success-stories$/);
 });
 
+test("home quick quote pre-fills the contact enquiry (A2)", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByLabel("Service").selectOption("china");
+  await page.getByLabel("Quantity").fill("200 cartons");
+  await page.getByLabel("What do you need?").fill("Kitchen storage boxes for our stores");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/contact\?service=china/);
+  await expect(page.locator("#general-service")).toHaveValue("china");
+  await expect(page.locator("#general-message")).toHaveValue(/Kitchen storage boxes for our stores[\s\S]*Quantity: 200 cartons/);
+});
+
+test("China page shows the shipping guide and the compliance disclaimer (A4, A8)", async ({ page }) => {
+  await page.goto("/china-sourcing-logistics");
+  await expect(page.getByRole("heading", { name: "Sea or air: choosing a shipping mode" })).toBeVisible();
+  await expect(page.getByText("Confirmed in your quotation").first()).toBeVisible();
+  await expect(page.getByText("We don't guarantee approvals or certificates.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What's included" })).toBeVisible();
+});
+
+test("service pages publish FAQ structured data matching the visible FAQs (A1)", async ({ page }) => {
+  await page.goto("/amazon-fba");
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faq = blocks.map((b) => JSON.parse(b)).find((j) => j["@type"] === "FAQPage");
+  test.skip(!faq, "no published FAQs for this page in the seed");
+  expect(faq.mainEntity.length).toBeGreaterThan(0);
+  await expect(page.getByText(faq.mainEntity[0].name).first()).toBeVisible();
+});
+
+test("catalogue compares the three supply models (A3)", async ({ page }) => {
+  await page.goto("/wholesale-products");
+  await expect(page.getByRole("heading", { name: "Which supply model fits your request?" })).toBeVisible();
+  // A table on wide screens, cards on phones: check whichever is visible.
+  for (const m of ["Wholesale Supply", "Amazon FBA", "Noon FBN"]) await expect(page.getByText(m, { exact: true }).filter({ visible: true }).first()).toBeVisible();
+});
+
 test("unknown pages return 404", async ({ page }) => {
   const response = await page.goto("/no-such-page");
   expect(response?.status()).toBe(404);

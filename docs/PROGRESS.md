@@ -11,6 +11,13 @@
 
 ## Log
 
+### 2026-11-28 — T1.29 / T1.30 Competitor-review additions (A1–A8)
+- Reviewed 6 related sites (FBA prep, Amazon/Noon agency, China sourcing and freight, a B2B marketplace): `docs/reviews/COMPETITOR-REVIEW-2026-11-28.md`. The owner approved the in-scope items A1–A8; out-of-scope ideas are now Q-22 to Q-27.
+- Built: FAQPage JSON-LD on service pages (A1); home quick quote → Contact enquiry pre-filled via `?service=&need=&qty=`, plain GET form (A2); supply-model comparison on the catalogue, a table on wide screens and cards on phones (A3); China shipping-mode guide with admin-entered indicative transit times, empty = "Confirmed in your quotation" (A4); "What's included / not included" per service, CMS-editable with default wording, no guarantees (A5); key figures from site settings (≤ 4, empty = the neutral built-in facts, also on About) (A6); category grid on Home once a market is chosen (A7); product compliance guide (SABER / SFDA / ECAS) with a fixed disclaimer (A8).
+- Schemas: `serviceContentSchema.included/notIncluded/shippingTransit` (optional), `siteSettingsSchema.keyFigures`; public settings expose keyFigures. Admin: list and transit fields in the content editor, key-figures editor in site settings.
+- Tests: schema unit tests, settings integration test, 4 new E2E tests at 3 widths. `pnpm check` green; integration 79/79; E2E 120/120 (incl. axe). Checked in the browser at 1280 and 375. The admin editors weren't checked in the browser (dev password not available to Claude).
+- Fix found on the way: the web dev server keeps `en.json` in memory, so a restart is needed after adding translation keys; lists read from translations are now guarded so a missing key can't break server rendering.
+
 ### 2026-11-28 — T1.21 Phase 1 review
 - Report: `docs/reviews/PHASE-1-REVIEW.md`. Ran `pnpm check` (shared 15, web 18, admin 3, api 42), integration 78/78, E2E 108/108, `pnpm audit --prod` (clean); `security-auditor` and `qa-tester` agents; compliance from T1.17.
 - Fixed from the audit (3 medium): chat Turnstile now runs whenever a new session is created (a made-up session token no longer skips it); production refuses to start without `TURNSTILE_SECRET_KEY` and the Cloudflare call times out after 5 s and fails closed; `POST /v1/public/leads` requires Turnstile and the chat lead form shows the widget. Also: multipart bodies re-checked for `$` keys; service-content HTML sanitised like pages. New test in `chat.int.test.ts`.

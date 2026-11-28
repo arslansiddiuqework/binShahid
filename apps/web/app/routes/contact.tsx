@@ -13,6 +13,9 @@ import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { whatsappHref } from "~/lib/whatsapp";
 import { SocialLinks } from "~/components/layout/social-links";
+import { useSearchParams } from "react-router";
+import { SERVICE_FORM_TYPES, type ServiceFormType } from "@binshahid/shared/enums";
+import { QUICK_QUOTE_SERVICES } from "~/components/sections/extras";
 
 export function meta({ matches }: Route.MetaArgs) {
   return pageMeta({ title: i18n.t("contact.metaTitle"), description: i18n.t("contact.metaDescription"), path: PATHS.contact, site: rootSite(matches), image: "contact", breadcrumbs: [{ name: i18n.t("nav.contact") }] });
@@ -22,6 +25,13 @@ export default function Contact() {
   const { t } = useTranslation();
   const { config } = useRootData();
   const hasWa = config.whatsappNumber.length > 0;
+  // A2: the home page quick quote arrives as ?service=&need=&qty= and pre-fills the general enquiry.
+  const [params] = useSearchParams();
+  const qs = params.get("service");
+  const service = qs && (QUICK_QUOTE_SERVICES as readonly string[]).includes(qs) && (SERVICE_FORM_TYPES as readonly string[]).includes(qs) ? (qs as ServiceFormType) : "general";
+  const need = (params.get("need") ?? "").trim().slice(0, 1500);
+  const qty = (params.get("qty") ?? "").trim().slice(0, 120);
+  const prefill = need ? (qty ? `${need}\n\n${t("forms.quantity")}: ${qty}` : need) : "";
 
   return (
     <>
@@ -71,9 +81,11 @@ export default function Contact() {
               </div>
             </div>
           </aside>
-          <FormCard title={t("contact.formTitle")} intro={t("contact.formIntro")}>
-            <GeneralEnquiryForm />
-          </FormCard>
+          <div id="enquiry" className="scroll-mt-28">
+            <FormCard title={t("contact.formTitle")} intro={t("contact.formIntro")}>
+              <GeneralEnquiryForm defaultService={service} defaultMessage={prefill} />
+            </FormCard>
+          </div>
         </div>
       </Section>
     </>

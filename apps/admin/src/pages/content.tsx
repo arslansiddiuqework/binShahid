@@ -155,6 +155,9 @@ export function ContentPage() {
                     <Input id="c-pt" value={str("processTitle")} onChange={(e) => set("processTitle", e.target.value)} />
                   </Field>
                   <ItemList id="ps" legend={t("content.fields.processSteps")} items={(draft.processSteps as Item[]) ?? []} max={8} errors={errors} path="processSteps" onChange={(v) => set("processSteps", v)} />
+                  <ListField id="c-inc" label={t("content.fields.included")} hint={t("content.hints.included")} value={draft.included as string[] | undefined} errors={errors} path="included" onChange={(v) => set("included", v)} />
+                  <ListField id="c-ninc" label={t("content.fields.notIncluded")} hint={t("content.hints.included")} value={draft.notIncluded as string[] | undefined} errors={errors} path="notIncluded" onChange={(v) => set("notIncluded", v)} />
+                  {selected.key === "china" && <TransitFields value={draft.shippingTransit as Transit | undefined} errors={errors} onChange={(v) => set("shippingTransit", v)} />}
                   {Array.isArray(draft.packages) && <Packages packages={draft.packages as Pkg[]} errors={errors} onChange={(v) => set("packages", v)} />}
                 </>
               )}
@@ -316,5 +319,37 @@ function PriceField({ id, label, value, onChange }: { id: string; label: string;
         }}
       />
     </Field>
+  );
+}
+
+/** A5: one item per line. Untouched (undefined) keeps the site's default wording; an empty list hides the column. */
+function ListField({ id, label, hint, value, errors, path, onChange }: { id: string; label: string; hint: string; value: string[] | undefined; errors: Record<string, string>; path: string; onChange: (v: string[]) => void }) {
+  const error = errors[path] ?? Object.entries(errors).find(([k]) => k.startsWith(`${path}.`))?.[1];
+  return (
+    <Field id={id} label={label} hint={hint} error={error}>
+      <Textarea id={id} rows={4} value={(value ?? []).join("\n")} onChange={(e) => onChange(e.target.value.split("\n"))} onBlur={(e) => onChange(e.target.value.split("\n").map((s) => s.trim()).filter(Boolean))} />
+    </Field>
+  );
+}
+
+type Transit = { sea_fcl: string; sea_lcl: string; air: string };
+const TRANSIT_MODES = ["sea_fcl", "sea_lcl", "air"] as const;
+
+/** A4: typical transit per shipping mode on the China page. Empty = "Confirmed in your quotation". */
+function TransitFields({ value, errors, onChange }: { value: Transit | undefined; errors: Record<string, string>; onChange: (v: Transit) => void }) {
+  const { t } = useTranslation();
+  const v = value ?? { sea_fcl: "", sea_lcl: "", air: "" };
+  return (
+    <fieldset className="flex flex-col gap-3">
+      <legend className="text-sm font-semibold">{t("content.fields.shippingTransit")}</legend>
+      <p className="text-sm text-muted-foreground">{t("content.hints.shippingTransit")}</p>
+      <div className="grid gap-4 md:grid-cols-3">
+        {TRANSIT_MODES.map((m) => (
+          <Field key={m} id={`c-tr-${m}`} label={t(`content.fields.transit.${m}`)} error={errors[`shippingTransit.${m}`]}>
+            <Input id={`c-tr-${m}`} value={v[m]} onChange={(e) => onChange({ ...v, [m]: e.target.value })} />
+          </Field>
+        ))}
+      </div>
+    </fieldset>
   );
 }

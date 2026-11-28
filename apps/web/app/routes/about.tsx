@@ -10,6 +10,7 @@ import { cmsContent } from "~/lib/api.server";
 import type { AboutContent } from "@binshahid/shared/schemas";
 import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
+import { KeyFiguresBand } from "~/components/sections/extras";
 
 export async function loader() {
   return { content: await cmsContent<AboutContent>("pages", "about") };
@@ -80,6 +81,10 @@ export default function About({ loaderData }: Route.ComponentProps) {
             <p className="font-semibold text-saffron-700">{cms?.founderRole ?? t("about.founderRole")}</p>
             {cms ? <RichText html={cms.founderBioHtml} className="text-lg" /> : <p className="text-lg leading-relaxed text-body">{t("about.founderBio")}</p>}
           </div>
+        </div>
+        {/* A6: key figures (admin-entered, or the built-in neutral facts) */}
+        <div className="mt-10">
+          <KeyFiguresBand />
         </div>
       </Section>
 

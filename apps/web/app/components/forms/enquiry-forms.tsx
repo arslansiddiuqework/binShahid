@@ -86,7 +86,7 @@ function FormFooter({ pending, files, setFiles, idPrefix, register, errors, erro
 
 /* ---------------------------------------------------------------- General (PAGE-02) */
 
-export function GeneralEnquiryForm({ defaultService = "general" }: { defaultService?: ServiceFormType }) {
+export function GeneralEnquiryForm({ defaultService = "general", defaultMessage = "" }: { defaultService?: ServiceFormType; defaultMessage?: string }) {
   const { t } = useTranslation();
   const { country } = useRootData();
   const [files, setFiles] = useState<File[]>([]);
@@ -95,7 +95,7 @@ export function GeneralEnquiryForm({ defaultService = "general" }: { defaultServ
   const form = useForm<z.input<typeof generalEnquirySchema>, unknown, z.output<typeof generalEnquirySchema>>({
     resolver: zodResolver(generalEnquirySchema),
     mode: "onTouched",
-    defaultValues: { contact: contactDefaults(country), service: defaultService, message: "", consent: false as unknown as true },
+    defaultValues: { contact: contactDefaults(country), service: defaultService, message: defaultMessage, consent: false as unknown as true },
   });
   const { register, handleSubmit, formState } = form;
   const { errors } = formState;

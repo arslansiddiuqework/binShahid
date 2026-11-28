@@ -24,6 +24,8 @@ export interface PublicConfig {
   social: SocialLinks;
   /** GA4 measurement ID from admin settings; analytics loads only after cookie consent (TECH-02). */
   ga4Id: string;
+  /** Admin-entered key figures (Home/About); empty = built-in neutral facts. */
+  keyFigures: { value: string; label: string }[];
   flags: FeatureFlags;
   /** Cloudflare Turnstile site key; the widget loads only when set. */
   turnstileSiteKey: string;

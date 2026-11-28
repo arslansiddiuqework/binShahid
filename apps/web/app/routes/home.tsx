@@ -10,15 +10,19 @@ import { CtaBand, Eyebrow, Section, SectionHeading } from "~/components/sections
 import { Button } from "~/components/ui/button";
 import { SERVICES, WHOLESALE_ICON } from "~/content/services";
 import { useRootData } from "~/lib/root-data";
-import { storiesApi } from "~/lib/api.server";
+import { catalogueApi, storiesApi } from "~/lib/api.server";
+import { getCountry } from "~/lib/country.server";
+import { CategoryGrid, QuickQuote, useKeyFigures } from "~/components/sections/extras";
 import { StoriesDisclaimer, StoryCard } from "~/components/sections/stories";
 import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
 import { whatsappHref } from "~/lib/whatsapp";
 import { cn } from "~/lib/cn";
 
-export async function loader() {
-  return { stories: (await storiesApi.list()).slice(0, 3) };
+export async function loader({ request }: Route.LoaderArgs) {
+  const country = await getCountry(request);
+  const [stories, categories] = await Promise.all([storiesApi.list(), country ? catalogueApi.categories(country) : Promise.resolve([])]);
+  return { stories: stories.slice(0, 3), categories: categories.filter((c) => (c.count ?? 1) > 0).slice(0, 6) };
 }
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -36,7 +40,7 @@ const WHY_ICONS = [MapPinned, BadgeCheck, Handshake, MessageCircle];
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
   const { config, country } = useRootData();
-  const facts = t("home.facts", { returnObjects: true }) as { value: string; label: string }[];
+  const facts = useKeyFigures();
   const how = t("home.how", { returnObjects: true }) as { title: string; body: string }[];
   const why = t("home.why", { returnObjects: true }) as { title: string; body: string }[];
   const wa = whatsappHref(config.whatsappNumber);
@@ -129,6 +133,18 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           ))}
           <ServiceTile to={PATHS.contact} icon={<MessageSquareQuote aria-hidden="true" />} title={t("nav.contact")} body={t("home.quoteTileBody")} />
         </div>
+      </Section>
+
+      {/* Categories (A7): only once a market is chosen; otherwise the country chooser below covers it */}
+      {loaderData.categories.length > 0 && (
+        <Section>
+          <CategoryGrid categories={loaderData.categories} />
+        </Section>
+      )}
+
+      {/* Quick quote (A2) */}
+      <Section tone="white">
+        <QuickQuote />
       </Section>
 
       {/* Country selector CTA */}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseVideoUrl } from "./stories.ts";
 import { SUPPLY_MODELS } from "../enums.ts";
-import { generalEnquirySchema, isAllowedUpload, moqError, rfqSubmitSchema } from "./index.ts";
+import { generalEnquirySchema, isAllowedUpload, moqError, rfqSubmitSchema, serviceContentSchema } from "./index.ts";
 
 const contact = {
   name: "Test Buyer",
@@ -73,5 +73,30 @@ describe("parseVideoUrl (STORY-03)", () => {
     for (const bad of ["https://evil.example/watch?v=dQw4w9WgXcQ", "http://youtu.be/dQw4w9WgXcQ", "https://youtu.be/short", "javascript:alert(1)", "https://youtube.com.evil.example/watch?v=dQw4w9WgXcQ", ""]) {
       expect(parseVideoUrl(bad)).toBeNull();
     }
+  });
+});
+
+describe("service content extras (A4, A5)", () => {
+  const base = {
+    title: "China sourcing",
+    intro: "Sourcing and logistics to the UAE and KSA.",
+    metaTitle: "China sourcing",
+    metaDescription: "Sourcing from China with logistics to the UAE and KSA, quoted line by line.",
+    highlightsTitle: "Highlights",
+    highlights: [],
+    processTitle: "Process",
+    processSteps: [
+      { title: "One", body: "First" },
+      { title: "Two", body: "Second" },
+    ],
+  };
+  it("keeps the new lists optional so older documents still validate", () => {
+    expect(serviceContentSchema.safeParse(base).success).toBe(true);
+  });
+  it("limits the included lists and transit text", () => {
+    expect(serviceContentSchema.safeParse({ ...base, included: ["A"], notIncluded: [], shippingTransit: { sea_fcl: "18–28 days", sea_lcl: "", air: "" } }).success).toBe(true);
+    expect(serviceContentSchema.safeParse({ ...base, included: Array.from({ length: 13 }, (_, i) => `Item ${i}`) }).success).toBe(false);
+    expect(serviceContentSchema.safeParse({ ...base, included: [""] }).success).toBe(false);
+    expect(serviceContentSchema.safeParse({ ...base, shippingTransit: { sea_fcl: "x".repeat(41), sea_lcl: "", air: "" } }).success).toBe(false);
   });
 });

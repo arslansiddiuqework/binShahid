@@ -17,6 +17,7 @@ import {
 import { FormCard } from "~/components/forms/form-kit";
 import { CtaBand, Disclaimer, FaqSection, FeatureCard, PageHero, ProcessSteps, Section, SectionHeading } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
+import { ComplianceGuide, IncludedList, ShippingModes } from "~/components/sections/extras";
 import { serviceByPath, type ServiceDef } from "~/content/services";
 import { catalogueApi, cmsContent, faqsFor } from "~/lib/api.server";
 import type { ServiceContent } from "@binshahid/shared/schemas";
@@ -59,6 +60,16 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
         provider: { "@type": "Organization", name: "BinShahid Nexus" },
         areaServed: ["United Arab Emirates", "Saudi Arabia"],
       },
+      // A1: FAQ rich results — the same published FAQs that are visible on the page (TECH-01).
+      ...(!soon && loaderData.faqs.length > 0
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: loaderData.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+            },
+          ]
+        : []),
     ],
   });
 }
@@ -153,7 +164,22 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       <Section tone="white">
         <ProcessSteps title={cms?.processTitle ?? t(`${k}.processTitle`)} steps={process} />
         {(service.key === "threePl" || service.key === "va") && <div className="mt-8 grid gap-3 md:grid-cols-2">{disclaimers}</div>}
+        {/* A5: what's included / not included */}
+        <div className="mt-14">
+          <IncludedList serviceKey={service.key} content={cms} />
+        </div>
       </Section>
+
+      {service.key === "china" && (
+        <>
+          <Section>
+            <ShippingModes transit={cms?.shippingTransit} />
+          </Section>
+          <Section tone="white">
+            <ComplianceGuide />
+          </Section>
+        </>
+      )}
 
       {service.key === "threePl" && <ThreePlPricing />}
 

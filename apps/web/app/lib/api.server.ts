@@ -49,7 +49,7 @@ export const catalogueApi = {
 };
 
 export interface PublicSettings {
-  site: { companyName: string; contactEmail: string; phone: string; whatsappNumber: string; addresses: { AE: string; SA: string }; social?: { facebook?: string; instagram?: string; linkedin?: string }; analytics?: { ga4Id?: string } };
+  site: { companyName: string; contactEmail: string; phone: string; whatsappNumber: string; addresses: { AE: string; SA: string }; social?: { facebook?: string; instagram?: string; linkedin?: string }; analytics?: { ga4Id?: string }; keyFigures?: { value: string; label: string }[] };
   flags: { customerPortal: boolean; offersCustomsBrokerage: boolean; offersInsurance: boolean; offersDoorToDoor: boolean; arabicEnabled: boolean };
 }
 

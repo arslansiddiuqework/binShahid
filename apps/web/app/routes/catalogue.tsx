@@ -14,6 +14,7 @@ import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
 import { pageMeta, rootSite } from "~/lib/seo";
 import { PATHS } from "~/lib/site";
+import { SupplyModelCompare } from "~/components/sections/extras";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const country = await getCountry(request);
@@ -120,6 +121,10 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
         )}
+      </Section>
+      {/* A3: supply-model comparison (CAT-06) */}
+      <Section tone="white">
+        <SupplyModelCompare />
       </Section>
       <CtaBand />
     </>

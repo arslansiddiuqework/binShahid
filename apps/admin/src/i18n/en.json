@@ -151,6 +151,14 @@
       "maxMessagesPerSession": "Max messages per conversation",
       "handoffMessage": "Handoff message",
       "disclaimer": "Disclaimer shown in the chat"
+    },
+    "figures": {
+      "title": "Key figures (Home and About)",
+      "hint": "Up to four real, approved figures, e.g. \"10+\" / \"Years in trading\". Leave empty to show the neutral built-in facts. Never enter estimates.",
+      "value": "Figure",
+      "label": "Label",
+      "add": "Add figure",
+      "remove": "Remove figure"
     }
   },
   "media": {
@@ -418,14 +426,24 @@
       "packagePriceAE": "Monthly price (AED)",
       "packagePriceSA": "Monthly price (SAR)",
       "packageConditions": "Conditions",
-      "packageTitle": "Name shown on the site"
+      "packageTitle": "Name shown on the site",
+      "included": "What's included",
+      "notIncluded": "Not included",
+      "shippingTransit": "Typical transit times",
+      "transit": {
+        "sea_fcl": "Sea — full container (FCL)",
+        "sea_lcl": "Sea — shared container (LCL)",
+        "air": "Air freight"
+      }
     },
     "hints": {
       "metaTitle": "Shown in search results and browser tabs (up to 70 characters).",
       "metaDescription": "Shown under the title in search results (50–160 characters).",
       "onePerLine": "One per line.",
       "draft": "Keep on until the legal adviser approves the text.",
-      "packages": "Exactly three packages. Leave a price empty to show \"Price in quotation\". Prices are indicative and confirmed in the quotation."
+      "packages": "Exactly three packages. Leave a price empty to show \"Price in quotation\". Prices are indicative and confirmed in the quotation.",
+      "included": "One per line. Leave untouched to use the default wording; clear it to hide the list. No guarantees or prices.",
+      "shippingTransit": "As your team quotes them, e.g. \"18–28 days\". Leave empty to show \"Confirmed in your quotation\". Always shown as indicative."
     },
     "addItem": "Add item",
     "removeItem": "Remove item {{n}}",

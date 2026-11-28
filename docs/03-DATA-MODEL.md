@@ -15,7 +15,7 @@ Stored in a `settings` collection, one document per `key`, cached in Redis and c
 
 | Key | Fields |
 |---|---|
-| `site-settings` | companyName, logo, contactEmail, phone, whatsappNumber, address(es) per country, social links (`facebook`, `instagram`, `linkedin` URLs, SOC-01), default SEO, analytics IDs |
+| `site-settings` | companyName, logo, contactEmail, phone, whatsappNumber, address(es) per country, social links (`facebook`, `instagram`, `linkedin` URLs, SOC-01), default SEO, analytics IDs, keyFigures[] (≤ 4 × {value, label}; real client figures only, empty = built-in neutral facts; T1.30) |
 | `country-settings` | per country: code, label ("UAE"/"KSA"), currency (AED/SAR), vatRate, vatEnabled, timezone (Asia/Dubai / Asia/Riyadh), enabled |
 | `feature-flags` | customerPortal, *(showPricesPublic removed 27 Nov 2026: prices are login-only, CAT-02)*, offersCustomsBrokerage, offersInsurance, offersDoorToDoor, aiPricingAnswers, whatsappNotifications, arabicEnabled |
 | `navigation` | main nav (11 items, PAGE-06), footer links |
@@ -36,7 +36,7 @@ Stored in a `settings` collection, one document per `key`, cached in Redis and c
 | Collection | Key fields |
 |---|---|
 | `pages` | title, slug, blocks (hero, rich text, process steps, FAQ block, CTA, form embed), SEO |
-| `services` | name, slug, summary, description, processSteps[], disclaimers[], formType (`fba_fbn` \| `china` \| `3pl` \| `va` \| `private_label_amazon` \| `private_label_noon` \| `general`), packages[] (for VA: exactly `basic` \| `standard` \| `premium` — tier, name, inclusions[], monthlyPrice?, conditions; VA-02) , published |
+| `services` | name, slug, summary, description, processSteps[], disclaimers[], formType (`fba_fbn` \| `china` \| `3pl` \| `va` \| `private_label_amazon` \| `private_label_noon` \| `general`), packages[] (for VA: exactly `basic` \| `standard` \| `premium` — tier, name, inclusions[], monthlyPrice?, conditions; VA-02), included[] / notIncluded[] (optional checklist, T1.29), shippingTransit {sea_fcl, sea_lcl, air} (China only, indicative text, T1.29), published |
 | `faqs` | question, answer (approved text), category (service enum + `general`, `wholesale`, `moq`), countries[] (AE/SA/both), status `draft`\|`published`, lastReviewedAt, reviewedBy |
 | `media` | file, alt (required) |
 | `success-stories` (STORY-01..05) | title, slug (unique), clientName, showClientName (bool), country?, service (`wholesale` + service form types except general), summary, body, video {provider `youtube`\|`vimeo`, videoId}?, screenshots[] {media (image), alt, caption}, consent {confirmed, date, reference}, status `draft`\|`published` (published only with consent confirmed + date + reference — enforced in zod **and** the model), order, updatedBy. Screenshots are served by the API only for published stories (`/v1/public/success-stories/:slug/screenshots/:n`); the bucket stays private |

@@ -7,8 +7,8 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 |---|---|---|---|---|---|
 | Objective | Professional B2B site: services, country catalogue, RFQs, pay invoices, AI assistant | All | 1–4 | — | ☐ |
 | Objective | Shopify excluded | OUT-01 | — | CLAUDE.md rule | ☑ |
-| 1 | Company profile, founder intro, capabilities, contact | PAGE-01, PAGE-02 | P1 | T1.05, T1.06 | ◐ |
-| 1 | Service pages: description, process steps, enquiry forms | PAGE-03, FORM-01 | P1 | T1.07–T1.10 | ◐ |
+| 1 | Company profile, founder intro, capabilities, contact | PAGE-01, PAGE-02 | P1 | T1.05, T1.06, T1.30 | ◐ |
+| 1 | Service pages: description, process steps, enquiry forms | PAGE-03, FORM-01 | P1 | T1.07–T1.10, T1.29 | ◐ |
 | 1 | Responsive desktop/tablet/mobile | PAGE-04 | P1 | T1.03, T1.18 | ☑ |
 | 1 | English launch, Arabic later | PAGE-05 | P1 / P4 | T0.06, T4.11 | ◐ |
 | 1 | Main navigation (11 items) | PAGE-06 | P1 | T1.03 | ☑ |
@@ -51,10 +51,10 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 4 | Form: marketplace, destination, SKU, qty, prep | MKT-02 | P2 | T2.08 | ☑ |
 | 4 | Admin quotation before confirmation | MKT-03 | P2 | T2.09, T2.10 | ☐ |
 | 4 | Subject to Amazon/Noon rules | MKT-04 | P1 | T1.08 | ☑ |
-| 5 | China sourcing + logistics to UAE/KSA | CHN-01 | P1 | T1.09 | ☑ |
+| 5 | China sourcing + logistics to UAE/KSA | CHN-01 | P1 | T1.09, T1.29 | ☑ |
 | 5 | China form fields (cartons, dims, weight, method…) | CHN-02 | P1 | T1.09 | ☑ |
 | 5 | Itemised quotation lines (7 types) | CHN-03 | P2 | T2.09 | ☐ |
-| 5 | Don't promise customs/insurance/door-to-door unless available | CHN-04 | P1 | T1.09, T1.17 | ☑ |
+| 5 | Don't promise customs/insurance/door-to-door unless available | CHN-04 | P1 | T1.09, T1.17, T1.29 | ☑ |
 | 6 | Phase 1: 3PL page "Coming Soon" | PAGE-09 | P1 | T1.24 | ☑ |
 | 6 | 3PL service info + configurable rates (10 services) | TPL-01 | P2 | T2.21 | ☐ |
 | 6 | Pricing units (7) | TPL-02 | P2 | T2.21 | ☐ |

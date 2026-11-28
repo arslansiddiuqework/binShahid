@@ -25,3 +25,9 @@ Claude Code: **do not guess answers to these.** Build around them (adapters, con
 | Q-19 | Is "special students" the same customer category as "third-party referred", or a separate one? | PDF §3A | Customer categories (P2) | One category `referred`; admin can assign it with or without a partner | |
 | Q-20 | Should the 3PL "Coming Soon" page still collect enquiries (register interest)? | PDF §6 | 3PL page (P1) | No 3PL form; CTAs to Contact / Request a Quote and WhatsApp | |
 | Q-21 | Retention period for partner ID documents, and which staff may view them? | PDF §3B | Partner KYC (P2) | Only `super_admin` and `accounts`; encrypted; deleted with the partner account or after Q-09 retention | |
+| Q-22 | Add a guides / blog section (e.g. FBA prep mistakes, SABER explained)? Who writes and approves the articles? | Competitor review B1 | New section (not in PRD) | Not built | |
+| Q-23 | Offer samples and small test orders for China sourcing? Minimums and fees? | Competitor review B2 | China page / form | Not offered on the site | |
+| Q-24 | Publish a response-time promise ("we reply within X hours")? | Competitor review B3 | Contact, forms, emails | No promise shown | |
+| Q-25 | Shipment tracking and photo proof before dispatch in the customer portal? | Competitor review B4 | Portal (P3/P4, depends on Q-04) | Not planned | |
+| Q-26 | Bring the Arabic version forward from Phase 4? | Competitor review B5 | PAGE-05 | Phase 4 as planned | |
+| Q-27 | Brand pages for brands BinShahid Nexus distributes (needs brand agreements)? | Competitor review B6 | Catalogue | Not built | |

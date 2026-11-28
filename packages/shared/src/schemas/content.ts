@@ -37,6 +37,19 @@ export const serviceContentSchema = z.object({
   processTitle: text(2, 120),
   processSteps: z.array(item).min(2).max(8),
   /**
+   * "What's included / not included" checklist (PAGE-03). Optional: missing = the site's default wording;
+   * an empty list hides that column. Disclaimers stay in code.
+   */
+  included: z.array(text(1, 160)).max(12).optional(),
+  notIncluded: z.array(text(1, 160)).max(8).optional(),
+  /**
+   * China page shipping-mode guide (CHN-01): typical transit time per mode, as the team quotes it
+   * (e.g. "18–28 days"). Empty = "Confirmed in your quotation". Always shown as indicative.
+   */
+  shippingTransit: z
+    .object({ sea_fcl: z.string().trim().max(40, { error: "validation.tooLong" }), sea_lcl: z.string().trim().max(40, { error: "validation.tooLong" }), air: z.string().trim().max(40, { error: "validation.tooLong" }) })
+    .optional(),
+  /**
    * Virtual Assistant packages (VA-02): exactly Basic, Standard, Premium, each with inclusions, an optional
    * monthly price per market (minor units; null = "price in quotation") and conditions.
    */

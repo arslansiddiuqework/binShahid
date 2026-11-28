@@ -107,6 +107,18 @@ describe("settings (T0.04, TECH-03)", () => {
     expect(pub.body.site.analytics).toEqual({ ga4Id: "G-AB12CD34EF" });
   });
 
+  it("accepts up to four key figures and exposes them publicly (PAGE-01, A6)", async () => {
+    const value = await settings.get("site-settings");
+    expect(value.keyFigures).toEqual([]);
+    const five = Array.from({ length: 5 }, (_, i) => ({ value: `${i}`, label: `Figure ${i}` }));
+    await sup.agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", sup.csrf).send({ ...value, keyFigures: five }).expect(400);
+    await sup.agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", sup.csrf).send({ ...value, keyFigures: [{ value: "", label: "Empty" }] }).expect(400);
+    await sup.agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", sup.csrf).send({ ...value, keyFigures: [{ value: "10+", label: "Years in trading" }] }).expect(200);
+    const pub = await request(app).get("/v1/public/settings").expect(200);
+    expect(pub.body.site.keyFigures).toEqual([{ value: "10+", label: "Years in trading" }]);
+    await sup.agent.put("/v1/admin/settings/site-settings").set("x-csrf-token", sup.csrf).send({ ...value, keyFigures: [] }).expect(200);
+  });
+
   it("fills fields added after a document was saved and drops removed ones (SOC-01, CAT-02)", async () => {
     const site = (await SettingsModel.findOne({ key: "site-settings" }).lean())?.value as Record<string, unknown>;
     const flags = (await SettingsModel.findOne({ key: "feature-flags" }).lean())?.value as Record<string, unknown>;

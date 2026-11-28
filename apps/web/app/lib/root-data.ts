@@ -20,6 +20,7 @@ const FALLBACK: RootData = {
     addresses: { AE: "", SA: "" },
     social: { facebook: "", instagram: "", linkedin: "" },
     ga4Id: "",
+    keyFigures: [],
     flags: DEFAULT_FLAGS,
     apiUrl: "",
     turnstileSiteKey: "",

@@ -33,6 +33,13 @@ export const siteSettingsSchema = z.object({
   social: z.object({ facebook: socialUrl, instagram: socialUrl, linkedin: socialUrl }),
   defaultSeo: z.object({ title: text(70), description: text(160) }),
   analytics: z.object({ ga4Id: z.string().trim().regex(GA4_ID_PATTERN, { error: "validation.ga4Id" }).or(z.literal("")) }),
+  /**
+   * Key figures band on Home and About (PAGE-01). Real, client-approved numbers only — never invented.
+   * Empty = the site shows its built-in neutral facts (markets, supply models, services, currencies).
+   */
+  keyFigures: z
+    .array(z.object({ value: z.string().trim().min(1, { error: "validation.required" }).max(20, { error: "validation.tooLong" }), label: z.string().trim().min(1, { error: "validation.required" }).max(60, { error: "validation.tooLong" }) }))
+    .max(4, { error: "validation.tooLong" }),
 });
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 

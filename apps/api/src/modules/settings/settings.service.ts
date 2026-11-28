@@ -59,7 +59,7 @@ export function createSettingsService(cache: Cache, defaults: { [K in SettingsKe
     async getPublic() {
       const [site, countries, flags] = await Promise.all([this.get("site-settings"), this.get("country-settings"), this.get("feature-flags")]);
       return {
-        site: { companyName: site.companyName, contactEmail: site.contactEmail, phone: site.phone, whatsappNumber: site.whatsappNumber, addresses: site.addresses, social: site.social, analytics: { ga4Id: site.analytics.ga4Id } },
+        site: { companyName: site.companyName, contactEmail: site.contactEmail, phone: site.phone, whatsappNumber: site.whatsappNumber, addresses: site.addresses, social: site.social, analytics: { ga4Id: site.analytics.ga4Id }, keyFigures: site.keyFigures },
         countries: countries.countries.filter((c) => c.enabled).map(({ code, label, currency }) => ({ code, label, currency })),
         flags: {
           customerPortal: flags.customerPortal,

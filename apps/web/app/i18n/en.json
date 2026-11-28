@@ -192,7 +192,27 @@
     "ctaPrimary": "Request a quote",
     "ctaSecondary": "Chat on WhatsApp",
     "chinaLabel": "China",
-    "quoteTileBody": "Not sure which service fits? Tell us what you need and we'll advise."
+    "quoteTileBody": "Not sure which service fits? Tell us what you need and we'll advise.",
+    "quickQuote": {
+      "eyebrow": "Quick quote",
+      "title": "Get a quick quote",
+      "body": "Pick a service, describe the product and quantity, and continue to add your contact details. Every request is reviewed by our team and answered with a quotation.",
+      "service": "Service",
+      "need": "What do you need?",
+      "needPlaceholder": "e.g. 500 cartons of kitchen storage boxes for our stores in Riyadh",
+      "quantity": "Quantity",
+      "quantityPlaceholder": "e.g. 500 cartons",
+      "submit": "Continue",
+      "note": "No obligation. Prices are confirmed in your quotation."
+    },
+    "categories": {
+      "eyebrow": "Catalogue",
+      "title": "Categories we supply",
+      "body": "Browse wholesale products by category for your market.",
+      "viewAll": "View the full catalogue",
+      "products_one": "{{count}} product",
+      "products_other": "{{count}} products"
+    }
   },
   "about": {
     "metaTitle": "About BinShahid Nexus",
@@ -290,7 +310,18 @@
         }
       ],
       "formTitle": "Request products for Amazon FBA",
-      "formIntro": "Fields marked as required help us quote accurately."
+      "formIntro": "Fields marked as required help us quote accurately.",
+      "included": [
+        "Products from our FBA-eligible catalogue",
+        "Preparation to the requirements you share",
+        "Supply for the UAE or KSA marketplace",
+        "An itemised quotation before anything is confirmed"
+      ],
+      "notIncluded": [
+        "Managing your Amazon seller account or listings",
+        "No guarantee of Amazon acceptance, rankings or sales",
+        "Single-order or direct-to-consumer fulfilment"
+      ]
     },
     "noonFbn": {
       "metaTitle": "Noon FBN preparation and supply | BinShahid Nexus",
@@ -339,7 +370,18 @@
         }
       ],
       "formTitle": "Request products for Noon FBN",
-      "formIntro": "Fields marked as required help us quote accurately."
+      "formIntro": "Fields marked as required help us quote accurately.",
+      "included": [
+        "Products from our FBN-eligible catalogue",
+        "Preparation to the requirements you share",
+        "Supply for the UAE or KSA marketplace",
+        "An itemised quotation before anything is confirmed"
+      ],
+      "notIncluded": [
+        "Managing your Noon seller account or listings",
+        "No guarantee of Noon acceptance, rankings or sales",
+        "Single-order or direct-to-consumer fulfilment"
+      ]
     },
     "china": {
       "metaTitle": "China sourcing and logistics to the UAE and KSA | BinShahid Nexus",
@@ -410,7 +452,69 @@
         }
       ],
       "formTitle": "Request China sourcing and logistics",
-      "formIntro": "Approximate figures are fine — we'll confirm details with you."
+      "formIntro": "Approximate figures are fine — we'll confirm details with you.",
+      "included": [
+        "Product and supplier sourcing in China",
+        "Coordination with your existing supplier if you have one",
+        "Sea or air freight to the UAE or KSA",
+        "An itemised quotation: product, freight and destination costs"
+      ],
+      "notIncluded": [
+        "No guarantee of transit times",
+        "Anything not listed in your quotation"
+      ],
+      "shipping": {
+        "eyebrow": "Shipping options",
+        "title": "Sea or air: choosing a shipping mode",
+        "body": "The right mode depends on volume, value and how soon you need the goods. Tell us your cargo details and we recommend an option in your quotation.",
+        "transit": "Typical transit",
+        "transitQuoted": "Confirmed in your quotation",
+        "modes": {
+          "sea_fcl": {
+            "title": "Sea freight — full container (FCL)",
+            "bestFor": "Large volumes that fill a container; usually the lowest cost per unit."
+          },
+          "sea_lcl": {
+            "title": "Sea freight — shared container (LCL)",
+            "bestFor": "Smaller loads shared with other cargo; you pay for the space you use."
+          },
+          "air": {
+            "title": "Air freight",
+            "bestFor": "Urgent or high-value goods where speed matters more than cost."
+          }
+        },
+        "note": "Transit times are indicative and depend on the route, carrier and customs. Your quotation confirms the mode and timing."
+      },
+      "compliance": {
+        "eyebrow": "Product compliance",
+        "title": "Documents buyers often need",
+        "body": "Many products need conformity certificates or registration before they can be sold in the UAE or KSA. Knowing this early avoids delays.",
+        "ksa": {
+          "title": "Saudi Arabia (KSA)",
+          "items": [
+            "SABER: the Saudi platform for product conformity certificates, needed for many regulated consumer products",
+            "SFDA: registration or listing for food, cosmetics, medical devices and some other health-related products"
+          ]
+        },
+        "uae": {
+          "title": "United Arab Emirates (UAE)",
+          "items": [
+            "ECAS / EQM: UAE conformity schemes for regulated products, run by the Ministry of Industry and Advanced Technology",
+            "Some food, health and cosmetic products need registration with the relevant UAE authority"
+          ]
+        },
+        "docs": {
+          "title": "Commonly requested documents",
+          "items": [
+            "Commercial invoice and packing list",
+            "Certificate of origin",
+            "Product test reports or certificates",
+            "Safety data sheets for batteries, chemicals and similar goods"
+          ]
+        },
+        "disclaimer": "General information only — not legal or regulatory advice. Requirements change and depend on the product; please confirm with the relevant authority. We don't guarantee approvals or certificates.",
+        "cta": "Ask about your product"
+      }
     },
     "threePl": {
       "metaTitle": "3PL warehousing and fulfilment services | BinShahid Nexus",
@@ -532,7 +636,16 @@
       "formTitle": "Request virtual assistant support",
       "formIntro": "Tell us a little about your store.",
       "monthlyPrice": "{{price}} / month (indicative)",
-      "customTitle": "Need something else?"
+      "customTitle": "Need something else?",
+      "included": [
+        "The tasks agreed in your Basic, Standard or Premium package",
+        "A named point of contact",
+        "Regular updates on the work done"
+      ],
+      "notIncluded": [
+        "Access to accounts beyond what the agreed tasks need",
+        "No guarantee of sales or ranking results"
+      ]
     },
     "amazonPl": {
       "metaTitle": "Amazon private label support | BinShahid Nexus",
@@ -589,7 +702,16 @@
         }
       ],
       "formTitle": "Start an Amazon private label enquiry",
-      "formIntro": "Share where you are today — an idea is enough."
+      "formIntro": "Share where you are today — an idea is enough.",
+      "included": [
+        "Product research and supplier coordination",
+        "Brand positioning and listing content",
+        "Packaging coordination and launch preparation"
+      ],
+      "notIncluded": [
+        "No guarantee of brand registry or Amazon approvals",
+        "No guarantee of launch results or sales"
+      ]
     },
     "noonPl": {
       "metaTitle": "Noon private label and brand support | BinShahid Nexus",
@@ -642,7 +764,17 @@
         }
       ],
       "formTitle": "Start a Noon private label enquiry",
-      "formIntro": "Share where you are today — an idea is enough."
+      "formIntro": "Share where you are today — an idea is enough.",
+      "included": [
+        "Listing and catalogue content preparation",
+        "Brand presentation",
+        "Packaging and label coordination",
+        "Guidance on Noon brand requirements"
+      ],
+      "notIncluded": [
+        "No guarantee of Noon approvals",
+        "No guarantee of launch results or sales"
+      ]
     },
     "threePlServices": {
       "warehousing": "Warehousing",
@@ -683,7 +815,10 @@
       "catalogue_management": "Updates, variations and catalogue clean-ups.",
       "store_operations": "Day-to-day tasks that keep your store running.",
       "customer_order_support": "Replies to customer messages and order queries."
-    }
+    },
+    "includedTitle": "What's included",
+    "notIncludedTitle": "Not included",
+    "includedNote": "The exact scope is confirmed in your quotation."
   },
   "sections": {
     "faqTitle": "Frequently asked questions",
@@ -884,7 +1019,40 @@
       "Add products and quantities to your RFQ basket.",
       "Submit your RFQ with your preferred supply model.",
       "Receive a quotation to review and accept."
-    ]
+    ],
+    "compare": {
+      "eyebrow": "Supply models",
+      "title": "Which supply model fits your request?",
+      "body": "Every RFQ uses one of three supply models. Choose the one that matches where the stock needs to go — our team confirms the details in your quotation.",
+      "caption": "Comparison of the three supply models",
+      "rows": {
+        "bestFor": "Best for",
+        "weHandle": "What we do",
+        "youHandle": "What you do",
+        "goesTo": "Stock goes to"
+      },
+      "models": {
+        "wholesale": {
+          "bestFor": "Retailers, distributors and businesses buying stock in bulk",
+          "weHandle": "Supply the quoted products in the agreed quantities",
+          "youHandle": "Confirm the quotation and receive the stock",
+          "goesTo": "Your business"
+        },
+        "amazon_fba": {
+          "bestFor": "Amazon sellers stocking FBA-eligible products",
+          "weHandle": "Supply eligible products prepared to the requirements you share",
+          "youHandle": "Manage your Amazon account, listings and shipment plan",
+          "goesTo": "Amazon fulfilment, as agreed in your quotation"
+        },
+        "noon_fbn": {
+          "bestFor": "Noon sellers stocking FBN-eligible products",
+          "weHandle": "Supply eligible products prepared to the requirements you share",
+          "youHandle": "Manage your Noon account, listings and shipment plan",
+          "goesTo": "Noon fulfilment, as agreed in your quotation"
+        }
+      },
+      "note": "Marketplace acceptance depends on Amazon's and Noon's own rules. We don't offer single-order fulfilment."
+    }
   },
   "product": {
     "sku": "SKU",

@@ -86,6 +86,7 @@ function SettingsForm<K extends SettingsKey>({ settingsKey, value }: { settingsK
         {!canEdit && <Alert tone="info">{t("settings.readOnly")}</Alert>}
         <fieldset disabled={!canEdit || save.isPending} className="flex flex-col gap-5">
           {settingsKey === "site-settings" && <SiteFields register={form.register} errors={form.formState.errors} />}
+          {settingsKey === "site-settings" && <KeyFigureFields form={form} />}
           {settingsKey === "feature-flags" && <FlagFields register={form.register} />}
           {settingsKey === "country-settings" && <CountryFields register={form.register} />}
           {settingsKey === "notification-settings" && <NotifyFields register={form.register} />}
@@ -221,6 +222,37 @@ function AiFields({ register }: { register: Reg }) {
         <Textarea id="ai-disclaimer" {...register("disclaimer")} />
       </Field>
     </div>
+  );
+}
+
+/** A6: up to four key figures for Home/About. Real, client-approved numbers only; none = built-in neutral facts. */
+function KeyFigureFields({ form }: { form: ReturnType<typeof useForm<FieldValues>> }) {
+  const { t } = useTranslation();
+  const { fields, append, remove } = useFieldArray({ control: form.control, name: "keyFigures" });
+  const errors = form.formState.errors as Record<string, unknown>;
+  return (
+    <fieldset className="flex flex-col gap-3 border-t border-border pt-5">
+      <legend className="text-sm font-semibold">{t("settings.figures.title")}</legend>
+      <p className="text-sm text-muted-foreground">{t("settings.figures.hint")}</p>
+      {fields.map((f, i) => (
+        <div key={f.id} className="grid grid-cols-[1fr_2fr_auto] items-end gap-2">
+          <Field id={`kf-v-${i}`} label={t("settings.figures.value")} error={err(errors, `keyFigures.${i}.value`)}>
+            <Input id={`kf-v-${i}`} {...form.register(`keyFigures.${i}.value`)} />
+          </Field>
+          <Field id={`kf-l-${i}`} label={t("settings.figures.label")} error={err(errors, `keyFigures.${i}.label`)}>
+            <Input id={`kf-l-${i}`} {...form.register(`keyFigures.${i}.label`)} />
+          </Field>
+          <Button type="button" variant="ghost" size="icon" onClick={() => remove(i)} aria-label={t("settings.figures.remove")}>
+            <Trash2 aria-hidden="true" />
+          </Button>
+        </div>
+      ))}
+      {fields.length < 4 && (
+        <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => append({ value: "", label: "" })}>
+          <Plus aria-hidden="true" /> {t("settings.figures.add")}
+        </Button>
+      )}
+    </fieldset>
   );
 }
 
