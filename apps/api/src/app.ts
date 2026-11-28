@@ -114,12 +114,12 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   });
   // /v1/admin/*: session → CSRF → public auth routes → requireAdmin → role-checked routes.
   const authService = createAuthService({ totpKey: env.TOTP_ENCRYPTION_KEY ?? DEV_TOTP_KEY });
-  const auth = authRoutes(authService, env.ADMIN_SESSION_COOKIE, rateLimiter("login", redis), rateLimiter("loginAccount", redis));
+  const auth = authRoutes(authService, env.ADMIN_SESSION_COOKIE, rateLimiter("login", redis), rateLimiter("loginAccount", redis), { totpRequired: env.ADMIN_2FA_REQUIRED });
   const admin = express.Router();
   admin.use(adminSession(env, redis));
   admin.use(csrfProtection);
   admin.use(auth.publicRouter);
-  admin.use(requireAdmin(authService.findActive, env.ADMIN_SESSION_COOKIE));
+  admin.use(requireAdmin(authService.findActive, env.ADMIN_SESSION_COOKIE, { totpRequired: env.ADMIN_2FA_REQUIRED }));
   admin.use(auth.privateRouter);
   admin.use(adminsRoutes());
   admin.use(settingsAdminRoutes(settingsService));

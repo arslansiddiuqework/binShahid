@@ -9,6 +9,8 @@ export interface AdminUser {
   roles: AdminRole[];
   status: "active" | "disabled";
   totpEnabled: boolean;
+  /** Set by the API: 2FA must be set up before anything else (off in local dev when ADMIN_2FA_REQUIRED=false). */
+  mustEnrolTotp?: boolean;
   lastLoginAt?: string;
 }
 
@@ -61,7 +63,8 @@ export function hasRole(user: AdminUser | null | undefined, roles: readonly Admi
   return roles.length === 0 ? false : roles.some((r) => user.roles.includes(r));
 }
 
-/** super_admin and accounts must set up 2FA before using anything else (matches the API rule). */
+/** super_admin and accounts must set up 2FA before using anything else. The API decides (see requireAdmin). */
 export function mustEnrolTotp(user: AdminUser | null | undefined): boolean {
-  return !!user && !user.totpEnabled && user.roles.some((r) => TOTP_REQUIRED_ROLES.includes(r));
+  if (!user) return false;
+  return user.mustEnrolTotp ?? (!user.totpEnabled && user.roles.some((r) => TOTP_REQUIRED_ROLES.includes(r)));
 }

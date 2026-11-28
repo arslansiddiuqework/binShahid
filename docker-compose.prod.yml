@@ -10,6 +10,8 @@ x-common: &common
       required: true
   environment:
     NODE_ENV: production
+    # 2FA for super_admin and accounts is always on in production (the API won't start otherwise).
+    ADMIN_2FA_REQUIRED: "true"
   read_only: true
   tmpfs: [/tmp]
   security_opt: ["no-new-privileges:true"]

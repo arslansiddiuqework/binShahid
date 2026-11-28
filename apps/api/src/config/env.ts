@@ -29,6 +29,14 @@ const baseSchema = z.object({
   TOTP_ENCRYPTION_KEY: z.string().optional(),
   CUSTOMER_PORTAL_ENABLED: bool,
   ADMIN_SESSION_COOKIE: z.string().default("bst_admin"),
+  /**
+   * 2FA for super_admin and accounts (SEC-02). Local development may set "false" to sign in with a
+   * password only; production refuses to start with it off.
+   */
+  ADMIN_2FA_REQUIRED: z
+    .enum(["true", "false"])
+    .default("true")
+    .transform((v) => v === "true"),
   /** Fallback team recipients when notification-settings has none (Q-05). */
   NOTIFY_EMAILS: csv,
   /** Required in production: without it every public form and chat spam check would pass. */
@@ -76,6 +84,7 @@ export function parseEnv(source: Record<string, string | undefined> = process.en
     const missing = (["SESSION_SECRET", "CSRF_SECRET", "TOTP_ENCRYPTION_KEY", "TURNSTILE_SECRET_KEY"] as const).filter((k) => !env[k]);
     if (missing.length) throw new Error(`Missing required production secrets: ${missing.join(", ")}`);
     if (env.CORS_ORIGINS.length === 0) throw new Error("CORS_ORIGINS must be set in production");
+    if (!env.ADMIN_2FA_REQUIRED) throw new Error("ADMIN_2FA_REQUIRED can't be false in production");
   }
   return {
     ...env,

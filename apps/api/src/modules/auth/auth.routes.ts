@@ -8,8 +8,8 @@ import { createAuthController } from "./auth.controller.ts";
  * /v1/admin/auth/* (T0.05). `loginLimiter` is the Redis-backed login rate limit.
  * Login and the CSRF endpoint are public; everything else needs a session (requireAdmin upstream).
  */
-export function authRoutes(service: AuthService, cookieName: string, loginLimiter: RequestHandler, accountLimiter?: RequestHandler) {
-  const c = createAuthController(service, cookieName);
+export function authRoutes(service: AuthService, cookieName: string, loginLimiter: RequestHandler, accountLimiter?: RequestHandler, opts: { totpRequired: boolean } = { totpRequired: true }) {
+  const c = createAuthController(service, cookieName, opts);
   const publicRouter = Router();
   publicRouter.get("/auth/csrf", c.csrf);
   const limiters = accountLimiter ? [loginLimiter, accountLimiter] : [loginLimiter];

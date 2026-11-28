@@ -11,6 +11,12 @@
 
 ## Log
 
+### 2026-11-28 — Dev-only switch for admin 2FA
+- Owner asked to sign in to the local admin without 2FA. New env `ADMIN_2FA_REQUIRED` (default `true`). The dev compose sets it to `false`; production compose pins `true`, and the API refuses to start in production with `false`. `requireAdmin` and the login/me responses (`admin.mustEnrolTotp`) use it, so the admin app unlocks its menu. Admins can still turn on 2FA under Security.
+- The dev admin's 2FA (set up during Phase 0 browser testing; the owner never had the key) was cleared in the local dev DB at the owner's request.
+- Admin sidebar note no longer lists "content" as a later-phase section.
+- Tests: env test (prod refuses false), 2 auth integration tests. `pnpm check` green; integration 81/81.
+
 ### 2026-11-28 — Fix: service pages showed 404 when opened from a link
 - Cause: client-side navigation loads page data from `/<page>.data` (React Router single fetch). The shared service-page loader looked up the page by `request.url` pathname, which still ended in `.data`, so all 7 service pages fell through to 404. Direct loads (and every E2E test, which used `goto`) worked. Fixed in `routes/service.tsx`; new E2E test clicks into a service page from Home.
 - Dev stack: the web and admin containers ran through `pnpm exec`, whose pnpm 12 pre-run dependency check looks in a different store than `deps` installs to; on an SSR reload it made the container exit, and nothing restarted it. They now run the binaries directly, and api/worker/web/admin have `restart: unless-stopped` (dev compose only).

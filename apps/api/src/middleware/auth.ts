@@ -22,7 +22,12 @@ const ENROLMENT_PATHS = new Set(["/auth/me", "/auth/logout", "/auth/2fa/setup", 
  * Requires an admin session and re-checks the admin on every request, so disabling an admin or
  * changing roles takes effect immediately (ADR-007).
  */
-export function requireAdmin(findActive: FindActiveAdmin, cookieName: string): RequestHandler {
+/** True when this admin must set up 2FA before using anything else. `required` is env ADMIN_2FA_REQUIRED. */
+export function mustEnrolTotp(admin: { roles: string[]; totpEnabled?: boolean | null }, required: boolean): boolean {
+  return required && !admin.totpEnabled && admin.roles.some((r) => TOTP_REQUIRED_ROLES.includes(r as AdminRole));
+}
+
+export function requireAdmin(findActive: FindActiveAdmin, cookieName: string, opts: { totpRequired: boolean } = { totpRequired: true }): RequestHandler {
   return async (req, res, next) => {
     const id = req.session?.adminId;
     if (!id) return next(unauthorized());
@@ -33,8 +38,7 @@ export function requireAdmin(findActive: FindActiveAdmin, cookieName: string): R
       return next(unauthorized());
     }
     req.session.roles = admin.roles as AdminRole[];
-    const mustEnrol = !admin.totpEnabled && admin.roles.some((r) => TOTP_REQUIRED_ROLES.includes(r as AdminRole));
-    if (mustEnrol && !ENROLMENT_PATHS.has(req.path)) {
+    if (mustEnrolTotp(admin, opts.totpRequired) && !ENROLMENT_PATHS.has(req.path)) {
       return next(forbiddenWithCode("totp_enrollment_required", "Set up two-factor authentication to continue"));
     }
     next();

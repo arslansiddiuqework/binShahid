@@ -3,7 +3,7 @@
 Run at the end of every phase (`/phase-review`). Tick only with evidence (test name, screenshot, or command output).
 
 ## Authentication & access
-- [x] Admin login: strong password policy, rate-limited, lockout, optional TOTP 2FA (required for super_admin & accounts) — argon2id, 5/IP + 10/account per 15 min, TOTP replay-proof; `auth.int.test.ts`
+- [x] Admin login: strong password policy, rate-limited, lockout, optional TOTP 2FA (required for super_admin & accounts) — argon2id, 5/IP + 10/account per 15 min, TOTP replay-proof; `auth.int.test.ts`. `ADMIN_2FA_REQUIRED=false` relaxes 2FA in local dev only; production refuses to start with it (`env.test.ts`)
 - [ ] Customer login (if Q-04 enabled): email verification, password reset, rate-limited
 - [ ] Every `/v1/admin/*` route has `requireRole(...)`; every `/v1/portal/*` query filters by session `customerId` — admin part ✅ (`rbac.test.ts`, Phase 1 audit); portal arrives with Q-04
 - [ ] Serialisers remove admin-only fields (internalNotes, stockQty, cost lines) from public and portal responses

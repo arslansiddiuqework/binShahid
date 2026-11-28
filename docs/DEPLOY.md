@@ -30,6 +30,7 @@ Start from `.env.example` and set at least:
 | `REDIS_URL` | Managed Redis (`rediss://…`) — or `redis://:PASSWORD@redis:6379` with `--profile selfhost` and `REDIS_PASSWORD` |
 | `SESSION_SECRET`, `CSRF_SECRET` | Long random strings (`openssl rand -base64 48`) |
 | `TOTP_ENCRYPTION_KEY` | 32 bytes, base64 (`openssl rand -base64 32`). **Keep a backup** — losing it disables every admin's 2FA |
+| `ADMIN_2FA_REQUIRED` | Leave `true` (the default). The API refuses to start with `false` in production; `false` is only for local development |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | From the Cloudflare Turnstile dashboard for the site's domain. **Required** — the API refuses to start in production without the secret (spam check on forms and chat) |
 | `EMAIL_PROVIDER`, `RESEND_API_KEY`, `EMAIL_FROM` | `resend` in staging/production |
 | `STORAGE_PROVIDER`, `S3_*` | Cloudflare R2 or AWS S3 bucket (private) |

@@ -155,6 +155,22 @@ describe("required 2FA and account lockout (docs/08-SECURITY-CHECKLIST.md)", () 
     await agent.post("/v1/admin/auth/2fa/setup").set("x-csrf-token", csrf).expect(200);
   });
 
+  it("lets a super admin in without 2FA when ADMIN_2FA_REQUIRED is off (local development only)", async () => {
+    const relaxed = createApp({ env: parseEnv({ NODE_ENV: "test", TOTP_ENCRYPTION_KEY: TOTP_KEY, ADMIN_2FA_REQUIRED: "false" }), logger: createLogger("silent"), redis });
+    await service.createAdmin({ name: "Dev super", email: "devsuper@example.com", password: PASSWORD, roles: ["super_admin"] });
+    const agent = request.agent(relaxed);
+    const csrf = (await agent.get("/v1/admin/auth/csrf").expect(200)).body.csrfToken as string;
+    const res = await agent.post("/v1/admin/auth/login").set("x-csrf-token", csrf).send({ email: "devsuper@example.com", password: PASSWORD }).expect(200);
+    expect(res.body.admin.mustEnrolTotp).toBe(false);
+    await agent.get("/v1/admin/admins").expect(200);
+  });
+
+  it("tells the admin app when 2FA must be set up", async () => {
+    const { agent } = await login("newsuper@example.com");
+    const me = await agent.get("/v1/admin/auth/me").expect(200);
+    expect(me.body.admin.mustEnrolTotp).toBe(true);
+  });
+
   it("doesn't require 2FA for roles outside super_admin / accounts", async () => {
     const { agent } = await login("sales@example.com");
     await agent.get("/v1/admin/settings").expect(200);

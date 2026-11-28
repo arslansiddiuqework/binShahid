@@ -25,4 +25,12 @@ describe("parseEnv (T0.10)", () => {
       parseEnv({ NODE_ENV: "production", SESSION_SECRET: "x".repeat(40), CSRF_SECRET: "y".repeat(20), TOTP_ENCRYPTION_KEY: "k", TURNSTILE_SECRET_KEY: "t" }),
     ).toThrow(/CORS_ORIGINS/);
   });
+
+  it("requires admin 2FA unless switched off outside production (SEC-02)", () => {
+    expect(parseEnv({ NODE_ENV: "test" }).ADMIN_2FA_REQUIRED).toBe(true);
+    expect(parseEnv({ NODE_ENV: "development", ADMIN_2FA_REQUIRED: "false" }).ADMIN_2FA_REQUIRED).toBe(false);
+    const prod = { NODE_ENV: "production", SESSION_SECRET: "x".repeat(40), CSRF_SECRET: "y".repeat(20), TOTP_ENCRYPTION_KEY: "k", TURNSTILE_SECRET_KEY: "t", CORS_ORIGINS: "https://example.com" };
+    expect(parseEnv(prod).ADMIN_2FA_REQUIRED).toBe(true);
+    expect(() => parseEnv({ ...prod, ADMIN_2FA_REQUIRED: "false" })).toThrow(/ADMIN_2FA_REQUIRED/);
+  });
 });
