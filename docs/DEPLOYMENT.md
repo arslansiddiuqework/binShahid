@@ -28,7 +28,7 @@ Caddy setup). Leave `VITE_API_URL` unset.
 
 ## 2. Render (API + worker + Redis)
 1. Render → **New → Blueprint** → pick the GitHub repo → it reads `render.yaml`.
-2. Fill in the `sync: false` values (same values for the API and the worker).
+2. Fill in the `sync: false` values (same values for the API and the worker). Email and storage start as `mock`; switch them to `resend` / `s3` in the env group once Resend and R2 exist.
 3. After the first deploy: **binshahid-api → Settings → Custom Domains** shows the DNS record for
    `api.binshahidnexus.com`.
 4. Create the first super admin from **binshahid-api → Shell**: `node dist/seed/create-admin.js`.

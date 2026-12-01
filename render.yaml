@@ -28,10 +28,12 @@ envVarGroups:
         value: binshahid-media
       - key: S3_FORCE_PATH_STYLE
         value: "true"
+      # mock until Cloudflare R2 is set up (then: s3 + S3_ENDPOINT/S3_ACCESS_KEY_ID/S3_SECRET_ACCESS_KEY).
       - key: STORAGE_PROVIDER
-        value: s3
+        value: mock
+      # mock until Resend is set up (then: resend + RESEND_API_KEY). Mock logs emails instead of sending.
       - key: EMAIL_PROVIDER
-        value: resend
+        value: mock
       - key: EMAIL_FROM
         value: "BinShahid Nexus <no-reply@binshahidnexus.com>"
       - key: AI_PROVIDER
@@ -71,11 +73,7 @@ services:
       - { key: TOTP_ENCRYPTION_KEY, sync: false }
       - { key: TURNSTILE_SECRET_KEY, sync: false }
       - { key: NOTIFY_EMAILS, sync: false }
-      - { key: RESEND_API_KEY, sync: false }
       - { key: ANTHROPIC_API_KEY, sync: false }
-      - { key: S3_ENDPOINT, sync: false }
-      - { key: S3_ACCESS_KEY_ID, sync: false }
-      - { key: S3_SECRET_ACCESS_KEY, sync: false }
 
   - type: worker
     name: binshahid-worker
@@ -94,11 +92,7 @@ services:
       - { key: TOTP_ENCRYPTION_KEY, sync: false }
       - { key: TURNSTILE_SECRET_KEY, sync: false }
       - { key: NOTIFY_EMAILS, sync: false }
-      - { key: RESEND_API_KEY, sync: false }
       - { key: ANTHROPIC_API_KEY, sync: false }
-      - { key: S3_ENDPOINT, sync: false }
-      - { key: S3_ACCESS_KEY_ID, sync: false }
-      - { key: S3_SECRET_ACCESS_KEY, sync: false }
 
   - type: keyvalue
     name: binshahid-redis
