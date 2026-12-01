@@ -103,7 +103,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 <h3 className="text-lg font-bold">{t(`home.heroCards.${c.key}.title`)}</h3>
                 <p className="text-sm leading-relaxed text-body">{t(`home.heroCards.${c.key}.body`)}</p>
                 <Link to={c.to} className="mt-auto inline-flex w-fit items-center gap-1 font-bold text-teal-700 hover:underline">
-                  {t(`home.heroCards.${c.key}.cta`)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+                  {t(`home.heroCards.${c.key}.cta`)}
+                  {/* Visible text follows the brand guide; the hidden part gives the link a descriptive name. */}
+                  <span className="sr-only"> – {t(`home.heroCards.${c.key}.title`)}</span>
+                  <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </li>
             ))}

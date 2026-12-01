@@ -11,6 +11,16 @@
 
 ## Log
 
+### 2026-12-01 — T1.31–T1.33 Client brand system, header/home, product page
+- Owner supplied the brand and design guide, logo files and a product page sample (archived in `docs/source/` and `docs/brand/`; decisions in ADR-014). The functional scope in the guide is unchanged from 27 Nov.
+- T1.31: supplied SVG logos (primary on light, reversed on navy) and favicons in web and admin; brand colours mapped onto the existing token names; Inter only (Plus Jakarta removed); guide type scale; buttons/inputs ≥ 44 px with 8 px radius, cards 12 px, teal focus outline, 1200 px content width; share images regenerated with the reversed logo.
+- T1.32: one-line desktop header with a "Services" disclosure menu (keyboard: Enter, Escape returns focus); the duplicate header quote button removed; hero "Serving UAE and Saudi Arabia" with Get a Quote / Chat on WhatsApp; three service cards; navy footer.
+- T1.33: product page per the sample's visitor view (stock-in-market and SKU tags, Front/Side/Pack/Carton gallery, price box with MOQ and three actions, full-width specifications). Logged-in view waits for T2.14.
+- Fixes on the way: header overflow at 1024 px and 375 px (tightened between 1024–1279 px; flag-only market selector on phones); quantity label kept as plain "Quantity"; Lighthouse link-text on "Learn more" (hidden card title added to each link).
+- Checks: `pnpm check` green; E2E 123/123 incl. axe at 375/768/1280 (new keyboard test for the Services menu); Lighthouse mobile on a production build: 100/100/100/100 on all 10 pages.
+- Note: most of this work was committed as e25a9e7 outside this conversation's own commit step; the final home link-text fix and this log entry are in the follow-up commit.
+- Still needed from the client (Q-12): product and team photos, founder bio/photo, company address, licence number.
+
 ### 2026-11-28 — Dev-only switch for admin 2FA
 - Owner asked to sign in to the local admin without 2FA. New env `ADMIN_2FA_REQUIRED` (default `true`). The dev compose sets it to `false`; production compose pins `true`, and the API refuses to start in production with `false`. `requireAdmin` and the login/me responses (`admin.mustEnrolTotp`) use it, so the admin app unlocks its menu. Admins can still turn on 2FA under Security.
 - The dev admin's 2FA (set up during Phase 0 browser testing; the owner never had the key) was cleared in the local dev DB at the owner's request.
