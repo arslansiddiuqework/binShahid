@@ -14,10 +14,10 @@ export function Eyebrow({ children, tone = "dark" }: { children: ReactNode; tone
     <p
       className={cn(
         "inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em]",
-        tone === "dark" ? "text-saffron-700" : "text-saffron-400",
+        tone === "dark" ? "text-teal-700" : "text-teal-300",
       )}
     >
-      <span className={cn("h-px w-6", tone === "dark" ? "bg-saffron-600" : "bg-saffron-400")} aria-hidden="true" />
+      <span className="h-0.5 w-6 rounded-full bg-saffron-500" aria-hidden="true" />
       {children}
     </p>
   );
@@ -43,7 +43,7 @@ export function SectionHeading({
   return (
     <div className={cn("flex max-w-2xl flex-col gap-3", align === "center" && "mx-auto items-center text-center", className)}>
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
-      <Tag className={cn("text-3xl font-extrabold tracking-tight sm:text-4xl", tone === "light" && "text-white")}>{title}</Tag>
+      <Tag className={cn("text-[1.625rem] font-extrabold leading-[1.2] tracking-tight lg:text-[2rem]", tone === "light" && "text-white")}>{title}</Tag>
       {body && <p className={cn("text-base leading-relaxed sm:text-lg", tone === "dark" ? "text-muted-foreground" : "text-ink-200")}>{body}</p>}
     </div>
   );
@@ -104,7 +104,7 @@ export function PageHero({
         <div className="flex animate-rise flex-col gap-5">
           {crumbs && <Breadcrumbs items={crumbs} />}
           {eyebrow && <Eyebrow tone="light">{eyebrow}</Eyebrow>}
-          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">{title}</h1>
+          <h1 className="text-[2.125rem] font-extrabold leading-[1.15] tracking-tight text-white lg:text-[3.25rem]">{title}</h1>
           {intro && <p className="max-w-2xl text-base leading-relaxed text-ink-200 sm:text-lg">{intro}</p>}
           {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
           {children}
@@ -223,7 +223,7 @@ export function CtaBand() {
   const { config } = useRootData();
   return (
     <section className="container-page py-16 sm:py-20">
-      <div className="relative overflow-hidden rounded-[2rem] bg-ink-900 px-6 py-12 text-white sm:px-12 sm:py-16">
+      <div className="relative overflow-hidden rounded-card bg-ink-900 px-6 py-12 text-white sm:px-12 sm:py-16">
         <div className="pattern-stars absolute inset-0" aria-hidden="true" />
         <div className="cta-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">

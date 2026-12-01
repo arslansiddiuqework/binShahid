@@ -69,8 +69,8 @@ export default function About({ loaderData }: Route.ComponentProps) {
 
       {/* Founder (PAGE-01) */}
       <Section tone="white">
-        <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-sand-200 bg-sand-50 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div role="img" aria-label={t("about.founderPhotoAlt")} className="relative mx-auto flex aspect-[4/5] w-full max-w-xs items-end justify-center overflow-hidden rounded-[1.5rem] bg-gradient-to-b from-ink-800 to-ink-950">
+        <div className="grid items-center gap-10 overflow-hidden rounded-card border border-sand-200 bg-sand-50 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div role="img" aria-label={t("about.founderPhotoAlt")} className="relative mx-auto flex aspect-[4/5] w-full max-w-xs items-end justify-center overflow-hidden rounded-card bg-gradient-to-b from-ink-800 to-ink-950">
             <div className="pattern-stars absolute inset-0" aria-hidden="true" />
             <UserRound className="relative mb-10 size-40 text-ink-600" strokeWidth={1} aria-hidden="true" />
             <span className="absolute bottom-4 start-4 rounded-full bg-white/10 px-3 py-1 text-[11px] text-ink-200 backdrop-blur">{t("common.placeholderImage")}</span>

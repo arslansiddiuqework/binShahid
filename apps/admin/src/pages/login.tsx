@@ -34,13 +34,10 @@ export function LoginPage() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-secondary px-4">
       <div className="pattern-stars absolute inset-0" aria-hidden="true" />
-      <div className="relative w-full max-w-md rounded-[1.75rem] bg-card p-6 shadow-lift sm:p-8">
-        <div className="flex items-center gap-3">
-          <img src="/favicon.svg" alt="" className="size-10" />
-          <div>
-            <p className="font-display font-extrabold">{t("app.title")}</p>
-            <p className="text-xs text-muted-foreground">{t("app.subtitle")}</p>
-          </div>
+      <div className="relative w-full max-w-md rounded-card bg-card p-6 shadow-lift sm:p-8">
+        <div className="flex flex-col gap-1.5">
+          <img src="/brand/logo-primary.svg" alt={t("app.logoAlt")} width={160} height={42} />
+          <p className="text-xs text-muted-foreground">{t("app.subtitle")}</p>
         </div>
         <h1 className="mt-6 text-xl font-extrabold">{t("auth.signInTitle")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t("auth.signInBody")}</p>

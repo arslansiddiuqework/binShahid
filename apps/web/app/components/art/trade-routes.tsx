@@ -6,7 +6,7 @@ export function TradeRoutesArt() {
   const { t } = useTranslation();
   return (
     <div className="relative mx-auto aspect-[5/4] w-full max-w-xl">
-      <div className="absolute inset-0 rounded-[2rem] border border-white/10 bg-gradient-to-br from-ink-800/80 to-ink-950/80 shadow-2xl backdrop-blur" />
+      <div className="absolute inset-0 rounded-card border border-white/10 bg-gradient-to-br from-ink-800/80 to-ink-950/80 shadow-2xl backdrop-blur" />
       <svg viewBox="0 0 500 400" className="absolute inset-0 size-full" role="img" aria-label={t("home.heroArtAlt")}>
         <defs>
           <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">

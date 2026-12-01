@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Bot, Coins, LockKeyhole, MessageCircle, MessageSquareQuote } from "lucide-react";
-import { COUNTRIES, COUNTRY_CURRENCY, type StockStatus } from "@binshahid/shared/enums";
+import { COUNTRIES, COUNTRY_CURRENCY, type Country, type StockStatus } from "@binshahid/shared/enums";
 import { formatMoney } from "@binshahid/shared/money";
 import { ProductImage } from "~/components/art/product-image";
 import { CountryForm, Flag } from "~/components/layout/country-selector";
@@ -21,12 +21,13 @@ const STOCK_TONE: Record<StockStatus, "teal" | "amber" | "muted" | "red"> = {
   out_of_stock: "red",
 };
 
-export function StockBadge({ status }: { status: StockStatus }) {
+export function StockBadge({ status, country, solid }: { status: StockStatus; country?: Country; solid?: boolean }) {
   const { t } = useTranslation();
+  const label = t(`catalogue.stock.${status}`);
   return (
-    <Badge tone={STOCK_TONE[status]}>
+    <Badge tone={solid && status === "in_stock" ? "tealSolid" : STOCK_TONE[status]}>
       <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-      {t(`catalogue.stock.${status}`)}
+      {country ? t("catalogue.stockIn", { status: label, country: t(`country.${country}`) }) : label}
     </Badge>
   );
 }
@@ -73,20 +74,19 @@ export function ProductCard({ product }: { product: PublicProduct }) {
  * Shown instead of prices to visitors (CAT-02, updated scope §3): prices are for registered, logged-in
  * customers only, so visitors get Get a Quote, WhatsApp and the assistant.
  */
-export function PriceGate({ productName }: { productName: string }) {
+/** Visitor price box (product page sample): prices are for registered customers; quote, WhatsApp or AI assistant instead (CAT-02). */
+export function PriceGate({ productName, moq }: { productName: string; moq?: number }) {
   const { t } = useTranslation();
   const { config } = useRootData();
   const wa = whatsappHref(config.whatsappNumber, t("priceGate.whatsappMessage", { product: productName }));
   return (
-    <div className="flex flex-col gap-4 px-5 py-5">
-      <p className="flex items-start gap-3 text-sm text-body">
-        <LockKeyhole className="mt-0.5 size-5 shrink-0 text-saffron-700" aria-hidden="true" />
-        <span>
-          <span className="block font-display text-lg font-bold text-ink-900">{t("priceGate.title")}</span>
-          {t("priceGate.body")}
-        </span>
-      </p>
-      <div className="grid gap-2 sm:grid-cols-3">
+    <div className="flex flex-col gap-3">
+      <h2 className="flex items-center gap-2 text-xl font-bold">
+        <LockKeyhole className="size-5 shrink-0 text-teal-700" aria-hidden="true" /> {t("priceGate.title")}
+      </h2>
+      {moq !== undefined && <p className="text-body">{t("product.moqLine", { moq: moq.toLocaleString("en-US") })}</p>}
+      <p className="text-sm text-muted-foreground">{t("priceGate.body")}</p>
+      <div className="mt-1 flex flex-wrap gap-2">
         <Button asChild>
           <a href="#qty">
             <MessageSquareQuote aria-hidden="true" /> {t("priceGate.quote")}
@@ -97,7 +97,7 @@ export function PriceGate({ productName }: { productName: string }) {
             <MessageCircle aria-hidden="true" /> {t("priceGate.whatsapp")}
           </a>
         </Button>
-        <Button variant="outline" onClick={openChat}>
+        <Button variant="navy" onClick={openChat}>
           <Bot aria-hidden="true" /> {t("priceGate.assistant")}
         </Button>
       </div>
@@ -109,7 +109,7 @@ export function PriceGate({ productName }: { productName: string }) {
 export function CountryGate() {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto max-w-3xl rounded-[2rem] border border-sand-200 bg-white p-6 text-center shadow-lift sm:p-10">
+    <div className="mx-auto max-w-3xl rounded-card border border-sand-200 bg-white p-6 text-center shadow-lift sm:p-10">
       <div className="flex justify-center">
         <Eyebrow>{t("country.gateEyebrow")}</Eyebrow>
       </div>

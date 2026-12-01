@@ -11,10 +11,10 @@ export function SiteFooter({ onCookieSettings }: { onCookieSettings: () => void 
   const { t } = useTranslation();
   const { config } = useRootData();
   const year = new Date().getFullYear();
-  const linkCls = "text-sm text-ink-200 transition hover:text-saffron-400";
+  const linkCls = "text-sm text-ink-200 transition hover:text-teal-300";
 
   return (
-    <footer className="relative overflow-hidden bg-ink-950 text-ink-200">
+    <footer className="relative overflow-hidden bg-ink-900 text-ink-200">
       <div className="pattern-stars absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="container-page relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div className="flex flex-col gap-4">
@@ -80,7 +80,7 @@ export function SiteFooter({ onCookieSettings }: { onCookieSettings: () => void 
             <li>
               <a
                 href={whatsappHref(config.whatsappNumber)}
-                className="inline-flex items-center gap-2.5 text-ink-200 hover:text-saffron-400"
+                className="inline-flex items-center gap-2.5 text-ink-200 hover:text-teal-300"
                 {...(config.whatsappNumber ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
                 <MessageCircle className="size-4 text-saffron-500" aria-hidden="true" />

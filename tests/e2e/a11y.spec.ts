@@ -52,6 +52,16 @@ test("a11y: mobile menu and chat panel open", async ({ page }, info) => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await audit(page, `menu @ ${info.project.name}`);
     await page.keyboard.press("Escape");
+  } else {
+    // Desktop "Services" menu, opened from the keyboard.
+    const services = page.getByRole("navigation", { name: "Main navigation" }).first().getByRole("button", { name: "Services" });
+    await services.focus();
+    await page.keyboard.press("Enter");
+    await expect(services).toHaveAttribute("aria-expanded", "true");
+    await audit(page, `services menu @ ${info.project.name}`);
+    await page.keyboard.press("Escape");
+    await expect(services).toHaveAttribute("aria-expanded", "false");
+    await expect(services).toBeFocused();
   }
   await page.getByRole("button", { name: "Open chat assistant" }).click();
   await audit(page, `chat @ ${info.project.name}`);

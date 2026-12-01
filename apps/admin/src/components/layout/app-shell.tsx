@@ -103,12 +103,10 @@ export function AppShell() {
 function Brand() {
   const { t } = useTranslation();
   return (
-    <div className="relative flex items-center gap-2.5">
-      <img src="/favicon.svg" alt="" className="size-9" />
-      <div>
-        <p className="font-display text-sm font-extrabold text-white">{t("app.title")}</p>
-        <p className="text-[11px] text-ink-300">{t("app.subtitle")}</p>
-      </div>
+    <div className="relative flex flex-col gap-1.5">
+      {/* Reversed client logo on the navy sidebar (brand guide); never below 140 px wide. */}
+      <img src="/brand/logo-reversed.svg" alt={t("app.logoAlt")} width={144} height={38} style={{ minWidth: 140 }} />
+      <p className="text-[11px] text-ink-300">{t("app.subtitle")}</p>
     </div>
   );
 }

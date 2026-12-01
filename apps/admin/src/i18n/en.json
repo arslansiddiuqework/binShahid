@@ -1,7 +1,8 @@
 {
   "app": {
     "title": "BinShahid Admin",
-    "subtitle": "Staff dashboard · UAE and KSA"
+    "subtitle": "Admin panel · UAE and KSA",
+    "logoAlt": "BinShahid Nexus"
   },
   "nav": {
     "main": "Admin navigation",

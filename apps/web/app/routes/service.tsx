@@ -120,7 +120,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
           </>
         }
         aside={
-          <div className="relative rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md sm:p-8">
+          <div className="relative rounded-card border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md sm:p-8">
             <span className="flex size-14 items-center justify-center rounded-2xl bg-saffron-500 text-ink-900 shadow-lg">
               <Icon className="size-7" aria-hidden="true" />
             </span>
@@ -196,7 +196,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
             <ServiceForm service={service} eligible={loaderData.eligible} />
           </FormCard>
           <aside className="flex flex-col gap-4 lg:sticky lg:top-40 lg:self-start">
-            <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 p-6 text-white">
+            <div className="relative overflow-hidden rounded-card bg-ink-900 p-6 text-white">
               <div className="pattern-stars absolute inset-0" aria-hidden="true" />
               <div className="relative flex flex-col gap-4">
                 <h3 className="text-lg font-bold text-white">{t("common.talkToTeam")}</h3>
@@ -210,7 +210,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
                 </p>
               </div>
             </div>
-            <div className="flex flex-col gap-3 rounded-[1.75rem] border border-sand-200 bg-sand-50 p-6">
+            <div className="flex flex-col gap-3 rounded-card border border-sand-200 bg-sand-50 p-6">
               {(t("enquiry.next", { returnObjects: true }) as string[]).map((s, i) => (
                 <p key={s} className="flex gap-3 text-sm text-body">
                   <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-saffron-500 text-xs font-bold text-ink-900">{i + 1}</span>
@@ -324,7 +324,7 @@ function ComingSoonPage({ service, wa, waProps }: { service: ServiceDef; wa: str
           </>
         }
         aside={
-          <div className="relative flex flex-col items-start gap-4 rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md sm:p-8">
+          <div className="relative flex flex-col items-start gap-4 rounded-card border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md sm:p-8">
             <span className="flex size-14 items-center justify-center rounded-2xl bg-saffron-500 text-ink-900 shadow-lg">
               <Icon className="size-7" aria-hidden="true" />
             </span>

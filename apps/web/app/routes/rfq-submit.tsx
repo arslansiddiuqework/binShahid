@@ -83,7 +83,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
   if (basket.ready && (basket.lines.length === 0 || invalid)) {
     return (
       <Section>
-        <div className="mx-auto max-w-lg rounded-[2rem] border border-sand-200 bg-white p-10 text-center shadow-card">
+        <div className="mx-auto max-w-lg rounded-card border border-sand-200 bg-white p-10 text-center shadow-card">
           <p className="text-muted-foreground">{basket.lines.length === 0 ? t("rfq.noBasket") : t("rfq.fixErrors")}</p>
           <Button asChild className="mt-6">
             <Link to={basket.lines.length === 0 ? PATHS.wholesale : PATHS.rfq}>{basket.lines.length === 0 ? t("common.browseCatalogue") : t("rfq.editBasket")}</Link>
@@ -100,7 +100,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
         <div className="grid gap-8 lg:grid-cols-[1.7fr_1fr]">
           <form
             noValidate
-            className="flex flex-col gap-8 rounded-[1.75rem] border border-sand-200 bg-white p-5 shadow-card sm:p-8"
+            className="flex flex-col gap-8 rounded-card border border-sand-200 bg-white p-5 shadow-card sm:p-8"
             onSubmit={handleSubmit(async (v) => {
               setSubmitError(null);
               setLineErrors({});
@@ -165,7 +165,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
           </form>
 
           <aside className="flex flex-col gap-4 lg:sticky lg:top-40 lg:self-start">
-            <div className="rounded-[1.75rem] border border-sand-200 bg-white p-6 shadow-card">
+            <div className="rounded-card border border-sand-200 bg-white p-6 shadow-card">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold">{t("rfq.summary")}</h2>
                 <Link to={PATHS.rfq} className="inline-flex items-center gap-1 text-xs font-semibold text-saffron-700 hover:underline">

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "~/lib/cn";
 
 const control =
-  "w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground transition focus:border-ring focus:outline-none focus:ring-4 focus:ring-saffron-200/60 disabled:bg-muted disabled:text-muted-foreground aria-[invalid=true]:border-destructive";
+  "w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground transition focus:outline-2 focus:outline-offset-0 focus:outline-ring disabled:bg-muted disabled:text-muted-foreground aria-[invalid=true]:border-destructive";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(control, "h-10", className)} {...props} />;

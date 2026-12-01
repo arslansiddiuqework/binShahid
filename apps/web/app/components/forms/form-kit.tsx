@@ -283,7 +283,7 @@ export function FormErrorSummary({ show }: { show: boolean }) {
 export function FormCard({ id, title, intro, children }: { id?: string; title: string; intro?: string; children: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <div id={id} className="scroll-mt-32 rounded-[1.75rem] border border-sand-200 bg-white p-5 shadow-card sm:p-8">
+    <div id={id} className="scroll-mt-32 rounded-card border border-sand-200 bg-white p-5 shadow-card sm:p-8">
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-saffron-700">{t("sections.formEyebrow")}</p>
       <h2 className="mt-2 text-2xl font-bold sm:text-[1.7rem]">{title}</h2>
       {intro && <p className="mt-2 text-[15px] text-muted-foreground">{intro}</p>}

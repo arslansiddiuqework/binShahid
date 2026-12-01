@@ -98,11 +98,10 @@
   "home": {
     "metaTitle": "BinShahid Nexus — B2B wholesale, FBA, FBN and sourcing, UAE & KSA",
     "metaDescription": "B2B partner for the UAE and KSA: wholesale supply, Amazon FBA and Noon FBN preparation, China sourcing, virtual assistant and private label support.",
-    "heroEyebrow": "B2B trading for the UAE and KSA",
-    "heroTitle": "Wholesale supply, marketplace fulfilment and sourcing — with one trading partner",
-    "heroBody": "Browse our wholesale catalogue for your market, request quotations in AED or SAR, and get support for Amazon FBA, Noon FBN, China sourcing and marketplace operations. 3PL services are coming soon.",
-    "heroPrimary": "Browse wholesale catalogue",
-    "heroSecondary": "Request a quote",
+    "heroEyebrow": "Serving UAE and Saudi Arabia",
+    "heroTitle": "Wholesale, sourcing and marketplace supply for your business",
+    "heroBody": "Browse country-specific wholesale products, request quotations and get support for Amazon FBA and Noon FBN.",
+    "heroPrimary": "Get a Quote",
     "heroWhatsapp": "Chat on WhatsApp",
     "heroArtAlt": "Illustration of trade routes from China to the UAE and KSA",
     "factsLabel": "At a glance",
@@ -212,6 +211,24 @@
       "viewAll": "View the full catalogue",
       "products_one": "{{count}} product",
       "products_other": "{{count}} products"
+    },
+    "heroCards": {
+      "label": "Our main services",
+      "wholesale": {
+        "title": "Wholesale Supply",
+        "body": "Products by country with clear minimum order quantities.",
+        "cta": "View products"
+      },
+      "marketplace": {
+        "title": "Amazon FBA & Noon FBN",
+        "body": "Supply and preparation requests for eligible products.",
+        "cta": "Learn more"
+      },
+      "china": {
+        "title": "China Sourcing",
+        "body": "Supplier sourcing and shipping enquiries to UAE or KSA.",
+        "cta": "Send enquiry"
+      }
     }
   },
   "about": {
@@ -1052,7 +1069,8 @@
         }
       },
       "note": "Marketplace acceptance depends on Amazon's and Noon's own rules. We don't offer single-order fulfilment."
-    }
+    },
+    "stockIn": "{{status}} in {{country}}"
   },
   "product": {
     "sku": "SKU",
@@ -1078,7 +1096,18 @@
     "back": "Back to catalogue",
     "imageAlt": "{{name}} — image to be supplied",
     "decrease": "Decrease quantity",
-    "increase": "Increase quantity"
+    "increase": "Increase quantity",
+    "moqLine": "MOQ: {{moq}} units",
+    "tierRange": "{{from}} to {{to}}",
+    "skuChip": "SKU: {{sku}}",
+    "views": {
+      "front": "Front",
+      "side": "Side",
+      "pack": "Pack",
+      "carton": "Carton"
+    },
+    "photoPending": "Product photo to be supplied",
+    "showView": "Show {{view}} photo"
   },
   "rfq": {
     "metaTitle": "Your RFQ basket | BinShahid Nexus",
@@ -1228,7 +1257,7 @@
     "body": "Wholesale prices are shown to registered customers after they log in. Add this product to your RFQ basket for a quotation, message us on WhatsApp, or ask our assistant.",
     "quote": "Get a Quote",
     "whatsapp": "WhatsApp",
-    "assistant": "Ask our assistant",
+    "assistant": "Ask AI Assistant",
     "whatsappMessage": "Hello, I'd like a quotation for {{product}}."
   },
   "social": {

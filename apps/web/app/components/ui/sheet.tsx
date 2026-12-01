@@ -36,7 +36,7 @@ export function Sheet({
             side === "end" &&
               "inset-y-0 end-0 w-[min(24rem,100vw)] data-[state=open]:animate-[fade-up_0.25s_ease-out]",
             side === "center" &&
-              "start-1/2 top-1/2 max-h-[90vh] w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl rtl:translate-x-1/2",
+              "start-1/2 top-1/2 max-h-[90vh] w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card rtl:translate-x-1/2",
             className,
           )}
         >

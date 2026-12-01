@@ -17,7 +17,10 @@ import { PATHS } from "~/lib/site";
 import { disableAnalytics, enableAnalytics, pageView, track } from "~/lib/analytics";
 
 export const links: Route.LinksFunction = () => [
+  // Client icon files (brand guide): SVG for modern browsers, PNG fallback, Apple touch icon.
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+  { rel: "apple-touch-icon", href: "/favicon-180.png", sizes: "180x180" },
 ];
 
 function readConsent(cookieHeader: string | null): RootData["cookieConsent"] {
@@ -40,7 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0b1f3a" />
+        <meta name="theme-color" content="#0b2545" />
         <Meta />
         <Links />
       </head>

@@ -104,3 +104,15 @@
   - 3PL page is "Coming Soon" in Phase 1 (no form or rates); 3PL services, rate card and operations move to Phase 2.
   - New modules (customer login and categories, special offers, referral partners with manual KYC, points, commission ledger, success stories) are planned in the roadmap with safe defaults (Q-16–Q-21).
 - **Consequence:** Phase 1 gains T1.22–T1.27; Phase 2 gains T2.14–T2.22; Phase 3 gains T3.13–T3.15.
+
+## ADR-014 — Client brand system (1 Dec 2026)
+- **Status:** Accepted (1 Dec 2026). Supersedes the placeholder theme in ADR-011.
+- **Context:** The owner supplied the brand and design guide, logo files and a product page sample (`docs/source/BinShahidNexus_Brand_Design_Guide.pdf`, `docs/source/BinShahidNexus_Product_Page_Sample.pdf`, files in `docs/brand/`). The functional scope inside the guide is the same as the 27 Nov scope (ADR-013).
+- **Decisions:**
+  - Logo: the supplied SVGs are used as-is (`/brand/logo-primary.svg` on white/sand, `logo-reversed.svg` on navy, `icon.svg` for favicons); never redrawn, recoloured or below 140 px wide.
+  - Colours: Navy `#0B2545`, Trade Teal `#0F766E`, Light Teal `#5EC4B6` (on navy only), Gulf Gold `#D9A441` (never text on white), Sand `#F6F2EA`, Charcoal `#1F2933`. Token names in `theme.css` are unchanged (ink = navy, saffron = gold) so components don't need renaming.
+  - Typography: Inter only (Plus Jakarta Sans removed); H1 34/52 px, H2 26/32 px, H3 18/20 px.
+  - Components: gold primary buttons with navy text; teal-outline secondary (light-teal border on navy); buttons and inputs ≥ 44 px, 8 px radius; cards 12 px; inputs with a 1 px `#7B8794` border and a 2 px teal focus outline; content width 1200 px.
+  - Header: one line on desktop (≥ 1024 px) with service pages under a "Services" menu; the 11 PAGE-06 labels are unchanged. The separate header "Request a quote" button was dropped (it duplicated "Contact / Request a Quote").
+  - Not built yet: the header "Login" button and the sample's logged-in product view wait for customer login (T2.14, Q-04). Supply model stays one per RFQ (scope §3); the product page will only pre-select it.
+

@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
-import { ClipboardList, Menu, MessageCircle } from "lucide-react";
+import { ChevronDown, ClipboardList, Menu, MessageCircle } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { Sheet } from "~/components/ui/sheet";
 import { cn } from "~/lib/cn";
@@ -18,7 +18,7 @@ function BasketLink() {
   return (
     <Link
       to={PATHS.rfq}
-      className="relative inline-flex size-10 items-center justify-center rounded-full border border-sand-300 bg-white text-ink-900 transition hover:border-ink-300"
+      className="relative inline-flex size-11 items-center justify-center rounded-full border border-sand-300 bg-white text-ink-900 transition hover:border-teal-700"
       aria-label={t("header.basketCount", { count })}
       title={t("header.basket")}
     >
@@ -53,31 +53,46 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b bg-white/90 backdrop-blur-xl transition-shadow",
-        scrolled ? "border-sand-200 shadow-[0_6px_24px_-16px_rgb(11_31_58/0.35)]" : "border-transparent",
+        "sticky top-0 z-40 border-b bg-white transition-shadow",
+        scrolled ? "border-sand-200 shadow-[0_6px_24px_-16px_rgb(11_37_69/0.35)]" : "border-sand-200/60",
       )}
     >
-      <div className="container-page flex h-[72px] items-center gap-3">
+      {/* One line on desktop (brand guide): logo · main navigation (services grouped) · market, basket, WhatsApp, quote. */}
+      <div className="container-page flex h-[72px] items-center gap-2 sm:gap-3 xl:gap-4">
         <Logo />
-        <div className="ms-auto flex items-center gap-2">
+        <nav aria-label={t("nav.main")} className="hidden lg:block xl:ms-4">
+          <ul className="flex items-center gap-0.5">
+            {NAV_ITEMS.filter((i) => !SERVICE_MENU_KEYS.includes(i.key) && i.key !== "contact").map((item) => (
+              <li key={item.key}>
+                <DesktopLink to={item.to} label={t(`nav.${item.key}`)} />
+              </li>
+            ))}
+            <li>
+              <ServicesMenu />
+            </li>
+            {NAV_ITEMS.filter((i) => i.key === "contact").map((item) => (
+              <li key={item.key}>
+                <DesktopLink to={item.to} label={t(`nav.${item.key}`)} />
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
           <CountrySelector />
           <BasketLink />
           <a
             href={wa}
             {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="hidden size-10 items-center justify-center rounded-full bg-[#15803d] text-white transition hover:bg-[#166534] md:inline-flex"
+            className="hidden size-11 items-center justify-center rounded-full border-2 border-teal-700 text-teal-700 transition hover:bg-teal-50 md:inline-flex lg:hidden xl:inline-flex"
             aria-label={t("header.whatsapp")}
             title={t("header.whatsapp")}
           >
             <MessageCircle className="size-[18px]" aria-hidden="true" />
           </a>
-          <Button asChild size="md" className="hidden lg:inline-flex">
-            <Link to={PATHS.contact}>{t("header.requestQuote")}</Link>
-          </Button>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="inline-flex size-10 items-center justify-center rounded-full bg-ink-900 text-white xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-lg bg-ink-900 text-white lg:hidden"
             aria-label={t("nav.openMenu")}
             aria-expanded={menuOpen}
           >
@@ -86,30 +101,6 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Desktop navigation: all 11 labels exactly as PAGE-06. */}
-      <nav aria-label={t("nav.main")} className="hidden border-t border-sand-200 bg-ink-900 xl:block">
-        <ul className="container-page flex items-stretch justify-between">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.key} className="flex">
-              <NavLink
-                to={item.to}
-                end={item.to === "/"}
-                prefetch="intent"
-                className={({ isActive }) =>
-                  cn(
-                    "relative flex max-w-[9.5rem] items-center px-2 py-3 text-center text-[13px] font-medium leading-tight text-ink-200 transition hover:text-white",
-                    "after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-saffron-500 after:transition-transform hover:after:scale-x-100",
-                    isActive && "text-white after:scale-x-100",
-                  )
-                }
-              >
-                {t(`nav.${item.key}`)}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
       <Sheet open={menuOpen} onOpenChange={setMenuOpen} title={t("nav.main")} closeLabel={t("nav.closeMenu")}>
         <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-5 pb-6 pt-3">
           <div className="sm:hidden">
@@ -117,14 +108,14 @@ export function SiteHeader() {
           </div>
           <nav aria-label={t("nav.main")}>
             <ul className="flex flex-col">
-              {NAV_ITEMS.filter((i) => !i.service).slice(0, 2).map((item) => (
+              {NAV_ITEMS.filter((i) => !SERVICE_MENU_KEYS.includes(i.key) && i.key !== "contact").map((item) => (
                 <MobileItem key={item.key} to={item.to} label={t(`nav.${item.key}`)} />
               ))}
               <li className="mt-3 px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t("nav.services")}
               </li>
-              {NAV_ITEMS.filter((i) => i.service).map((item) => (
-                <MobileItem key={item.key} to={item.to} label={t(`nav.${item.key}`)} />
+              {NAV_ITEMS.filter((i) => SERVICE_MENU_KEYS.includes(i.key)).map((item) => (
+                <MobileItem key={item.key} to={item.to} label={t(`nav.${item.key}`)} soon={COMING_SOON_KEYS.includes(item.key)} />
               ))}
               <li className="mt-3" />
               {NAV_ITEMS.filter((i) => i.key === "contact").map((item) => (
@@ -148,21 +139,118 @@ export function SiteHeader() {
   );
 }
 
-function MobileItem({ to, label }: { to: string; label: string }) {
+function MobileItem({ to, label, soon }: { to: string; label: string; soon?: boolean }) {
+  const { t } = useTranslation();
   return (
-    <li>
+    <li className="flex items-center gap-2">
       <NavLink
         to={to}
         end={to === "/"}
         className={({ isActive }) =>
           cn(
-            "flex items-center rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink-900 transition hover:bg-sand-100",
-            isActive && "bg-saffron-50 text-saffron-700",
+            "flex min-h-11 flex-1 items-center rounded-lg px-3 py-2.5 text-[15px] font-medium text-ink-900 transition hover:bg-sand-100",
+            isActive && "bg-teal-50 text-teal-700",
           )
         }
       >
         {label}
       </NavLink>
+      {soon && <ComingSoonBadge label={t("common.comingSoon")} />}
     </li>
+  );
+}
+
+/** Service pages grouped under "Services" on desktop (brand guide); the 3PL page is "Coming Soon" in Phase 1 (PAGE-09). */
+const SERVICE_MENU_KEYS: readonly string[] = ["amazonFba", "noonFbn", "china", "threePl", "va", "amazonPl", "noonPl"];
+const COMING_SOON_KEYS: readonly string[] = ["threePl"];
+
+function ComingSoonBadge({ label }: { label: string }) {
+  // Outside the link so the link name stays exactly the PAGE-06 label.
+  return <span className="shrink-0 rounded-full bg-saffron-100 px-2 py-0.5 text-[11px] font-semibold text-saffron-700">{label}</span>;
+}
+
+function DesktopLink({ to, label }: { to: string; label: string }) {
+  return (
+    <NavLink
+      to={to}
+      end={to === "/"}
+      prefetch="intent"
+      className={({ isActive }) =>
+        cn(
+          "relative flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[14px] font-medium xl:px-3 xl:text-[15px] text-ink-900 transition hover:text-teal-700",
+          isActive && "text-teal-700",
+        )
+      }
+    >
+      {label}
+    </NavLink>
+  );
+}
+
+/** Disclosure menu: click or Enter/Space toggles, Escape and outside clicks close, focus stays inside while open. */
+function ServicesMenu() {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const active = NAV_ITEMS.some((i) => SERVICE_MENU_KEYS.includes(i.key) && location.pathname.startsWith(i.to));
+
+  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={root}
+      className="relative"
+      onBlur={(e) => {
+        if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={cn("flex min-h-11 items-center gap-1 rounded-lg px-2 text-[14px] font-medium text-ink-900 xl:px-3 xl:text-[15px] transition hover:text-teal-700", (open || active) && "text-teal-700")}
+      >
+        {t("nav.services")}
+        <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
+      </button>
+      <ul id={id} hidden={!open} className="absolute start-0 top-full z-50 mt-2 w-80 rounded-card border border-sand-200 bg-white p-2 shadow-lift">
+        {NAV_ITEMS.filter((i) => SERVICE_MENU_KEYS.includes(i.key)).map((item) => (
+          <li key={item.key} className="flex items-center gap-2">
+            <NavLink
+              to={item.to}
+              className={({ isActive }) =>
+                cn("flex min-h-11 flex-1 items-center rounded-lg px-3 text-[15px] font-medium text-ink-900 transition hover:bg-sand-100", isActive && "bg-teal-50 text-teal-700")
+              }
+            >
+              {t(`nav.${item.key}`)}
+            </NavLink>
+            {COMING_SOON_KEYS.includes(item.key) && <ComingSoonBadge label={t("common.comingSoon")} />}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

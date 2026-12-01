@@ -34,6 +34,11 @@ export function meta({ matches }: Route.MetaArgs) {
   });
 }
 
+const HERO_CARDS = [
+  { key: "wholesale", to: PATHS.wholesale },
+  { key: "marketplace", to: PATHS.amazonFba },
+  { key: "china", to: `${PATHS.china}#enquiry` },
+] as const;
 const MODEL_ICONS = { wholesale: Boxes, amazon_fba: PackageCheck, noon_fbn: Store } as const;
 const WHY_ICONS = [MapPinned, BadgeCheck, Handshake, MessageCircle];
 
@@ -55,26 +60,19 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <div className="container-page relative grid items-center gap-12 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-[1.1fr_1fr]">
           <div className="flex animate-rise flex-col gap-6">
             <Eyebrow tone="light">{t("home.heroEyebrow")}</Eyebrow>
-            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
-              {t("home.heroTitle")}
-            </h1>
+            <h1 className="text-[2.125rem] font-extrabold leading-[1.15] tracking-tight text-white lg:text-[3.25rem]">{t("home.heroTitle")}</h1>
             <p className="max-w-xl text-lg leading-relaxed text-ink-200">{t("home.heroBody")}</p>
+            {/* Brand guide: one primary action (gold) + secondary with light-teal border on navy. */}
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to={PATHS.wholesale}>
-                  {t("home.heroPrimary")} <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
-                </Link>
+                <Link to={PATHS.contact}>{t("home.heroPrimary")}</Link>
               </Button>
               <Button asChild size="lg" variant="ghostLight">
-                <Link to={PATHS.contact}>{t("home.heroSecondary")}</Link>
+                <a href={wa} {...waProps}>
+                  <MessageCircle aria-hidden="true" /> {t("home.heroWhatsapp")}
+                </a>
               </Button>
             </div>
-            <a href={wa} {...waProps} className="inline-flex w-fit items-center gap-2 text-sm font-medium text-ink-200 transition hover:text-white">
-              <span className="flex size-7 items-center justify-center rounded-full bg-[#15803d]">
-                <MessageCircle className="size-3.5" aria-hidden="true" />
-              </span>
-              {t("home.heroWhatsapp")}
-            </a>
           </div>
           <div className="animate-fade-up [animation-delay:150ms]">
             <TradeRoutesArt />
@@ -90,6 +88,26 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* Main services (brand guide homepage reference) */}
+      <section aria-labelledby="hero-cards" className="bg-sand-50 py-10 sm:py-12">
+        <div className="container-page">
+          <h2 id="hero-cards" className="sr-only">
+            {t("home.heroCards.label")}
+          </h2>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {HERO_CARDS.map((c) => (
+              <li key={c.key} className="flex flex-col gap-3 rounded-card bg-white p-6 shadow-card sm:p-7">
+                <h3 className="text-lg font-bold">{t(`home.heroCards.${c.key}.title`)}</h3>
+                <p className="text-sm leading-relaxed text-body">{t(`home.heroCards.${c.key}.body`)}</p>
+                <Link to={c.to} className="mt-auto inline-flex w-fit items-center gap-1 font-bold text-teal-700 hover:underline">
+                  {t(`home.heroCards.${c.key}.cta`)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

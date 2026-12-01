@@ -45,7 +45,7 @@ export default function RfqBasket({ loaderData }: Route.ComponentProps) {
         ) : !basket.ready ? (
           <div className="h-64 animate-pulse rounded-card bg-white" />
         ) : basket.lines.length === 0 ? (
-          <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-[2rem] border border-sand-200 bg-white p-10 text-center shadow-card">
+          <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-card border border-sand-200 bg-white p-10 text-center shadow-card">
             <span className="flex size-16 items-center justify-center rounded-full bg-saffron-50 text-saffron-700">
               <ClipboardList className="size-8" aria-hidden="true" />
             </span>
@@ -63,7 +63,7 @@ export default function RfqBasket({ loaderData }: Route.ComponentProps) {
               ))}
             </ul>
             <aside className="flex flex-col gap-4 lg:sticky lg:top-40 lg:self-start">
-              <div className="rounded-[1.75rem] border border-sand-200 bg-white p-6 shadow-card">
+              <div className="rounded-card border border-sand-200 bg-white p-6 shadow-card">
                 <h2 className="text-lg font-bold">{t("rfq.summary")}</h2>
                 <dl className="mt-4 flex flex-col gap-3 text-sm">
                   <div className="flex justify-between">

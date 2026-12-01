@@ -13,7 +13,7 @@ export function Confirmation({ title, body, reference, status }: { title: string
         <div className="pattern-stars absolute inset-0" />
       </div>
       <div className="container-page relative py-14 sm:py-20">
-        <div className="mx-auto max-w-2xl animate-fade-up rounded-[2rem] border border-sand-200 bg-white p-6 text-center shadow-lift sm:p-10">
+        <div className="mx-auto max-w-2xl animate-fade-up rounded-card border border-sand-200 bg-white p-6 text-center shadow-lift sm:p-10">
           <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-teal-50 text-teal-600 ring-8 ring-teal-50/50">
             <CheckCircle2 className="size-8" aria-hidden="true" />
           </span>

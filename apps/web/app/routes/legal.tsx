@@ -41,7 +41,7 @@ export default function Legal({ loaderData }: Route.ComponentProps) {
         )}
       </PageHero>
       <Section>
-        <article className="mx-auto flex max-w-3xl flex-col gap-5 rounded-[1.75rem] border border-sand-200 bg-white p-6 shadow-card sm:p-10">
+        <article className="mx-auto flex max-w-3xl flex-col gap-5 rounded-card border border-sand-200 bg-white p-6 shadow-card sm:p-10">
           {draft && <p className="rounded-xl bg-saffron-50 px-4 py-3 text-sm text-saffron-700">{t("legal.draftNote")}</p>}
           {cms ? (
             <RichText html={cms.bodyHtml} />

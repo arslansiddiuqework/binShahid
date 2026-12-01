@@ -34,7 +34,7 @@ export default function Stories({ loaderData }: Route.ComponentProps) {
             ))}
           </div>
         ) : (
-          <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-[2rem] border border-sand-200 bg-white p-10 text-center shadow-card">
+          <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-card border border-sand-200 bg-white p-10 text-center shadow-card">
             <span className="flex size-16 items-center justify-center rounded-full bg-saffron-50 text-saffron-700">
               <Clapperboard className="size-8" aria-hidden="true" />
             </span>

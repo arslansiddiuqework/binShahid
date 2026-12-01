@@ -2,8 +2,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "~/lib/cn";
 
+/** Brand guide inputs: white fill, 1 px #7B8794 border, 8 px radius, 44 px high, 2 px teal focus outline. */
 const control =
-  "w-full rounded-xl border border-sand-300 bg-white px-3.5 text-[15px] text-ink-900 shadow-[inset_0_1px_1px_rgb(11_31_58/0.03)] transition placeholder:text-muted-foreground/70 hover:border-ink-300 focus:border-saffron-500 focus:outline-none focus:ring-4 focus:ring-saffron-200/60 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-100";
+  "w-full rounded-lg border border-input-border bg-white px-3.5 text-base text-body transition placeholder:text-muted-foreground hover:border-ink-700 focus:outline-2 focus:outline-offset-0 focus:outline-teal-700 aria-[invalid=true]:border-red-600 aria-[invalid=true]:outline-red-600";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(control, "h-11", className)} {...props} />;

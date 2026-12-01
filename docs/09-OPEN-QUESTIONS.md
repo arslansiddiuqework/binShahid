@@ -15,7 +15,7 @@ Claude Code: **do not guess answers to these.** Build around them (adapters, con
 | Q-09 | Data retention period for leads, chat transcripts and customer data; privacy-policy owner | Gap G-11 | Launch | 24 months; legal pages marked DRAFT | |
 | Q-10 | Should customers see their own 3PL stock/movements in the portal? | Gap G-15 | P3/P4 | Admin-only | |
 | Q-11 | Hosting preference & who owns accounts (domain DNS, VPS provider, MongoDB Atlas or self-hosted, managed Redis, email) | Gap | Deploy | Docker on a VPS + MongoDB Atlas + managed Redis, all accounts owned by the client | |
-| Q-12 | Brand assets: logo, colours, fonts, photos, founder bio/photo, company address, licence no. | Gap | P1 design/content | Neutral placeholder brand, marked TODO | |
+| Q-12 | Brand assets: logo, colours, fonts, photos, founder bio/photo, company address, licence no. | Gap | P1 design/content | Neutral placeholder brand, marked TODO | **Partly answered 1 Dec 2026:** logo, colours, typography and UI rules supplied (ADR-014, T1.31). Still needed: product and team photos, founder bio/photo, company address, licence no. |
 | Q-13 | Show stock as numbers or just status? | Gap G-07 | P2 | Status only | |
 | Q-14 | Are prices visible to anonymous visitors, or only after login/approval? | Gap (§3 "where enabled") | P2 | Per product/country toggle; default hidden ("Price on request"). New products default to `showPrice=false` | **Answered by the updated scope (PDF §3, §3A, 27 Nov 2026): prices only for registered, logged-in customers. Visitors never see prices.** |
 | Q-15 | Which services are actually offered today (customs brokerage, insurance, door-to-door)? | PDF §5 | P1 content | All three **OFF** | |

@@ -18,7 +18,7 @@ export function ProductImage({ icon, alt, className, large }: { icon: CategoryIc
   return (
     <div role="img" aria-label={alt} className={cn("relative flex items-center justify-center overflow-hidden bg-gradient-to-br", TINTS[icon], className)}>
       <div className="pattern-dots absolute inset-0" aria-hidden="true" />
-      <div className={cn("relative flex items-center justify-center rounded-3xl bg-white/80 text-ink-800 shadow-card backdrop-blur", large ? "size-36" : "size-20")}>
+      <div className={cn("relative flex items-center justify-center rounded-card bg-white/80 text-ink-800 shadow-card backdrop-blur", large ? "size-36" : "size-20")}>
         <Icon className={large ? "size-16" : "size-9"} strokeWidth={1.4} aria-hidden="true" />
       </div>
     </div>

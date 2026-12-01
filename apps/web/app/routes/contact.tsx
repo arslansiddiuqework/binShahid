@@ -39,7 +39,7 @@ export default function Contact() {
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1fr_1.7fr]">
           <aside className="flex flex-col gap-4">
-            <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 p-6 text-white sm:p-8">
+            <div className="relative overflow-hidden rounded-card bg-ink-900 p-6 text-white sm:p-8">
               <div className="pattern-stars absolute inset-0" aria-hidden="true" />
               <div className="relative flex flex-col gap-4">
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-[#15803d]">
@@ -57,7 +57,7 @@ export default function Contact() {
                 )}
               </div>
             </div>
-            <div className="flex flex-col gap-5 rounded-[1.75rem] border border-sand-200 bg-white p-6 shadow-card sm:p-8">
+            <div className="flex flex-col gap-5 rounded-card border border-sand-200 bg-white p-6 shadow-card sm:p-8">
               <h2 className="text-lg font-bold">{t("contact.detailsTitle")}</h2>
               <ContactRow icon={<Mail />} label={t("contact.email")} value={config.contactEmail} />
               <ContactRow icon={<Phone />} label={t("contact.phone")} value={config.contactPhone} />

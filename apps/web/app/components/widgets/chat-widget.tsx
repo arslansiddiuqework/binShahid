@@ -123,7 +123,7 @@ export function ChatWidget() {
       {open && (
         <section
           aria-label={t("chat.title")}
-          className="flex max-h-[min(36rem,calc(100vh-7rem))] w-[min(24rem,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-lift"
+          className="flex max-h-[min(36rem,calc(100vh-7rem))] w-[min(24rem,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-card border border-sand-200 bg-white shadow-lift"
         >
           <header className="relative flex items-center gap-3 overflow-hidden bg-ink-900 px-4 py-3.5 text-white">
             <div className="pattern-stars absolute inset-0 opacity-60" aria-hidden="true" />

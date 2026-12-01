@@ -104,149 +104,176 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
 
   return (
     <>
-      <div className="border-b border-sand-200 bg-white">
-        <div className="container-page py-4">
-          <Breadcrumbs items={crumbs} tone="dark" />
-        </div>
+      <div className="container-page pt-6">
+        <Breadcrumbs items={crumbs} tone="dark" />
       </div>
-      <Section className="!pt-10">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr]">
-          <div className="flex flex-col gap-4">
-            <ProductImage large icon={product.category.icon} alt={t("product.imageAlt", { name: product.name })} className="aspect-square rounded-[2rem] border border-sand-200" />
-            <div className="grid grid-cols-4 gap-3">
-              {[0, 1, 2, 3].map((i) => (
-                <ProductImage key={i} icon={product.category.icon} alt="" className={cn("aspect-square rounded-2xl border", i === 0 ? "border-saffron-500 ring-2 ring-saffron-200" : "border-sand-200 opacity-70")} />
-              ))}
-            </div>
-          </div>
+      <Section className="!pt-6">
+        {/* Layout from the client's product page sample (visitor view; price tiers show for logged-in customers). */}
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+          <Gallery product={product} />
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="neutral">{product.category.name}</Badge>
-              <StockBadge status={product.stockStatus} />
+              <StockBadge status={product.stockStatus} country={product.country} solid />
+              <Badge tone="neutral" className="bg-white text-ink-900">
+                {t("product.skuChip", { sku: product.sku })}
+              </Badge>
               {product.fbaEligible && <Badge tone="navy">{t("catalogue.fba")}</Badge>}
               {product.fbnEligible && <Badge tone="saffron">{t("catalogue.fbn")}</Badge>}
             </div>
-            <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl">{product.name}</h1>
-            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <Spec label={t("product.sku")} value={<span className="font-mono">{product.sku}</span>} />
-              <Spec label={t("product.moq")} value={t("product.moqUnits", { moq: product.moq })} />
-              <Spec label={t("product.availability")} value={t(`catalogue.stock.${product.stockStatus}`)} />
-            </dl>
+            <h1 className="text-[2rem] font-extrabold leading-[1.15] lg:text-[2.25rem]">{product.name}</h1>
+            <p className="text-body">{product.description}</p>
 
-            {/* Price tiers for logged-in customers (CAT-05); visitors get Quote / WhatsApp / assistant (CAT-02) */}
-            <div className="overflow-hidden rounded-card border border-sand-200 bg-white shadow-card">
-              <div className="flex items-center justify-between bg-ink-900 px-5 py-3">
-                <h2 className="text-sm font-bold text-white">{t(product.priceTiers.length > 0 ? "product.tiersTitle" : "priceGate.heading")}</h2>
-                <span className="text-xs text-ink-200">{product.currency}</span>
-              </div>
+            <div className="flex flex-col gap-5 rounded-card bg-white p-6 shadow-card sm:p-7">
               {product.priceTiers.length > 0 ? (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-sand-200 text-xs text-muted-foreground">
-                      <th scope="col" className="px-5 py-2.5 text-start font-medium">{t("product.tierQty")}</th>
-                      <th scope="col" className="px-5 py-2.5 text-end font-medium">{t("product.tierPrice")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {product.priceTiers.map((tr) => (
-                      <tr key={tr.minQty} className={cn("border-b border-sand-100 last:border-0", tier?.minQty === tr.minQty && "bg-saffron-50")}>
-                        <td className="px-5 py-3 font-medium text-ink-900">{t("product.tierFrom", { qty: tr.minQty.toLocaleString("en-US") })}</td>
-                        <td className="px-5 py-3 text-end font-display font-bold text-ink-900">{formatMoney(tr.unitPriceMinor, product.currency)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div>
+                  <h2 className="sr-only">{t("product.tiersTitle")}</h2>
+                  <ul className="grid gap-3 sm:grid-cols-3">
+                    {product.priceTiers.map((tr, i) => {
+                      const next = product.priceTiers[i + 1];
+                      const range = next ? t("product.tierRange", { from: tr.minQty.toLocaleString("en-US"), to: (next.minQty - 1).toLocaleString("en-US") }) : t("product.tierFrom", { qty: tr.minQty.toLocaleString("en-US") });
+                      return (
+                        <li key={tr.minQty} className={cn("rounded-lg border px-3 py-2.5 text-center", tier?.minQty === tr.minQty ? "border-teal-700 bg-teal-50" : "border-sand-300")}>
+                          <span className="block text-xs text-muted-foreground">{range}</span>
+                          <span className="block font-bold text-ink-900">{formatMoney(tr.unitPriceMinor, product.currency)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               ) : (
-                <PriceGate productName={product.name} />
+                <PriceGate productName={product.name} moq={product.moq} />
               )}
-            </div>
 
-            {/* Quantity + basket (CAT-03, CAT-04) */}
-            <div className="flex flex-col gap-4 rounded-card border border-sand-200 bg-sand-100/60 p-5">
-              <label htmlFor="qty" className="text-sm font-semibold text-ink-900">
-                {t("product.quantity")}
-              </label>
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center rounded-xl border border-sand-300 bg-white">
-                  <button type="button" className="flex size-11 items-center justify-center text-ink-900 hover:bg-sand-100" onClick={() => setQty((q) => Math.max(1, q - product.moq))} aria-label={t("product.decrease")}>
-                    <Minus className="size-4" aria-hidden="true" />
-                  </button>
-                  <input
-                    id="qty"
-                    type="number"
-                    inputMode="numeric"
-                    min={product.moq}
-                    step={1}
-                    value={Number.isNaN(qty) ? "" : qty}
-                    onChange={(e) => {
-                      setAdded(false);
-                      setQty(Number.parseInt(e.target.value, 10));
-                    }}
-                    onBlur={() => setTouched(true)}
-                    aria-invalid={touched && error ? true : undefined}
-                    aria-describedby="qty-msg"
-                    className="h-11 w-24 border-x border-sand-300 text-center text-[15px] font-semibold text-ink-900 focus:outline-none"
-                  />
-                  <button type="button" className="flex size-11 items-center justify-center text-ink-900 hover:bg-sand-100" onClick={() => setQty((q) => (Number.isNaN(q) ? product.moq : q + product.moq))} aria-label={t("product.increase")}>
-                    <Plus className="size-4" aria-hidden="true" />
-                  </button>
-                </div>
-                <Button size="lg" onClick={add} className="flex-1 sm:flex-none">
-                  <ClipboardPlus aria-hidden="true" /> {existing ? t("product.updateBasket") : t("product.addToBasket")}
-                </Button>
-              </div>
-              <p id="qty-msg" className={cn("text-xs", touched && error ? "font-medium text-red-600" : "text-muted-foreground")} role={touched && error ? "alert" : undefined}>
-                {touched && error ? t(error, { moq: product.moq }) : tier ? t("product.unitPriceAtQty", { price: formatMoney(tier.unitPriceMinor, product.currency) }) : t("product.moqUnits", { moq: product.moq })}
-              </p>
-              {estimate !== null && (
-                <p className="flex items-baseline justify-between border-t border-sand-300 pt-3 text-sm">
-                  <span className="text-muted-foreground">{t("product.estimate")}</span>
-                  <span className="font-display text-xl font-extrabold text-ink-900">{formatMoney(estimate, product.currency)}</span>
+              {/* Quantity + RFQ basket (CAT-03, CAT-04) */}
+              <div className="flex flex-col gap-3 border-t border-sand-200 pt-5">
+                <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+                  <label htmlFor="qty" className="font-semibold text-ink-900">
+                    {t("product.quantity")}
+                  </label>
+                  <span className="text-muted-foreground">({t("product.moqLine", { moq: product.moq.toLocaleString("en-US") })})</span>
                 </p>
-              )}
-              {added && (
-                <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-teal-50 px-3.5 py-2.5 text-sm text-teal-700">
-                  <span className="flex items-center gap-2 font-medium">
-                    <CheckCircle2 className="size-4" aria-hidden="true" /> {t("product.added")}
-                  </span>
-                  <Link to={PATHS.rfq} className="font-semibold underline underline-offset-2 hover:no-underline">
-                    {t("product.viewBasket")}
-                  </Link>
-                </div>
-              )}
-            </div>
-            <Disclaimer>{t("disclaimer.indicativePrice")}</Disclaimer>
-            {(product.fbaEligible || product.fbnEligible) && <Disclaimer>{t("disclaimer.marketplace")}</Disclaimer>}
-
-            <div className="flex flex-col gap-3">
-              <h2 className="text-lg font-bold">{t("product.description")}</h2>
-              <p className="text-body">{product.description}</p>
-              <h2 className="mt-2 text-lg font-bold">{t("product.specifications")}</h2>
-              <dl className="divide-y divide-sand-200 rounded-card border border-sand-200 bg-white">
-                {product.specifications.map((s) => (
-                  <div key={s.key} className="grid grid-cols-[9rem_1fr] gap-3 px-4 py-3 text-sm">
-                    <dt className="text-muted-foreground">{s.key}</dt>
-                    <dd className="text-ink-900">{s.value}</dd>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center rounded-lg border border-input-border bg-white">
+                    <button type="button" className="flex size-11 items-center justify-center text-ink-900 hover:bg-sand-100" onClick={() => setQty((q) => Math.max(1, q - product.moq))} aria-label={t("product.decrease")}>
+                      <Minus className="size-4" aria-hidden="true" />
+                    </button>
+                    <input
+                      id="qty"
+                      type="number"
+                      inputMode="numeric"
+                      min={product.moq}
+                      step={1}
+                      value={Number.isNaN(qty) ? "" : qty}
+                      onChange={(e) => {
+                        setAdded(false);
+                        setQty(Number.parseInt(e.target.value, 10));
+                      }}
+                      onBlur={() => setTouched(true)}
+                      aria-invalid={touched && error ? true : undefined}
+                      aria-describedby="qty-msg"
+                      className="h-11 w-24 border-x border-input-border text-center text-base font-semibold text-ink-900 focus:outline-2 focus:outline-teal-700"
+                    />
+                    <button type="button" className="flex size-11 items-center justify-center text-ink-900 hover:bg-sand-100" onClick={() => setQty((q) => (Number.isNaN(q) ? product.moq : q + product.moq))} aria-label={t("product.increase")}>
+                      <Plus className="size-4" aria-hidden="true" />
+                    </button>
                   </div>
-                ))}
-              </dl>
+                  <Button size="lg" variant={product.priceTiers.length > 0 ? "primary" : "navy"} onClick={add} className="flex-1">
+                    <ClipboardPlus aria-hidden="true" /> {existing ? t("product.updateBasket") : t("product.addToBasket")}
+                  </Button>
+                </div>
+                <p id="qty-msg" className={cn("text-xs", touched && error ? "font-medium text-red-600" : "text-muted-foreground")} role={touched && error ? "alert" : undefined}>
+                  {touched && error ? t(error, { moq: product.moq }) : tier ? t("product.unitPriceAtQty", { price: formatMoney(tier.unitPriceMinor, product.currency) }) : t("product.moqUnits", { moq: product.moq })}
+                </p>
+                {estimate !== null && (
+                  <p className="flex items-baseline justify-between border-t border-sand-200 pt-3 text-sm">
+                    <span className="text-muted-foreground">{t("product.estimate")}</span>
+                    <span className="text-xl font-extrabold text-ink-900">{formatMoney(estimate, product.currency)}</span>
+                  </p>
+                )}
+                {added && (
+                  <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-teal-50 px-3.5 py-2.5 text-sm text-teal-700">
+                    <span className="flex items-center gap-2 font-medium">
+                      <CheckCircle2 className="size-4" aria-hidden="true" /> {t("product.added")}
+                    </span>
+                    <Link to={PATHS.rfq} className="font-semibold underline underline-offset-2 hover:no-underline">
+                      {t("product.viewBasket")}
+                    </Link>
+                  </div>
+                )}
+                <p className="text-xs text-muted-foreground">{t("disclaimer.indicativePrice")}</p>
+              </div>
             </div>
-            <Link to={PATHS.wholesale} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-saffron-700 hover:underline">
-              <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" /> {t("product.back")}
-            </Link>
+            {(product.fbaEligible || product.fbnEligible) && <Disclaimer>{t("disclaimer.marketplace")}</Disclaimer>}
           </div>
         </div>
+
+        {/* Specifications, full width (sample) */}
+        {product.specifications.length > 0 && (
+          <div className="mt-8 rounded-card bg-white p-6 shadow-card sm:p-7">
+            <h2 className="text-xl font-bold">{t("product.specifications")}</h2>
+            <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+              {product.specifications.map((sp) => (
+                <div key={sp.key} className="text-sm">
+                  <dt className="inline font-bold text-ink-900">{sp.key}: </dt>
+                  <dd className="inline text-body">{sp.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+        <Link to={PATHS.wholesale} className="mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-teal-700 hover:underline">
+          <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" /> {t("product.back")}
+        </Link>
       </Section>
     </>
   );
 }
 
-function Spec({ label, value }: { label: string; value: React.ReactNode }) {
+const VIEWS = ["front", "side", "pack", "carton"] as const;
+
+/** Main photo + Front / Side / Pack / Carton thumbnails. Placeholders until product photos are uploaded. */
+function Gallery({ product }: { product: NonNullable<Route.ComponentProps["loaderData"]["product"]> }) {
+  const { t } = useTranslation();
+  const [active, setActive] = useState(0);
+  const images = product.images.slice(0, 4);
+  const current = images[active];
   return (
-    <div className="rounded-2xl border border-sand-200 bg-white px-4 py-3">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 text-sm font-semibold text-ink-900">{value}</dd>
+    <div className="flex flex-col gap-3">
+      <div className="overflow-hidden rounded-card bg-white shadow-card">
+        {current ? (
+          <img src={current.url} alt={current.alt} className="aspect-square w-full object-contain" />
+        ) : (
+          <div className="relative">
+            <ProductImage large icon={product.category.icon} alt={t("product.imageAlt", { name: product.name })} className="aspect-square" />
+            <p className="absolute inset-x-0 bottom-4 text-center text-sm text-muted-foreground">{t("product.photoPending")}</p>
+          </div>
+        )}
+      </div>
+      <ul className="grid grid-cols-4 gap-3">
+        {VIEWS.map((v, i) => {
+          const img = images[i];
+          const selected = img ? active === i : i === 0;
+          const inner = img ? <img src={img.url} alt="" className="aspect-square w-full rounded-md object-cover" /> : <span className="text-sm text-ink-900">{t(`product.views.${v}`)}</span>;
+          return (
+            <li key={v}>
+              {img ? (
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-pressed={selected}
+                  aria-label={t("product.showView", { view: t(`product.views.${v}`) })}
+                  className={cn("flex aspect-[4/3] w-full items-center justify-center rounded-card border-2 bg-white p-1", selected ? "border-teal-700" : "border-transparent hover:border-sand-300")}
+                >
+                  {inner}
+                </button>
+              ) : (
+                <div className={cn("flex aspect-[4/3] w-full items-center justify-center rounded-card border-2 bg-white", selected ? "border-teal-700" : "border-transparent")}>{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
