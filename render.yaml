@@ -1,0 +1,109 @@
+# Render Blueprint (ADR-015): the API and the BullMQ worker, built from docker/api.Dockerfile.
+# The public website and admin are on Vercel (apps/web/vercel.json, apps/admin/vercel.json).
+# MongoDB is on Atlas (MONGO_URI). Secrets are marked `sync: false`: Render asks for them when the
+# Blueprint is created and never reads them from this file.
+
+envVarGroups:
+  - name: binshahid-api-shared
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_URL
+        value: https://api.binshahidnexus.com
+      - key: WEB_URL
+        value: https://binshahidnexus.com
+      - key: ADMIN_URL
+        value: https://admin.binshahidnexus.com
+      - key: CORS_ORIGINS
+        value: https://binshahidnexus.com,https://admin.binshahidnexus.com
+      - key: ADMIN_2FA_REQUIRED
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CSRF_SECRET
+        generateValue: true
+      - key: S3_REGION
+        value: auto
+      - key: S3_BUCKET
+        value: binshahid-media
+      - key: S3_FORCE_PATH_STYLE
+        value: "true"
+      - key: STORAGE_PROVIDER
+        value: s3
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: EMAIL_FROM
+        value: "BinShahid Nexus <no-reply@binshahidnexus.com>"
+      - key: AI_PROVIDER
+        value: claude
+      - key: PAYMENT_PROVIDER
+        value: mock
+      - key: WHATSAPP_PROVIDER
+        value: mock
+      - key: CRM_PROVIDER
+        value: none
+      - key: CUSTOMER_PORTAL_ENABLED
+        value: "false"
+      - key: LOG_LEVEL
+        value: info
+
+services:
+  - type: web
+    name: binshahid-api
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    branch: main
+    dockerfilePath: ./docker/api.Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/health
+    domains:
+      - api.binshahidnexus.com
+    envVars:
+      - fromGroup: binshahid-api-shared
+      - key: PORT
+        value: "4000"
+      - key: API_PORT
+        value: "4000"
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: binshahid-redis, property: connectionString }
+      - { key: MONGO_URI, sync: false }
+      - { key: TOTP_ENCRYPTION_KEY, sync: false }
+      - { key: TURNSTILE_SECRET_KEY, sync: false }
+      - { key: NOTIFY_EMAILS, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: S3_ENDPOINT, sync: false }
+      - { key: S3_ACCESS_KEY_ID, sync: false }
+      - { key: S3_SECRET_ACCESS_KEY, sync: false }
+
+  - type: worker
+    name: binshahid-worker
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    branch: main
+    dockerfilePath: ./docker/api.Dockerfile
+    dockerContext: .
+    dockerCommand: node dist/worker.js
+    envVars:
+      - fromGroup: binshahid-api-shared
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: binshahid-redis, property: connectionString }
+      - { key: MONGO_URI, sync: false }
+      - { key: TOTP_ENCRYPTION_KEY, sync: false }
+      - { key: TURNSTILE_SECRET_KEY, sync: false }
+      - { key: NOTIFY_EMAILS, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: S3_ENDPOINT, sync: false }
+      - { key: S3_ACCESS_KEY_ID, sync: false }
+      - { key: S3_SECRET_ACCESS_KEY, sync: false }
+
+  - type: keyvalue
+    name: binshahid-redis
+    region: frankfurt
+    plan: starter
+    # BullMQ needs keys to never be evicted.
+    maxmemoryPolicy: noeviction
+    ipAllowList: []

@@ -116,3 +116,13 @@
   - Header: one line on desktop (≥ 1024 px) with service pages under a "Services" menu; the 11 PAGE-06 labels are unchanged. The separate header "Request a quote" button was dropped (it duplicated "Contact / Request a Quote").
   - Not built yet: the header "Login" button and the sample's logged-in product view wait for customer login (T2.14, Q-04). Supply model stays one per RFQ (scope §3); the product page will only pre-select it.
 
+
+## ADR-015 — Hosting on Vercel + Render (1 Dec 2026)
+- **Status:** Accepted (1 Dec 2026). The self-hosted `docker-compose.prod.yml` + Caddy stack stays as an alternative.
+- **Context:** The owner wants the site on Vercel. The website (SSR) and admin (SPA) fit Vercel. The API also runs a BullMQ worker that must run all the time, which Vercel functions can't do; moving background jobs off BullMQ would break ADR-010.
+- **Decisions:**
+  - `apps/web` and `apps/admin` deploy as two Vercel projects from the monorepo (`vercel.json` in each). Zero-config React Router build (no `@vercel/react-router` dependency for now).
+  - Admin keeps a same-origin API: Vercel rewrites `/v1/*` to `api.binshahidnexus.com` (same as Caddy did).
+  - API + worker run on Render from `docker/api.Dockerfile` (`render.yaml`), with Render Key Value as Redis (`noeviction`, private network). Railway was rejected because its builder needs service-specific cache-mount IDs in the Dockerfile.
+  - MongoDB on Atlas, files on Cloudflare R2. Domains: `binshahidnexus.com`, `admin.`, `api.`.
+- **Consequence:** `docs/DEPLOYMENT.md` holds the steps and env vars. Render Key Value is Valkey (Redis-compatible); BullMQ supports it.
