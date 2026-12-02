@@ -17,7 +17,7 @@ export function Confirmation({ title, body, reference, status }: { title: string
           <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-teal-50 text-teal-600 ring-8 ring-teal-50/50">
             <CheckCircle2 className="size-8" aria-hidden="true" />
           </span>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-saffron-700">{t("enquiry.eyebrow")}</p>
+          <p className="mt-6 text-sm font-semibold text-teal-700">{t("enquiry.eyebrow")}</p>
           <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{title}</h1>
           <p className="mx-auto mt-3 max-w-lg text-muted-foreground">{body}</p>
           {reference && (

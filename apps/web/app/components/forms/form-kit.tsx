@@ -284,7 +284,7 @@ export function FormCard({ id, title, intro, children }: { id?: string; title: s
   const { t } = useTranslation();
   return (
     <div id={id} className="scroll-mt-32 rounded-card border border-sand-200 bg-white p-5 shadow-card sm:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-saffron-700">{t("sections.formEyebrow")}</p>
+      <p className="text-sm font-semibold text-teal-700">{t("sections.formEyebrow")}</p>
       <h2 className="mt-2 text-2xl font-bold sm:text-[1.7rem]">{title}</h2>
       {intro && <p className="mt-2 text-[15px] text-muted-foreground">{intro}</p>}
       <div className="mt-6">{children}</div>

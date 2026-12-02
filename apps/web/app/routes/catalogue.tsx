@@ -83,7 +83,7 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
                 <Input id="catalogue-q" name="q" type="search" defaultValue={q} placeholder={t("catalogue.search")} className="ps-10" />
               </Form>
               <nav aria-label={t("catalogue.categories")} className="rounded-card border border-sand-200 bg-white p-2 shadow-card">
-                <p className="flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <p className="flex items-center gap-2 px-3 py-2 text-sm font-bold text-muted-foreground">
                   <SlidersHorizontal className="size-3.5" aria-hidden="true" /> {t("catalogue.categories")}
                 </p>
                 <ul className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">

@@ -124,16 +124,16 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
             <span className="flex size-14 items-center justify-center rounded-2xl bg-saffron-500 text-ink-900 shadow-lg">
               <Icon className="size-7" aria-hidden="true" />
             </span>
-            <ul className="mt-6 flex flex-col gap-3">
-              {(highlights.length > 0 ? highlights : process).slice(0, 4).map((h) => (
+            {/* The steps in brief (the highlights follow just below, so they aren't repeated here). */}
+            <p className="mt-5 text-sm font-semibold text-teal-300">{cms?.processTitle ?? t(`${k}.processTitle`)}</p>
+            <ol className="mt-3 flex flex-col gap-3">
+              {process.slice(0, 4).map((h, i) => (
                 <li key={h.title} className="flex items-start gap-3 text-sm text-ink-100">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-saffron-500/20 text-saffron-400">
-                    <Check className="size-3.5" aria-hidden="true" />
-                  </span>
-                  {h.title}
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-saffron-500 text-xs font-extrabold text-ink-900">{i + 1}</span>
+                  <span className="pt-0.5">{h.title}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
             {service.disclaimers[0] && (
               <Disclaimer tone="navy" className="mt-6 text-xs">
                 {t(`disclaimer.${service.disclaimers[0]}`)}
@@ -150,25 +150,30 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
         <VaServices packages={cms?.packages} />
       ) : (
         <Section>
-          <SectionHeading eyebrow={t(`${k}.eyebrow`)} title={cms?.highlightsTitle ?? t(`${k}.highlightsTitle`)} />
-          <div className={cn("mt-10 grid gap-5 sm:grid-cols-2", highlights.length > 4 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
+          <SectionHeading title={cms?.highlightsTitle ?? t(`${k}.highlightsTitle`)} />
+          <div className={cn("mt-8 grid gap-4 sm:grid-cols-2", highlights.length > 4 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
             {highlights.map((h) => (
               <FeatureCard key={h.title} icon={<Sparkles />} title={h.title} body={h.body} />
             ))}
             {service.key === "china" && <ChinaFlagCards />}
           </div>
           {service.key === "china" && <ChinaQuoteLines />}
-          <div className="mt-8 grid gap-3 md:grid-cols-2">{disclaimers}</div>
+          {/* A5: included / not included, next to the highlights it expands on */}
+          <div className="mt-8">
+            <IncludedList serviceKey={service.key} content={cms} />
+          </div>
+          <div className="mt-6 grid gap-3 md:grid-cols-2">{disclaimers}</div>
         </Section>
       )}
 
       <Section tone="white">
         <ProcessSteps title={cms?.processTitle ?? t(`${k}.processTitle`)} steps={process} />
+        {service.key === "va" && (
+          <div className="mt-10">
+            <IncludedList serviceKey={service.key} content={cms} />
+          </div>
+        )}
         {(service.key === "threePl" || service.key === "va") && <div className="mt-8 grid gap-3 md:grid-cols-2">{disclaimers}</div>}
-        {/* A5: what's included / not included */}
-        <div className="mt-14">
-          <IncludedList serviceKey={service.key} content={cms} />
-        </div>
       </Section>
 
       {service.key === "china" && (

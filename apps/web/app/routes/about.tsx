@@ -32,12 +32,17 @@ export default function About({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <PageHero crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.about") }]} eyebrow={t("about.eyebrow")} title={cms?.title ?? t("about.title")} intro={cms?.intro ?? t("about.intro")} />
+      <PageHero
+        crumbs={[{ label: t("nav.home"), to: "/" }, { label: t("nav.about") }]}
+        title={cms?.title ?? t("about.title")}
+        intro={cms?.intro ?? t("about.intro")}
+        aside={<KeyFiguresBand onNavy className="lg:grid-cols-2" />}
+      />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div className="flex flex-col gap-5">
-            <SectionHeading eyebrow={t("about.eyebrow")} title={t("about.profileTitle")} />
+            <SectionHeading title={t("about.profileTitle")} />
             {cms ? (
               <RichText html={cms.profileHtml} className="text-lg" />
             ) : (
@@ -81,10 +86,6 @@ export default function About({ loaderData }: Route.ComponentProps) {
             <p className="font-semibold text-saffron-700">{cms?.founderRole ?? t("about.founderRole")}</p>
             {cms ? <RichText html={cms.founderBioHtml} className="text-lg" /> : <p className="text-lg leading-relaxed text-body">{t("about.founderBio")}</p>}
           </div>
-        </div>
-        {/* A6: key figures (admin-entered, or the built-in neutral facts) */}
-        <div className="mt-10">
-          <KeyFiguresBand />
         </div>
       </Section>
 

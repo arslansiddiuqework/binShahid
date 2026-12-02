@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, FileCheck2, Minus, Plane, Ship, Container } from "lucide-react";
+import { Check, FileCheck2, Minus, Plane, Ship, Container } from "lucide-react";
 import { SERVICE_FORM_TYPES, SUPPLY_MODELS } from "@binshahid/shared/enums";
 import type { PublicCategory, ServiceContent } from "@binshahid/shared/schemas";
 import { CATEGORY_ICONS } from "~/components/art/product-image";
@@ -26,13 +26,19 @@ export function useKeyFigures() {
   return config.keyFigures.length > 0 ? config.keyFigures : (t("home.facts", { returnObjects: true }) as { value: string; label: string }[]);
 }
 
-export function KeyFiguresBand() {
+export function KeyFiguresBand({ className, compact, onNavy }: { className?: string; compact?: boolean; onNavy?: boolean }) {
   const { t } = useTranslation();
   const figures = useKeyFigures();
   return (
-    <dl aria-label={t("home.factsLabel")} className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <dl aria-label={t("home.factsLabel")} className={cn("grid grid-cols-2 gap-3 lg:grid-cols-4", className)}>
       {figures.map((f) => (
-        <div key={f.label} className="flex flex-col gap-1 rounded-card border border-sand-200 bg-white p-5 shadow-card">
+        <div
+          key={f.label}
+          className={cn(
+            "flex flex-col gap-1 rounded-card",
+            onNavy ? "border border-white/10 bg-white/[0.06] p-5 [&_dd]:text-white [&_dt]:text-ink-200" : compact ? "bg-ink-900 p-4 [&_dd]:text-white [&_dt]:text-ink-200" : "border border-sand-200 bg-white p-5 shadow-card",
+          )}
+        >
           <dt className="order-2 text-sm text-muted-foreground">{f.label}</dt>
           <dd className="order-1 font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">{f.value}</dd>
         </div>
@@ -54,7 +60,7 @@ export function IncludedList({ serviceKey, content }: { serviceKey: string; cont
       <div className={cn("grid gap-5", included.length > 0 && notIncluded.length > 0 && "md:grid-cols-2")}>
         {included.length > 0 && (
           <div className="rounded-card border border-sand-200 bg-white p-6 shadow-card sm:p-7">
-            <h2 className="text-xl font-bold">{t("services.includedTitle")}</h2>
+            <h3 className="text-lg font-bold">{t("services.includedTitle")}</h3>
             <ul className="mt-4 flex flex-col gap-3">
               {included.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-body">
@@ -69,7 +75,7 @@ export function IncludedList({ serviceKey, content }: { serviceKey: string; cont
         )}
         {notIncluded.length > 0 && (
           <div className="rounded-card border border-sand-200 bg-sand-50 p-6 sm:p-7">
-            <h2 className="text-xl font-bold">{t("services.notIncludedTitle")}</h2>
+            <h3 className="text-lg font-bold">{t("services.notIncludedTitle")}</h3>
             <ul className="mt-4 flex flex-col gap-3">
               {notIncluded.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-body">
@@ -204,7 +210,7 @@ export function SupplyModelCompare() {
             <dl className="mt-3 flex flex-col gap-3">
               {rows.map((r) => (
                 <div key={r}>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(`${k}.rows.${r}`)}</dt>
+                  <dt className="text-xs font-semibold text-muted-foreground">{t(`${k}.rows.${r}`)}</dt>
                   <dd className="text-sm text-body">{t(`${k}.models.${m}.${r}`)}</dd>
                 </div>
               ))}
@@ -228,65 +234,68 @@ export function QuickQuote() {
   const { t } = useTranslation();
   const k = "home.quickQuote";
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-center">
-      <SectionHeading eyebrow={t(`${k}.eyebrow`)} title={t(`${k}.title`)} body={t(`${k}.body`)} />
-      <form method="get" action={`${PATHS.contact}#enquiry`} className="flex flex-col gap-4 rounded-card border border-sand-200 bg-white p-5 shadow-card sm:p-7">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field id="qq-service" label={t(`${k}.service`)}>
-            <Select id="qq-service" name="service" defaultValue="general">
-              {QUICK_QUOTE_SERVICES.map((s) => (
-                <option key={s} value={s}>
-                  {t(`forms.options.service.${s}`)}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <Field id="qq-qty" label={t(`${k}.quantity`)} optional>
-            <Input id="qq-qty" name="qty" maxLength={120} placeholder={t(`${k}.quantityPlaceholder`)} />
-          </Field>
-        </div>
-        <Field id="qq-need" label={t(`${k}.need`)}>
-          <Textarea id="qq-need" name="need" rows={3} required maxLength={1500} placeholder={t(`${k}.needPlaceholder`)} />
+    <form method="get" action={`${PATHS.contact}#enquiry`} aria-labelledby="qq-title" className="flex flex-col gap-4 rounded-card border border-sand-200 bg-white p-6 shadow-card sm:p-7">
+      <div>
+        <h2 id="qq-title" className="text-[1.375rem] font-extrabold leading-tight lg:text-[1.5rem]">
+          {t(`${k}.title`)}
+        </h2>
+        <p className="mt-1.5 text-sm text-body">{t(`${k}.body`)}</p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field id="qq-service" label={t(`${k}.service`)}>
+          <Select id="qq-service" name="service" defaultValue="general">
+            {QUICK_QUOTE_SERVICES.map((sv) => (
+              <option key={sv} value={sv}>
+                {t(`forms.options.service.${sv}`)}
+              </option>
+            ))}
+          </Select>
         </Field>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-muted-foreground">{t(`${k}.note`)}</p>
-          <Button type="submit" className="shrink-0">
-            {t(`${k}.submit`)} <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
-          </Button>
-        </div>
-      </form>
-    </div>
+        <Field id="qq-qty" label={t(`${k}.quantity`)} optional>
+          <Input id="qq-qty" name="qty" maxLength={120} placeholder={t(`${k}.quantityPlaceholder`)} />
+        </Field>
+      </div>
+      <Field id="qq-need" label={t(`${k}.need`)}>
+        <Textarea id="qq-need" name="need" rows={3} required maxLength={1500} placeholder={t(`${k}.needPlaceholder`)} />
+      </Field>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-muted-foreground">{t(`${k}.note`)}</p>
+        <Button type="submit" className="shrink-0">
+          {t(`${k}.submit`)}
+        </Button>
+      </div>
+    </form>
   );
 }
 
 /** A7: categories grid linking into the catalogue (CAT-01). Shown once the visitor has chosen a market. */
-export function CategoryGrid({ categories }: { categories: PublicCategory[] }) {
+export function CategoryGrid({ categories, compact }: { categories: PublicCategory[]; compact?: boolean }) {
   const { t } = useTranslation();
   const k = "home.categories";
   return (
     <div>
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <SectionHeading eyebrow={t(`${k}.eyebrow`)} title={t(`${k}.title`)} body={t(`${k}.body`)} />
-        <Button asChild variant="outline" className="w-fit shrink-0">
-          <Link to={PATHS.wholesale}>
-            {t(`${k}.viewAll`)} <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
+      {compact ? (
+        <h3 className="text-base font-bold">{t(`${k}.title`)}</h3>
+      ) : (
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <SectionHeading eyebrow={t(`${k}.eyebrow`)} title={t(`${k}.title`)} body={t(`${k}.body`)} />
+          <Button asChild variant="outline" className="w-fit shrink-0">
+            <Link to={PATHS.wholesale}>{t(`${k}.viewAll`)}</Link>
+          </Button>
+        </div>
+      )}
       {categories.length > 0 && (
-        <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className={cn("grid grid-cols-2 gap-3", compact ? "mt-3 sm:grid-cols-3" : "mt-8 md:grid-cols-3 lg:grid-cols-6")}>
           {categories.map((c) => {
             const Icon = CATEGORY_ICONS[c.icon] ?? CATEGORY_ICONS.box;
             return (
               <li key={c.slug}>
                 <Link
                   to={`${PATHS.wholesale}?${new URLSearchParams({ category: c.slug })}`}
-                  className="group flex h-full flex-col items-start gap-3 rounded-card border border-sand-200 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:border-saffron-200 hover:shadow-lift"
+                  className="flex h-full flex-col items-start gap-2.5 rounded-card border border-sand-200 bg-sand-50 p-4 transition hover:border-teal-700 hover:bg-white"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-saffron-50 text-saffron-700 ring-1 ring-saffron-200">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-bold text-ink-900">{c.name}</span>
+                  <Icon className="size-5 text-teal-700" aria-hidden="true" />
+                  <span className="font-bold leading-snug text-ink-900">{c.name}</span>
                   {typeof c.count === "number" && <span className="text-xs text-muted-foreground">{t(`${k}.products`, { count: c.count })}</span>}
                 </Link>
               </li>

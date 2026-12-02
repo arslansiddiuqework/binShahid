@@ -95,7 +95,7 @@ test("China page shows the shipping guide and the compliance disclaimer (A4, A8)
   await expect(page.getByRole("heading", { name: "Sea or air: choosing a shipping mode" })).toBeVisible();
   await expect(page.getByText("Confirmed in your quotation").first()).toBeVisible();
   await expect(page.getByText("We don't guarantee approvals or certificates.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "What's included" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Included", exact: true })).toBeVisible();
 });
 
 test("service pages publish FAQ structured data matching the visible FAQs (A1)", async ({ page }) => {

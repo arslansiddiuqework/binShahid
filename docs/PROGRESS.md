@@ -11,6 +11,13 @@
 
 ## Log
 
+### 2026-12-02 — Design density pass (owner: "too much white space")
+- Section rhythm 96 → 56/80 px (phone/desktop); inner-page heroes shorter; one 12 px card language; labels in sentence case (no tracked all-caps eyebrows).
+- Home: 10 sections → 7 (≈6,100 → 3,800 px at 1440 wide, same content). Service cards overlap the navy hero; one compact 8-tile services grid replaces the supply-model cards + 9 tiles; one "Built for the UAE and KSA" band holds market choice, the three supply models, categories and key figures; numbered how-it-works steps; why-us beside the quick-quote form; duplicate closing CTA removed on Home.
+- Service pages: included/not-included lists sit with the highlights (no duplicate "What's included" heading — list headings are now "Included" / "Not included"); hero side panel shows the steps instead of repeating the highlights; compact process steps and feature cards.
+- About: key figures moved into the hero; duplicate label removed. Copy: services intro no longer mentions warehousing (3PL is coming soon).
+- Checks: `pnpm check` green; E2E 123/123 incl. axe at 375/768/1280; Lighthouse mobile (production build) 100/100/100/100 on all 10 pages.
+
 ### 2026-12-01 — T1.31–T1.33 Client brand system, header/home, product page
 - Owner supplied the brand and design guide, logo files and a product page sample (archived in `docs/source/` and `docs/brand/`; decisions in ADR-014). The functional scope in the guide is unchanged from 27 Nov.
 - T1.31: supplied SVG logos (primary on light, reversed on navy) and favicons in web and admin; brand colours mapped onto the existing token names; Inter only (Plus Jakarta removed); guide type scale; buttons/inputs ≥ 44 px with 8 px radius, cards 12 px, teal focus outline, 1200 px content width; share images regenerated with the reversed logo.

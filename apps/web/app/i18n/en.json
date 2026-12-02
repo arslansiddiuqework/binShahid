@@ -49,7 +49,8 @@
     "pickHint": "Currency {{currency}}",
     "switchNote": "Your RFQ basket is kept separately for each market.",
     "current": "Showing {{country}} catalogue · currency {{currency}}",
-    "change": "Change market"
+    "change": "Change market",
+    "selected": "Selected market"
   },
   "common": {
     "learnMore": "Learn more",
@@ -142,7 +143,7 @@
     },
     "servicesEyebrow": "What we do",
     "servicesTitle": "Services for traders and marketplace sellers",
-    "servicesBody": "From wholesale stock to sourcing, warehousing and marketplace operations — enquire about one service or combine several.",
+    "servicesBody": "From wholesale stock to China sourcing and marketplace support — enquire about one service or combine several.",
     "countryEyebrow": "Two markets",
     "countryTitle": "Built for the UAE and KSA",
     "countryBody": "Choose your market to see the products available there and their minimum order quantities. Registered customers see indicative prices in their currency after they log in.",
@@ -833,7 +834,7 @@
       "store_operations": "Day-to-day tasks that keep your store running.",
       "customer_order_support": "Replies to customer messages and order queries."
     },
-    "includedTitle": "What's included",
+    "includedTitle": "Included",
     "notIncludedTitle": "Not included",
     "includedNote": "The exact scope is confirmed in your quotation."
   },
