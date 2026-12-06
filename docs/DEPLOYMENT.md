@@ -16,6 +16,12 @@ The admin calls the API on its own domain: Vercel rewrites `admin.binshahidnexus
 `api.binshahidnexus.com/v1/*`, so the admin session cookie and CSRF stay first-party (same as the
 Caddy setup). Leave `VITE_API_URL` unset.
 
+## Status (6 Dec 2026)
+- Vercel: `binshahid-web` and `binshahid-admin` deploy from `main`; `binshahidnexus.com`, `www` and `admin.` are attached. DNS for the domain is on Vercel (`ns1/ns2.vercel-dns.com`), so the `api` record is added there.
+- MongoDB Atlas: project **BinShahid Nexus** with a free cluster `binshahid` (AWS Frankfurt, `EU_CENTRAL_1`, MongoDB 8.0; host `binshahid.zs6futf.mongodb.net`). Free tier is for staging-style use only; move to a dedicated tier on MongoDB 9.0 with backups before the public launch (ADR-010, T5.03). Still to do by the owner: database user and network access.
+- Render: not created yet (owner signs up and creates the Blueprint).
+- Website env vars exist on Vercel; `TURNSTILE_SITE_KEY` is still missing (required: the API rejects forms without a Turnstile token in production).
+
 ## 1. Accounts and services the owner creates first
 1. **MongoDB Atlas** — cluster in a Middle East or EU region, database user, network access `0.0.0.0/0`
    (Render has no fixed outbound IPs on the starter plan). Copy the `mongodb+srv://…/binshahid` URI.

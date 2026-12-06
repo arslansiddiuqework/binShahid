@@ -11,6 +11,13 @@
 
 ## Log
 
+### 2026-12-06 — Backend deployment (ADR-015: Vercel + Render + Atlas)
+- Owner asked to put the backend live and connected Vercel and MongoDB Atlas. Followed ADR-015 (Vercel for web/admin, Render for API + worker + Key Value, Atlas, R2). A VPS checklist drafted earlier in the turn was withdrawn as it contradicted ADR-015.
+- Pushed `feat/web-frontend` → `main` (owner approved): Render mock email/storage, design pass, self-hosted stack fixes. Vercel redeploys from `main`.
+- Created Atlas project "BinShahid Nexus" + free cluster `binshahid` in Frankfurt (owner approved). MongoDB 8.0 on the free tier (ADR-010 locks 9.0; dedicated 9.0 tier before launch).
+- Self-hosted alternative: Caddy waits for healthy apps; admin routes and OpenAPI hidden on the API domain; api/web/caddy images build and `caddy validate` passes.
+- Waiting on the owner: Atlas database user + network access, Turnstile keys, Render Blueprint. Then Claude adds the `api` DNS record on Vercel and `TURNSTILE_SITE_KEY` to the website project, and verifies.
+
 ### 2026-12-02 — Design density pass (owner: "too much white space")
 - Section rhythm 96 → 56/80 px (phone/desktop); inner-page heroes shorter; one 12 px card language; labels in sentence case (no tracked all-caps eyebrows).
 - Home: 10 sections → 7 (≈6,100 → 3,800 px at 1440 wide, same content). Service cards overlap the navy hero; one compact 8-tile services grid replaces the supply-model cards + 9 tiles; one "Built for the UAE and KSA" band holds market choice, the three supply models, categories and key figures; numbered how-it-works steps; why-us beside the quick-quote form; duplicate closing CTA removed on Home.
