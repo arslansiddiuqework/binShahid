@@ -47,5 +47,9 @@ www.{$WEB_DOMAIN} {
 {$API_DOMAIN} {
 	import security_headers
 	encode zstd gzip
+	# The admin app talks to the API through its own domain (same-origin cookies), so admin routes and
+	# the API description are not served on the public API domain.
+	@internal path /v1/admin /v1/admin/* /v1/openapi.json
+	respond @internal 404
 	reverse_proxy api:4000
 }
