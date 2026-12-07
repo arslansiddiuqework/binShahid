@@ -5,7 +5,7 @@ import { formatMoney } from "@binshahid/shared/money";
 import type { Route } from "./+types/rfq";
 import i18n from "~/i18n";
 import { ProductImage } from "~/components/art/product-image";
-import { CountryGate } from "~/components/sections/catalogue-bits";
+import { CatalogueUnavailable, CountryGate } from "~/components/sections/catalogue-bits";
 import { Disclaimer, PageHero, Section } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { useBasket } from "~/lib/basket";
@@ -42,6 +42,8 @@ export default function RfqBasket({ loaderData }: Route.ComponentProps) {
       <Section className="!pt-10">
         {!country ? (
           <CountryGate />
+        ) : loaderData.unavailable ? (
+          <CatalogueUnavailable />
         ) : !basket.ready ? (
           <div className="h-64 animate-pulse rounded-card bg-white" />
         ) : basket.lines.length === 0 ? (

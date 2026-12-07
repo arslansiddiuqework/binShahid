@@ -11,6 +11,10 @@
 
 ## Log
 
+### 2026-12-07 — Catalogue and RFQ pages stay up when the API is down
+- Live site showed the 503 page on /wholesale-products once a market was chosen (API not yet on Render). Catalogue, /rfq and /rfq/submit now show a "catalogue is being updated" notice with a Contact link; other pages already fell back.
+- Verified locally by stopping the API container: 200 with notice; real products return once the API is back.
+
 ### 2026-12-06 — Backend deployment (ADR-015: Vercel + Render + Atlas)
 - Owner asked to put the backend live and connected Vercel and MongoDB Atlas. Followed ADR-015 (Vercel for web/admin, Render for API + worker + Key Value, Atlas, R2). A VPS checklist drafted earlier in the turn was withdrawn as it contradicted ADR-015.
 - Pushed `feat/web-frontend` → `main` (owner approved): Render mock email/storage, design pass, self-hosted stack fixes. Vercel redeploys from `main`.

@@ -5,11 +5,11 @@ import { COUNTRY_CURRENCY } from "@binshahid/shared/enums";
 import type { Route } from "./+types/catalogue";
 import i18n from "~/i18n";
 import { Flag } from "~/components/layout/country-selector";
-import { CountryGate, ProductCard } from "~/components/sections/catalogue-bits";
+import { CatalogueUnavailable, CountryGate, ProductCard } from "~/components/sections/catalogue-bits";
 import { CtaBand, Disclaimer, PageHero, Section } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/field";
-import { catalogueApi } from "~/lib/api.server";
+import { catalogueApi, isApiUnavailable } from "~/lib/api.server";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
 import { pageMeta, rootSite } from "~/lib/seo";
@@ -21,13 +21,19 @@ export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
   const q = (url.searchParams.get("q") ?? "").trim().slice(0, 100);
   const categoryParam = url.searchParams.get("category");
-  if (!country) return { country: null, products: [], categories: [], category: null, q, total: 0 };
-  // The API validates and allow-lists filters; only known category slugs are kept here.
-  const categories = await catalogueApi.categories(country);
-  const category = categories.some((c) => c.slug === categoryParam) ? categoryParam : null;
-  const products = await catalogueApi.products(country, { category, q });
-  const total = categories.reduce((sum, c) => sum + (c.count ?? 0), 0);
-  return { country, products, categories, category, q, total };
+  if (!country) return { country: null, products: [], categories: [], category: null, q, total: 0, unavailable: false };
+  try {
+    // The API validates and allow-lists filters; only known category slugs are kept here.
+    const categories = await catalogueApi.categories(country);
+    const category = categories.some((c) => c.slug === categoryParam) ? categoryParam : null;
+    const products = await catalogueApi.products(country, { category, q });
+    const total = categories.reduce((sum, c) => sum + (c.count ?? 0), 0);
+    return { country, products, categories, category, q, total, unavailable: false };
+  } catch (err) {
+    // API down: keep the page (hero, how-it-works, contact) and show a notice, not the 503 page.
+    if (!isApiUnavailable(err)) throw err;
+    return { country, products: [], categories: [], category: null, q, total: 0, unavailable: true };
+  }
 }
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -36,7 +42,7 @@ export function meta({ matches }: Route.MetaArgs) {
 
 export default function Catalogue({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
-  const { country, products, categories, category, q, total } = loaderData;
+  const { country, products, categories, category, q, total, unavailable } = loaderData;
   const navigation = useNavigation();
   const [params] = useSearchParams();
   const loading = navigation.state === "loading" && navigation.location?.pathname === PATHS.wholesale;
@@ -109,7 +115,9 @@ export default function Catalogue({ loaderData }: Route.ComponentProps) {
                   </Button>
                 )}
               </div>
-              {products.length === 0 ? (
+              {unavailable ? (
+                <CatalogueUnavailable />
+              ) : products.length === 0 ? (
                 <div className="rounded-card border border-dashed border-sand-300 bg-white p-10 text-center text-muted-foreground">{t("catalogue.empty")}</div>
               ) : (
                 <div className={cn("grid gap-5 sm:grid-cols-2 xl:grid-cols-3", loading && "opacity-60 transition")}>
@@ -149,3 +157,4 @@ function CategoryLink({ to, active, label, count }: { to: string; active: boolea
     </li>
   );
 }
+

@@ -136,3 +136,17 @@ export function CountryGate() {
     </div>
   );
 }
+
+/** Shown when the catalogue can't be loaded right now (API down); visitors can still enquire. */
+export function CatalogueUnavailable() {
+  const { t } = useTranslation();
+  return (
+    <div role="status" className="flex flex-col items-center gap-4 rounded-card border border-sand-200 bg-white p-10 text-center shadow-card">
+      <p className="text-lg font-semibold text-ink-900">{t("catalogue.unavailableTitle")}</p>
+      <p className="max-w-md text-muted-foreground">{t("catalogue.unavailableBody")}</p>
+      <Button asChild>
+        <Link to={PATHS.contact}>{t("nav.contact")}</Link>
+      </Button>
+    </div>
+  );
+}

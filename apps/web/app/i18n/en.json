@@ -1017,6 +1017,8 @@
     "results_one": "{{count}} product",
     "results_other": "{{count}} products",
     "empty": "No products match your search in this market.",
+    "unavailableTitle": "The catalogue is being updated",
+    "unavailableBody": "Product listings are temporarily unavailable. Please try again in a few minutes, or contact our team and we'll help with your requirement.",
     "clearFilters": "Clear filters",
     "moq": "MOQ {{moq}}",
     "fromPrice": "From {{price}} (indicative)",

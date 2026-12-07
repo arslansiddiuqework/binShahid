@@ -11,7 +11,7 @@ import { rfqSubmitSchema } from "@binshahid/shared/schemas";
 import type { Route } from "./+types/rfq-submit";
 import i18n from "~/i18n";
 import { ConsentField, ContactFields, errorAt, FormErrorSummary, FormSection, SubmitButton, SubmitError, TurnstileSlot, UploadField } from "~/components/forms/form-kit";
-import { CountryGate } from "~/components/sections/catalogue-bits";
+import { CatalogueUnavailable, CountryGate } from "~/components/sections/catalogue-bits";
 import { Disclaimer, PageHero, Section } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { Field, Fieldset, Textarea } from "~/components/ui/field";
@@ -76,6 +76,14 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
     return (
       <Section>
         <CountryGate />
+      </Section>
+    );
+  }
+
+  if (loaderData.unavailable) {
+    return (
+      <Section>
+        <CatalogueUnavailable />
       </Section>
     );
   }

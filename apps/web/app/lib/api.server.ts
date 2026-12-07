@@ -44,6 +44,11 @@ export async function apiGet<T>(path: string, init: { timeoutMs?: number } = {})
   return { status: res.status, body: (await res.json()) as T };
 }
 
+/** True when an error thrown by apiGet means "API unavailable" (a 503 route response). */
+export function isApiUnavailable(err: unknown): boolean {
+  return typeof err === "object" && err !== null && (err as { init?: { status?: number } }).init?.status === 503;
+}
+
 export const catalogueApi = {
   async products(country: Country, opts: { category?: string | null; q?: string | null } = {}) {
     const qs = new URLSearchParams({ country });
