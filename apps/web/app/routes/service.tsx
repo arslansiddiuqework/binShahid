@@ -33,14 +33,17 @@ export async function loader({ request }: Route.LoaderArgs) {
   const pathname = new URL(request.url).pathname.replace(/\.data$/, "").replace(/\/$/, "") || "/";
   const service = serviceByPath(pathname);
   if (!service) throw data("Not found", { status: 404 });
-  let eligible: Record<Country, EligibleProduct[]> | null = null;
-  if (service.formType === "fba_fbn" && service.marketplace) {
-    // If the API is briefly unreachable the page still renders; the product picker is just empty.
-    const safe = (c: Country) => catalogueApi.eligible(service.marketplace!, c).catch(() => [] as EligibleProduct[]);
-    const [AE, SA] = await Promise.all([safe("AE"), safe("SA")]);
-    eligible = { AE, SA };
-  }
-  const [faqs, content] = await Promise.all([faqsFor(service.formType, await getCountry(request)), cmsContent<ServiceContent>("services", service.key)]);
+  // All API calls at once (not one after another), so a slow or missing API costs one wait, not two.
+  // If the API is briefly unreachable the page still renders; the product picker is just empty.
+  const safe = (c: Country) => catalogueApi.eligible(service.marketplace!, c).catch(() => [] as EligibleProduct[]);
+  const country = await getCountry(request);
+  const [eligibleAE, eligibleSA, faqs, content] = await Promise.all([
+    service.formType === "fba_fbn" && service.marketplace ? safe("AE") : Promise.resolve(null),
+    service.formType === "fba_fbn" && service.marketplace ? safe("SA") : Promise.resolve(null),
+    faqsFor(service.formType, country),
+    cmsContent<ServiceContent>("services", service.key),
+  ]);
+  const eligible: Record<Country, EligibleProduct[]> | null = eligibleAE && eligibleSA ? { AE: eligibleAE, SA: eligibleSA } : null;
   return { key: service.key, path: service.path, eligible, faqs, content };
 }
 

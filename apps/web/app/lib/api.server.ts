@@ -18,16 +18,29 @@ function apiUnavailable(reason: string): never {
   throw data({ reason: "api_unavailable" }, { status: 503 });
 }
 
+/**
+ * Circuit breaker: after the API fails, skip calls for a short while so every page doesn't wait
+ * for another timeout (each failed attempt can cost 1–5 s). Per server instance, in memory.
+ */
+const BREAKER_MS = 30_000;
+let apiDownUntil = 0;
+
+function tripBreaker(reason: string): never {
+  apiDownUntil = Date.now() + BREAKER_MS;
+  apiUnavailable(reason);
+}
+
 export async function apiGet<T>(path: string, init: { timeoutMs?: number } = {}): Promise<{ status: number; body: T }> {
+  if (Date.now() < apiDownUntil) apiUnavailable("circuit open (recent failure)");
   let res: Response;
   try {
     res = await fetch(`${API_INTERNAL_URL}/v1/public${path}`, { signal: AbortSignal.timeout(init.timeoutMs ?? 5000), headers: { accept: "application/json" } });
   } catch (err) {
-    apiUnavailable((err as Error).message);
+    tripBreaker((err as Error).message);
   }
-  if (res.status >= 500) apiUnavailable(`status ${res.status}`);
+  if (res.status >= 500) tripBreaker(`status ${res.status}`);
   // A non-JSON answer (e.g. a proxy's HTML error page) also means the API isn't really there.
-  if (!(res.headers.get("content-type") ?? "").includes("application/json")) apiUnavailable(`non-JSON response (status ${res.status})`);
+  if (!(res.headers.get("content-type") ?? "").includes("application/json")) tripBreaker(`non-JSON response (status ${res.status})`);
   return { status: res.status, body: (await res.json()) as T };
 }
 
