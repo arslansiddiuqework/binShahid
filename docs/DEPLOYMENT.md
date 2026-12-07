@@ -16,11 +16,13 @@ The admin calls the API on its own domain: Vercel rewrites `admin.binshahidnexus
 `api.binshahidnexus.com/v1/*`, so the admin session cookie and CSRF stay first-party (same as the
 Caddy setup). Leave `VITE_API_URL` unset.
 
-## Status (6 Dec 2026)
-- Vercel: `binshahid-web` and `binshahid-admin` deploy from `main`; `binshahidnexus.com`, `www` and `admin.` are attached. DNS for the domain is on Vercel (`ns1/ns2.vercel-dns.com`), so the `api` record is added there.
-- MongoDB Atlas: project **BinShahid Nexus** with a free cluster `binshahid` (AWS Frankfurt, `EU_CENTRAL_1`, MongoDB 8.0; host `binshahid.zs6futf.mongodb.net`). Free tier is for staging-style use only; move to a dedicated tier on MongoDB 9.0 with backups before the public launch (ADR-010, T5.03). Still to do by the owner: database user and network access.
-- Render: not created yet (owner signs up and creates the Blueprint).
-- Website env vars exist on Vercel; `TURNSTILE_SITE_KEY` is still missing (required: the API rejects forms without a Turnstile token in production).
+## Status (7 Dec 2026)
+- Vercel: `binshahid-web` (region `fra1`) and `binshahid-admin` deploy from `main`; `binshahidnexus.com`, `www` and `admin.` are attached. DNS for the domain is on Vercel (`ns1/ns2.vercel-dns.com`).
+- Render: Blueprint **binShahidNexus** (`exs-dcb6pfu7bikc73cmthdg`) created 7 Dec 2026 — `binshahid-api` (`binshahid-api.onrender.com`), `binshahid-worker`, `binshahid-redis`, env group `binshahid-api-shared`; all Frankfurt, Starter. `/v1/health/ready` reports mongo + redis OK.
+- DNS: `api` CNAME → `binshahid-api.onrender.com` (overrides Vercel's wildcard `*` ALIAS). `https://api.binshahidnexus.com/v1/health` is live with HTTPS.
+- MongoDB Atlas: project **BinShahid Nexus**, free cluster `binshahid` (AWS Frankfurt, MongoDB 8.0; host `binshahid.zs6futf.mongodb.net`), user `binshahid_app`. Free tier is staging-grade; move to a dedicated tier on MongoDB 9.0 with backups before the public launch (ADR-010, T5.03).
+- Turnstile site key set on Vercel; secret key set on Render.
+- Still to do: first super admin (Render Shell → `node dist/seed/create-admin.js`), catalogue content (database is empty), back up `TOTP_ENCRYPTION_KEY` from the env group, `NOTIFY_EMAILS`, `ANTHROPIC_API_KEY`, Resend, R2, WhatsApp number.
 
 ## 1. Accounts and services the owner creates first
 1. **MongoDB Atlas** — cluster in a Middle East or EU region, database user, network access `0.0.0.0/0`

@@ -11,6 +11,11 @@
 
 ## Log
 
+### 2026-12-07 — Backend live on Render
+- Owner created the Render Blueprint (api, worker, Redis, Frankfurt). Added `api` CNAME on Vercel DNS → `binshahid-api.onrender.com`; `https://api.binshahidnexus.com/v1/health` is live, readiness shows mongo + redis OK.
+- Live check: all public pages 200 (~0.6–1.5 s); catalogue now reads the API (empty — no products yet); admin `/v1/admin/*` returns 401 without a session.
+- Next: create the first super admin from the Render Shell; add catalogue content.
+
 ### 2026-12-07 — Catalogue and RFQ pages stay up when the API is down
 - Live site showed the 503 page on /wholesale-products once a market was chosen (API not yet on Render). Catalogue, /rfq and /rfq/submit now show a "catalogue is being updated" notice with a Contact link; other pages already fell back.
 - Verified locally by stopping the API container: 200 with notice; real products return once the API is back.
