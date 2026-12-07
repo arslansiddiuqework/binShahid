@@ -1,3 +1,4 @@
+import { data } from "react-router";
 import type { Country, Marketplace } from "@binshahid/shared/enums";
 import type { FaqCategory, PublicCategory, PublicFaq, PublicProduct, PublicStory } from "@binshahid/shared/schemas";
 
@@ -7,16 +8,26 @@ import type { FaqCategory, PublicCategory, PublicFaq, PublicProduct, PublicStory
  */
 export const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || process.env.API_URL || "http://localhost:4000").replace(/\/$/, "");
 
-export class ApiUnavailableError extends Error {}
+/**
+ * The API is unreachable or failing. Thrown as a 503 route response so a page that needs the API
+ * shows "temporarily unavailable" (root ErrorBoundary) instead of a crash; helpers that can fall
+ * back (FAQs, CMS content, settings) catch it and carry on.
+ */
+function apiUnavailable(reason: string): never {
+  console.error(`[api] unavailable: ${reason}`);
+  throw data({ reason: "api_unavailable" }, { status: 503 });
+}
 
 export async function apiGet<T>(path: string, init: { timeoutMs?: number } = {}): Promise<{ status: number; body: T }> {
   let res: Response;
   try {
     res = await fetch(`${API_INTERNAL_URL}/v1/public${path}`, { signal: AbortSignal.timeout(init.timeoutMs ?? 5000), headers: { accept: "application/json" } });
   } catch (err) {
-    throw new ApiUnavailableError(`API unreachable: ${(err as Error).message}`);
+    apiUnavailable((err as Error).message);
   }
-  if (res.status >= 500) throw new ApiUnavailableError(`API error ${res.status}`);
+  if (res.status >= 500) apiUnavailable(`status ${res.status}`);
+  // A non-JSON answer (e.g. a proxy's HTML error page) also means the API isn't really there.
+  if (!(res.headers.get("content-type") ?? "").includes("application/json")) apiUnavailable(`non-JSON response (status ${res.status})`);
   return { status: res.status, body: (await res.json()) as T };
 }
 

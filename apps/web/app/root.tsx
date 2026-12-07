@@ -113,17 +113,19 @@ export default function App({ loaderData }: Route.ComponentProps) {
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const { t } = useTranslation();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
+  // 503: the API is briefly unreachable (lib/api.server.ts) — say so plainly, no "something went wrong".
+  const unavailable = isRouteErrorResponse(error) && error.status === 503;
   let stack: string | undefined;
   if (import.meta.env.DEV && error instanceof Error) stack = error.stack;
 
   return (
     <main className="relative flex min-h-screen items-center overflow-hidden bg-ink-900 text-white">
-      <title>{notFound ? t("notFound.metaTitle") : t("error.title")}</title>
+      <title>{notFound ? t("notFound.metaTitle") : unavailable ? t("error.unavailableTitle") : t("error.title")}</title>
       <div className="pattern-stars absolute inset-0" aria-hidden="true" />
       <div className="container-page relative flex flex-col items-start gap-5 py-24">
-        <p className="font-display text-7xl font-extrabold text-saffron-500">{notFound ? "404" : "500"}</p>
-        <h1 className="text-3xl font-extrabold text-white sm:text-4xl">{notFound ? t("notFound.title") : t("error.title")}</h1>
-        <p className="max-w-lg text-ink-200">{notFound ? t("notFound.body") : t("error.body")}</p>
+        <p className="font-display text-7xl font-extrabold text-saffron-500">{notFound ? "404" : unavailable ? "503" : "500"}</p>
+        <h1 className="text-3xl font-extrabold text-white sm:text-4xl">{notFound ? t("notFound.title") : unavailable ? t("error.unavailableTitle") : t("error.title")}</h1>
+        <p className="max-w-lg text-ink-200">{notFound ? t("notFound.body") : unavailable ? t("error.unavailableBody") : t("error.body")}</p>
         <div className="flex flex-wrap gap-3">
           <Button asChild>
             <Link to="/">{t("common.backHome")}</Link>

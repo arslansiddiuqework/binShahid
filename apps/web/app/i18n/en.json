@@ -1243,7 +1243,9 @@
   },
   "error": {
     "title": "Something went wrong",
-    "body": "Please try again. If the problem continues, contact our team."
+    "body": "Please try again. If the problem continues, contact our team.",
+    "unavailableTitle": "This page is temporarily unavailable",
+    "unavailableBody": "We're updating part of the site. Please try again in a few minutes, or contact our team on WhatsApp or through the Contact page."
   },
   "errors": {
     "network": "We couldn't reach our servers. Check your connection and try again.",
