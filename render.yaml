@@ -2,8 +2,8 @@
 # The public website and admin are on Vercel (apps/web/vercel.json, apps/admin/vercel.json).
 # MongoDB is on Atlas (MONGO_URI). Secrets are marked `sync: false`: Render asks for them when the
 # Blueprint is created and never reads them from this file. Render blocks the deploy until every
-# `sync: false` value is filled in, so only required secrets are listed here; ANTHROPIC_API_KEY is
-# optional (the AI chat stays off without it) — add it later in binshahid-api-shared or per service.
+# `sync: false` value is filled in, so only MONGO_URI and TURNSTILE_SECRET_KEY are asked for. Optional, add later in Render:
+# ANTHROPIC_API_KEY (AI chat), NOTIFY_EMAILS (fallback team recipients; admin notification settings win).
 
 envVarGroups:
   - name: binshahid-api-shared
@@ -23,6 +23,10 @@ envVarGroups:
       - key: SESSION_SECRET
         generateValue: true
       - key: CSRF_SECRET
+        generateValue: true
+      # 2FA secret encryption key: Render generates a random base64 256-bit value once, shared by the API
+      # and worker through this group. Back it up (Render → Environment Groups); losing it disables admin 2FA.
+      - key: TOTP_ENCRYPTION_KEY
         generateValue: true
       - key: S3_REGION
         value: auto
@@ -72,9 +76,7 @@ services:
       - key: REDIS_URL
         fromService: { type: keyvalue, name: binshahid-redis, property: connectionString }
       - { key: MONGO_URI, sync: false }
-      - { key: TOTP_ENCRYPTION_KEY, sync: false }
       - { key: TURNSTILE_SECRET_KEY, sync: false }
-      - { key: NOTIFY_EMAILS, sync: false }
 
   - type: worker
     name: binshahid-worker
@@ -90,9 +92,7 @@ services:
       - key: REDIS_URL
         fromService: { type: keyvalue, name: binshahid-redis, property: connectionString }
       - { key: MONGO_URI, sync: false }
-      - { key: TOTP_ENCRYPTION_KEY, sync: false }
       - { key: TURNSTILE_SECRET_KEY, sync: false }
-      - { key: NOTIFY_EMAILS, sync: false }
 
   - type: keyvalue
     name: binshahid-redis
