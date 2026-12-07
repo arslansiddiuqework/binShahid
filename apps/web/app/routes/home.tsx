@@ -21,7 +21,8 @@ import { cn } from "~/lib/cn";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const country = await getCountry(request);
-  const [stories, categories] = await Promise.all([storiesApi.list(), country ? catalogueApi.categories(country) : Promise.resolve([])]);
+  // Home must render even if the API is briefly unreachable: stories and categories fall back to empty.
+  const [stories, categories] = await Promise.all([storiesApi.list().catch(() => []), country ? catalogueApi.categories(country).catch(() => []) : Promise.resolve([])]);
   return { stories: stories.slice(0, 3), categories: categories.filter((c) => (c.count ?? 1) > 0).slice(0, 6) };
 }
 

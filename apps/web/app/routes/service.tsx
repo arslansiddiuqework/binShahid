@@ -35,7 +35,9 @@ export async function loader({ request }: Route.LoaderArgs) {
   if (!service) throw data("Not found", { status: 404 });
   let eligible: Record<Country, EligibleProduct[]> | null = null;
   if (service.formType === "fba_fbn" && service.marketplace) {
-    const [AE, SA] = await Promise.all([catalogueApi.eligible(service.marketplace, "AE"), catalogueApi.eligible(service.marketplace, "SA")]);
+    // If the API is briefly unreachable the page still renders; the product picker is just empty.
+    const safe = (c: Country) => catalogueApi.eligible(service.marketplace!, c).catch(() => [] as EligibleProduct[]);
+    const [AE, SA] = await Promise.all([safe("AE"), safe("SA")]);
     eligible = { AE, SA };
   }
   const [faqs, content] = await Promise.all([faqsFor(service.formType, await getCountry(request)), cmsContent<ServiceContent>("services", service.key)]);
