@@ -27,7 +27,7 @@ export function DataTable<T extends RowData>({ data, columns, caption }: { data:
   const table = useTable({ features: tableFeatureSet, columns, data });
 
   return (
-    <div className="overflow-x-auto rounded-[var(--radius-card)] border border-border bg-card shadow-card">
+    <div className="overflow-x-auto rounded-[var(--radius-card)] border border-border bg-card shadow-card focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full min-w-[40rem] text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-muted/60">

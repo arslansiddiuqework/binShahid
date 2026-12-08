@@ -85,11 +85,11 @@ export function RfqDetailPage() {
         <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" /> {t("submissions.back")}
       </Link>
       <PageHeader title={rfq.reference} intro={`${t(`supplyModel.${rfq.supplyModel}`)} · ${t(`market.${rfq.country}`)} · ${formatDate(rfq.createdAt)}`} actions={<StatusBadge status={rfq.status} />} />
-      <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           <Card>
             <h2 className="mb-3 font-bold">{t("submissions.products")}</h2>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label={t("submissions.products")}>
               <table className="w-full min-w-[32rem] text-sm">
                 <thead className="text-xs uppercase text-muted-foreground">
                   <tr>

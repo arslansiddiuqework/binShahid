@@ -235,7 +235,7 @@ function KeyFigureFields({ form }: { form: ReturnType<typeof useForm<FieldValues
       <legend className="text-sm font-semibold">{t("settings.figures.title")}</legend>
       <p className="text-sm text-muted-foreground">{t("settings.figures.hint")}</p>
       {fields.map((f, i) => (
-        <div key={f.id} className="grid grid-cols-[1fr_2fr_auto] items-end gap-2">
+        <div key={f.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] items-end gap-2">
           <Field id={`kf-v-${i}`} label={t("settings.figures.value")} error={err(errors, `keyFigures.${i}.value`)}>
             <Input id={`kf-v-${i}`} {...form.register(`keyFigures.${i}.value`)} />
           </Field>
@@ -262,7 +262,7 @@ function NavFields({ form }: { form: ReturnType<typeof useForm<FieldValues>> }) 
   return (
     <div className="flex flex-col gap-3">
       {fields.map((f, i) => (
-        <div key={f.id} className="grid grid-cols-[1fr_1fr_auto] items-end gap-2">
+        <div key={f.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2">
           <Field id={`nav-l-${i}`} label={t("settings.nav.label")}>
             <Input id={`nav-l-${i}`} {...form.register(`footerLinks.${i}.label`)} />
           </Field>

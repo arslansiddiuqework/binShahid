@@ -73,7 +73,7 @@ export function ChatsPage() {
       <label className="mb-4 flex w-fit items-center gap-2 text-sm">
         <input type="checkbox" checked={flagged} onChange={(e) => { setFlagged(e.target.checked); setPage(1); }} /> {t("chats.onlyFlagged")}
       </label>
-      <div className={cn("grid gap-6", openId && "xl:grid-cols-[1fr_420px]")}>
+      <div className={cn("grid grid-cols-1 gap-6", openId && "xl:grid-cols-[minmax(0,1fr)_420px]")}>
         <div>
           {list.error ? <Alert tone="error">{t(errorKey(list.error))}</Alert> : list.isLoading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <DataTable data={list.data?.items ?? []} columns={columns} caption={t("chats.title")} />}
           <Pager data={list.data} onPage={setPage} />

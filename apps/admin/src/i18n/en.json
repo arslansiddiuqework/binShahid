@@ -47,7 +47,7 @@
   "dashboard": {
     "title": "Dashboard",
     "welcome": "Welcome, {{name}}",
-    "body": "This is the admin foundation. RFQ, quotation and lead widgets arrive in Phase 2 (T2.11).",
+    "body": "Choose a section to manage requests, content and settings.",
     "cards": {
       "settings": "Site settings, markets, feature flags and notifications.",
       "media": "Upload product images and documents with alt text.",
@@ -60,7 +60,8 @@
       "audit": "Who changed what, and when.",
       "faqs": "Approved answers shown on service pages and used by the AI assistant.",
       "content": "Edit service pages, About and legal pages.",
-      "chats": "Read AI assistant conversations and see which ones were flagged."
+      "chats": "Read AI assistant conversations and see which ones were flagged.",
+      "stories": "Client success stories shown on the website, with consent."
     },
     "twofaWarning": "Two-factor authentication is off for your account. Turn it on in Account security."
   },

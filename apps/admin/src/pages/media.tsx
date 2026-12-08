@@ -87,7 +87,7 @@ export function MediaPage() {
       <PageHeader title={t("media.title")} intro={t("media.intro")} />
       <Card className="mb-6">
         <form
-          className="grid items-end gap-4 md:grid-cols-[1fr_1.5fr_auto]"
+          className="grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto]"
           onSubmit={(e) => {
             e.preventDefault();
             setFormError(null);

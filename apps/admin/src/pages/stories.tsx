@@ -171,7 +171,7 @@ export function StoriesPage() {
               <legend className="px-1 text-sm font-semibold">{t("stories.screenshots")}</legend>
               <p className="text-xs text-muted-foreground">{t("stories.screenshotsHint")}</p>
               {shots.fields.map((f, i) => (
-                <div key={f.id} className="grid gap-2 rounded-lg bg-muted/40 p-3 md:grid-cols-[1.2fr_1fr_1fr_auto]">
+                <div key={f.id} className="grid gap-2 rounded-lg bg-muted/40 p-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
                   <Field id={`st-shot-${i}`} label={t("stories.image")} error={err(e.screenshots?.[i]?.mediaId?.message)}>
                     <select
                       id={`st-shot-${i}`}

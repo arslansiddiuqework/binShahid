@@ -11,6 +11,11 @@
 
 ## Log
 
+### 2026-12-08 — Full test cycle: website + admin panel
+- Results: `pnpm check` green; 81 API integration tests; 123 website E2E (375/768/1280, incl. axe); new admin E2E suite 66/66 (sign-in, all 14 screens, RFQ/enquiry detail, chat transcript, settings tabs, mobile menu, axe, no console errors); live site 56/57 first try (1 cold-start retry) + live admin, form guards (Turnstile, operator keys) and security headers OK.
+- Fixed (admin): pages scrolled sideways on phones (AI chats, RFQ and enquiry detail) — grid columns now shrink (`minmax(0,…)`) so tables scroll inside their box; same hardening on content, settings, stories, media, security and detail rows. Scrollable tables are keyboard-focusable regions (axe `scrollable-region-focusable`). Admin uses a compact heading scale (the website's marketing scale made card titles 26–32 px). Missing dashboard text for Success stories (raw key showed) + test for dynamic nav/dashboard keys. Removed the stale "Phase 2 (T2.11)" dashboard intro.
+- New: `pnpm test:e2e:admin` (`playwright.admin.config.ts`, `tests/e2e-admin/`), needs a local throwaway admin in `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD` (see `.env.example`); signs in once per run because login is rate limited.
+
 ### 2026-12-07 — Backend live on Render
 - Owner created the Render Blueprint (api, worker, Redis, Frankfurt). Added `api` CNAME on Vercel DNS → `binshahid-api.onrender.com`; `https://api.binshahidnexus.com/v1/health` is live, readiness shows mongo + redis OK.
 - Live check: all public pages 200 (~0.6–1.5 s); catalogue now reads the API (empty — no products yet); admin `/v1/admin/*` returns 401 without a session.

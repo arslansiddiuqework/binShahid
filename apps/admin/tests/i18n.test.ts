@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../src/i18n/en.json";
 import { ADMIN_ROLES } from "@binshahid/shared/enums";
+import { NAV } from "../src/lib/nav";
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
@@ -30,6 +31,13 @@ describe("admin i18n (T0.06)", () => {
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  it("has a nav label and a dashboard description for every section (dynamic keys)", () => {
+    for (const item of NAV) {
+      expect(has(`nav.${item.key}`), `nav.${item.key}`).toBe(true);
+      if (item.to !== "/") expect(has(`dashboard.cards.${item.key}`), `dashboard.cards.${item.key}`).toBe(true);
+    }
   });
 
   it("has a label for every admin role", () => {

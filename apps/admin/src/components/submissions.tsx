@@ -47,7 +47,7 @@ export const formatDate = (iso: string) => new Date(iso).toLocaleString("en-GB",
 
 export function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[9rem_1fr] gap-3 border-b border-border py-2 text-sm last:border-0">
+    <div className="grid grid-cols-[9rem_minmax(0,1fr)] gap-3 border-b border-border py-2 text-sm last:border-0">
       <dt className="text-muted-foreground">{label}</dt>
       <dd className="break-words text-foreground">{children}</dd>
     </div>

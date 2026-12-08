@@ -109,7 +109,7 @@ export function ContentPage() {
   return (
     <>
       <PageHeader title={t("content.title")} intro={t("content.intro")} />
-      <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
         <nav aria-label={t("content.title")} className="flex flex-col gap-4">
           <div>
             <h2 className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("content.services")}</h2>
@@ -242,7 +242,7 @@ function ItemList({ id, legend, items, max, errors, path, onChange }: { id: stri
         </p>
       )}
       {items.map((it, i) => (
-        <div key={i} className="grid gap-2 rounded-lg bg-muted/40 p-3 md:grid-cols-[1fr_2fr_auto]">
+        <div key={i} className="grid gap-2 rounded-lg bg-muted/40 p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]">
           <Field id={`${id}-${i}-t`} label={t("content.fields.itemTitle", { n: i + 1 })} error={errors[`${path}.${i}.title`]}>
             <Input id={`${id}-${i}-t`} value={it.title} onChange={(e) => update(i, { title: e.target.value })} />
           </Field>

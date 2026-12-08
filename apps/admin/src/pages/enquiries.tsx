@@ -95,7 +95,7 @@ export function EnquiryDetailPage() {
         <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" /> {t("submissions.back")}
       </Link>
       <PageHeader title={e.reference} intro={`${t(`formType.${e.type}`)} · ${t(`market.${e.country}`)} · ${formatDate(e.createdAt)}`} actions={<StatusBadge status={e.status} />} />
-      <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           <DetailsCard details={e.details} />
           <AttachmentsCard path={`/enquiries/${e.id}`} attachments={e.attachments} />

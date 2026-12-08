@@ -68,7 +68,7 @@ export function SecurityPage() {
         )}
 
         {!me.totpEnabled && setup && (
-          <div className="mt-5 grid gap-5 sm:grid-cols-[200px_1fr]">
+          <div className="mt-5 grid gap-5 sm:grid-cols-[200px_minmax(0,1fr)]">
             {qr ? <img src={qr} alt={t("security.qrAlt")} className="size-[200px] rounded-xl border border-border" /> : <div className="size-[200px] animate-pulse rounded-xl bg-muted" />}
             <form
               className="flex flex-col gap-3"

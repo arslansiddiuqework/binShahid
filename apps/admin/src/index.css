@@ -2,3 +2,27 @@
 @import "@fontsource-variable/inter";
 /* Shared design tokens (brand palette + shadcn semantic tokens): packages/shared/src/styles/theme.css */
 @import "@binshahid/shared/theme.css";
+
+/* The shared theme's heading scale is sized for the marketing website. The admin panel is a
+   dense working tool, so it uses a compact scale; utilities on a heading still win. */
+@layer base {
+  h1 {
+    font-size: 1.5rem;
+    @media (width >= 64rem) {
+      font-size: 1.875rem;
+    }
+  }
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    @media (width >= 64rem) {
+      font-size: 1.25rem;
+    }
+  }
+  h3 {
+    font-size: 1rem;
+    @media (width >= 64rem) {
+      font-size: 1.0625rem;
+    }
+  }
+}
