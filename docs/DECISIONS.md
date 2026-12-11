@@ -147,4 +147,4 @@
   - Register, resend and forgot-password always answer the same, so they don't reveal who has an account.
   - Emailed tokens travel in the URL fragment (`#token=`), are stored as SHA-256 hashes, work once, and expire after 24 hours (verify) or 1 hour (reset). Confirming needs a click, so mail scanners can't use the link up.
   - Prices load in the browser after sign-in (`/v1/portal/catalogue/products`); server-rendered pages never contain them (CAT-02).
-- **Consequence:** live sign-up needs a real email provider; Render still runs `EMAIL_PROVIDER=mock`, which sends nothing.
+- **Consequence:** live sign-up needs a real email provider. `binshahidnexus.com` was verified in Resend (Ireland) on 11 Dec 2026 and `render.yaml` uses `EMAIL_PROVIDER=resend`.

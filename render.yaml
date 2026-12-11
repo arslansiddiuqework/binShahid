@@ -3,6 +3,7 @@
 # MongoDB is on Atlas (MONGO_URI). Secrets are marked `sync: false`: Render asks for them when the
 # Blueprint is created and never reads them from this file. Render blocks the deploy until every
 # `sync: false` value is filled in, so only MONGO_URI and TURNSTILE_SECRET_KEY are asked for. Optional, add later in Render:
+# GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET ("Continue with Google", ADR-017; hidden until both are set),
 # ANTHROPIC_API_KEY (AI chat), NOTIFY_EMAILS (fallback team recipients; admin notification settings win).
 
 envVarGroups:
@@ -37,9 +38,9 @@ envVarGroups:
       # mock until Cloudflare R2 is set up (then: s3 + S3_ENDPOINT/S3_ACCESS_KEY_ID/S3_SECRET_ACCESS_KEY).
       - key: STORAGE_PROVIDER
         value: mock
-      # mock until Resend is set up (then: resend + RESEND_API_KEY). Mock logs emails instead of sending.
+      # Needs RESEND_API_KEY, added by hand to this group in Render (the API won't start without it).
       - key: EMAIL_PROVIDER
-        value: mock
+        value: resend
       - key: EMAIL_FROM
         value: "BinShahid Nexus <no-reply@binshahidnexus.com>"
       - key: AI_PROVIDER
@@ -77,9 +78,6 @@ services:
         fromService: { type: keyvalue, name: binshahid-redis, property: connectionString }
       - { key: MONGO_URI, sync: false }
       - { key: TURNSTILE_SECRET_KEY, sync: false }
-      # "Continue with Google" for customers (ADR-017); the button stays hidden until both are set.
-      - { key: GOOGLE_CLIENT_ID, sync: false }
-      - { key: GOOGLE_CLIENT_SECRET, sync: false }
 
   - type: worker
     name: binshahid-worker
