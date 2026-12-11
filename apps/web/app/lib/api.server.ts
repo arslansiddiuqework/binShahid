@@ -1,5 +1,5 @@
 import { data } from "react-router";
-import type { Country, Marketplace } from "@binshahid/shared/enums";
+import type { Country } from "@binshahid/shared/enums";
 import type { FaqCategory, PublicCategory, PublicFaq, PublicProduct, PublicStory } from "@binshahid/shared/schemas";
 
 /**
@@ -66,10 +66,6 @@ export const catalogueApi = {
       `/catalogue/products/${encodeURIComponent(slug)}?country=${country}`,
     );
     return status === 404 ? { exists: false as const, product: null, name: undefined } : body;
-  },
-  async eligible(marketplace: Marketplace, country: Country) {
-    const { body } = await apiGet<{ items: { id: string; name: string; sku: string; moq: number }[] }>(`/catalogue/eligible?country=${country}&marketplace=${marketplace}`);
-    return body.items ?? [];
   },
   async slugs() {
     const { body } = await apiGet<{ items: string[] }>("/catalogue/slugs");

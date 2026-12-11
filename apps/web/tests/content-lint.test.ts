@@ -43,17 +43,13 @@ describe("content rules (T0.08, docs/07-CONTENT-RULES.md)", () => {
 
   it("keeps the main navigation labels exactly as PAGE-06", () => {
     const n = en.nav;
-    expect([n.home, n.about, n.wholesale, n.amazonFba, n.noonFbn, n.china, n.threePl, n.va, n.amazonPl, n.noonPl, n.contact]).toEqual([
+    expect([n.home, n.about, n.wholesale, n.china, n.threePl, n.va, n.contact]).toEqual([
       "Home",
       "About Us",
       "Wholesale Products",
-      "Amazon FBA",
-      "Noon FBN",
       "China Sourcing & Logistics",
       "3PL",
       "Virtual Assistant",
-      "Amazon Private Label",
-      "Noon Private Label & Brand Support",
       "Contact / Request a Quote",
     ]);
   });

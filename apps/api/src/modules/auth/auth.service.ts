@@ -10,7 +10,7 @@ const TOTP_ISSUER = "BinShahid Nexus";
 
 /** Hash used when the email doesn't exist, so response time doesn't reveal valid emails. */
 let dummyHash: string | undefined;
-async function equaliseTiming(password: string) {
+export async function equaliseTiming(password: string) {
   dummyHash ??= await argon2.hash("not-a-real-password-placeholder");
   await argon2.verify(dummyHash, password).catch(() => false);
 }

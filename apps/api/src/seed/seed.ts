@@ -7,7 +7,8 @@ import { defaultSettings } from "../modules/settings/settings.defaults.ts";
 import { SettingsModel } from "../modules/settings/settings.model.ts";
 import { createSettingsService } from "../modules/settings/settings.service.ts";
 import { CategoryModel, ProductModel } from "../modules/catalogue/catalogue.models.ts";
-import { PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS } from "./catalogue.placeholder.ts";
+import { createCatalogueService } from "../modules/catalogue/catalogue.service.ts";
+import { PLACEHOLDER_PRODUCTS } from "./catalogue.placeholder.ts";
 import { PLACEHOLDER_SITE } from "./placeholders.ts";
 import { FaqModel } from "../modules/faqs/faq.model.ts";
 import { SEED_FAQS } from "./faqs.seed.ts";
@@ -42,11 +43,8 @@ async function main() {
 
   // [PLACEHOLDER] catalogue: inserted only if missing (matched by slug / SKU), never overwritten.
   await Promise.all([CategoryModel.init(), ProductModel.init()]);
-  const categoryIds = new Map<string, unknown>();
-  for (const [order, c] of PLACEHOLDER_CATEGORIES.entries()) {
-    const doc = await CategoryModel.findOneAndUpdate({ slug: c.slug }, { $setOnInsert: { ...c, order, published: true } }, { upsert: true, returnDocument: "after" });
-    categoryIds.set(c.slug, doc._id);
-  }
+  await createCatalogueService(noCache).ensureCategories();
+  const categoryIds = new Map((await CategoryModel.find().lean()).map((c) => [c.slug, c._id] as const));
   let inserted = 0;
   for (const p of PLACEHOLDER_PRODUCTS) {
     const { id: _id, categorySlug, ...rest } = p;

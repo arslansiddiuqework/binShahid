@@ -1,8 +1,8 @@
-import { Box, Coffee, Home, PenLine, Plug, Sparkles } from "lucide-react";
+import { Box, Coffee, CookingPot, Home, PenLine, Plug, Sofa, Sparkles, ToyBrick } from "lucide-react";
 import type { CategoryIcon } from "~/lib/catalogue";
 import { cn } from "~/lib/cn";
 
-export const CATEGORY_ICONS = { home: Home, sparkles: Sparkles, plug: Plug, box: Box, coffee: Coffee, pen: PenLine } as const;
+export const CATEGORY_ICONS = { home: Home, sparkles: Sparkles, plug: Plug, box: Box, coffee: Coffee, pen: PenLine, sofa: Sofa, toy: ToyBrick, kitchen: CookingPot } as const;
 const TINTS: Record<CategoryIcon, string> = {
   home: "from-saffron-100 to-sand-100",
   sparkles: "from-teal-50 to-sand-100",
@@ -10,6 +10,9 @@ const TINTS: Record<CategoryIcon, string> = {
   box: "from-sand-200 to-sand-50",
   coffee: "from-saffron-200/60 to-sand-100",
   pen: "from-ink-50 to-saffron-50",
+  sofa: "from-sand-200 to-saffron-50",
+  toy: "from-saffron-100 to-teal-50",
+  kitchen: "from-teal-50 to-sand-200",
 };
 
 /** Placeholder product visual until real images are uploaded (alt text still required). */

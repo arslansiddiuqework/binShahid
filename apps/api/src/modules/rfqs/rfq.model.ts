@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import { COUNTRIES, CURRENCIES, RFQ_STATUSES, SUPPLY_MODELS } from "@binshahid/shared/enums";
+import { COUNTRIES, CURRENCIES, PREP_REQUIREMENTS, RFQ_STATUSES, SUPPLY_MODELS } from "@binshahid/shared/enums";
 import { applyJson } from "../../lib/serialize.ts";
 import { attachmentSchema, contactSchema, statusHistorySchema } from "../common/submission.ts";
 
@@ -23,6 +23,7 @@ const rfqSchema = new Schema(
     currency: { type: String, enum: CURRENCIES, required: true },
     supplyModel: { type: String, enum: SUPPLY_MODELS, required: true },
     lines: { type: [lineSchema], validate: (v: unknown[]) => v.length > 0 },
+    prepRequirements: { type: [{ type: String, enum: PREP_REQUIREMENTS }], default: [] },
     contact: { type: contactSchema, required: true },
     customer: { type: Schema.Types.ObjectId, ref: "Customer" },
     notes: { type: String, maxlength: 2000 },

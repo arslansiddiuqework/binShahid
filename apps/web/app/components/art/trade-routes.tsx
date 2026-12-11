@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Boxes, PackageCheck, Plane, Ship, Store } from "lucide-react";
+import { Bot, Boxes, Plane, Ship } from "lucide-react";
 
 /** Hero illustration: stylised trade routes from China to the UAE and KSA. */
 export function TradeRoutesArt() {
@@ -64,12 +64,12 @@ export function TradeRoutesArt() {
       <div className="absolute inset-x-4 bottom-4 grid grid-cols-3 gap-2 sm:inset-x-6 sm:bottom-6">
         {[
           { icon: Boxes, key: "wholesale" },
-          { icon: PackageCheck, key: "amazon_fba" },
-          { icon: Store, key: "noon_fbn" },
+          { icon: Ship, key: "china" },
+          { icon: Bot, key: "va" },
         ].map(({ icon: Icon, key }) => (
           <div key={key} className="flex flex-col items-start gap-1.5 rounded-2xl border border-white/10 bg-white/10 p-2.5 backdrop-blur-md sm:flex-row sm:items-center">
             <Icon className="size-4 text-saffron-400" aria-hidden="true" />
-            <span className="text-[11px] font-semibold leading-tight text-white sm:text-xs">{t(`rfq.supplyModels.${key}`)}</span>
+            <span className="text-[11px] font-semibold leading-tight text-white sm:text-xs">{t(`home.heroArt.${key}`)}</span>
           </div>
         ))}
       </div>

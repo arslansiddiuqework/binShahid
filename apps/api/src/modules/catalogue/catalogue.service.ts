@@ -1,4 +1,5 @@
 import { COUNTRY_CURRENCY, type Country, type Marketplace } from "@binshahid/shared/enums";
+import { CATALOGUE_CATEGORIES } from "@binshahid/shared/schemas";
 import type { CatalogueQuery, CategoryIcon, PublicCategory, PublicProduct } from "@binshahid/shared/schemas";
 import { trusted } from "mongoose";
 import { cacheKey, type Cache } from "../../lib/cache.ts";
@@ -72,17 +73,25 @@ export function createCatalogueService(cache: Cache) {
   }
 
   return {
-    async list({ country, category, q }: CatalogueQuery): Promise<PublicProduct[]> {
-      const needle = q ? new RegExp(escapeRegex(q), "i") : null;
-      return (await loadAll(country)).filter((p) => (!category || p.category.slug === category) && (!needle || needle.test(p.name) || needle.test(p.sku)));
+    /** Adds the standard categories if missing; never overwrites an existing one. */
+    async ensureCategories(): Promise<void> {
+      await CategoryModel.init();
+      for (const [order, c] of CATALOGUE_CATEGORIES.entries()) {
+        await CategoryModel.updateOne({ slug: c.slug }, { $setOnInsert: { ...c, order, published: true } }, { upsert: true });
+      }
     },
 
+    async list({ country, category, q }: CatalogueQuery, viewer: PriceViewer = "visitor"): Promise<PublicProduct[]> {
+      const needle = q ? new RegExp(escapeRegex(q), "i") : null;
+      return (await loadAll(country, viewer)).filter((p) => (!category || p.category.slug === category) && (!needle || needle.test(p.name) || needle.test(p.sku)));
+    },
+
+    /** Every published category, including ones with no products in this market yet (count 0). */
     async categories(country: Country): Promise<PublicCategory[]> {
       const products = await loadAll(country);
       const cats = (await CategoryModel.find({ published: true }).sort({ order: 1, name: 1 }).lean()) as unknown as LeanCategory[];
       return cats
-        .map((c) => ({ slug: c.slug, name: c.name, icon: c.icon, count: products.filter((p) => p.category.slug === c.slug).length }))
-        .filter((c) => c.count > 0);
+        .map((c) => ({ slug: c.slug, name: c.name, icon: c.icon, count: products.filter((p) => p.category.slug === c.slug).length }));
     },
 
     async get(slug: string, country: Country, viewer: PriceViewer = "visitor"): Promise<{ product: PublicProduct | null; exists: boolean; name?: string }> {

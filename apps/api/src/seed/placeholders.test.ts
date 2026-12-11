@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS } from "./catalogue.placeholder.ts";
+import { PLACEHOLDER_PRODUCTS } from "./catalogue.placeholder.ts";
 import { PLACEHOLDER_SITE } from "./placeholders.ts";
 import { SEED_FAQS } from "./faqs.seed.ts";
 
-const allText = JSON.stringify({ PLACEHOLDER_CATEGORIES, PLACEHOLDER_PRODUCTS, PLACEHOLDER_SITE, SEED_FAQS });
+const allText = JSON.stringify({ PLACEHOLDER_PRODUCTS, PLACEHOLDER_SITE, SEED_FAQS });
 
 describe("seed data content rules (C-01, C-08, C-13)", () => {
   it("marks every product and category as [PLACEHOLDER]", () => {
     for (const p of PLACEHOLDER_PRODUCTS) expect(p.name.startsWith("[PLACEHOLDER]"), p.sku).toBe(true);
-    for (const c of PLACEHOLDER_CATEGORIES) expect(c.name.startsWith("[PLACEHOLDER]"), c.slug).toBe(true);
   });
 
   it('never uses "GCC", guarantees or Shopify', () => {

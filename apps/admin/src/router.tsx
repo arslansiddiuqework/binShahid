@@ -12,6 +12,7 @@ import { StoriesPage } from "./pages/stories";
 import { ContentPage } from "./pages/content";
 import { ChatsPage } from "./pages/chats";
 import { LeadsPage } from "./pages/leads";
+import { CustomersPage } from "./pages/customers";
 import { ProductsPage } from "./pages/products";
 import { RfqDetailPage, RfqsPage } from "./pages/rfqs";
 import { LoginPage } from "./pages/login";
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     children: [
       { index: true, element: <DashboardPage /> },
+      { path: "customers", element: <RoleGate roles={["sales", "accounts"]}><CustomersPage /></RoleGate> },
       { path: "rfqs", element: <RoleGate roles={["sales", "operations"]}><RfqsPage /></RoleGate> },
       { path: "rfqs/:id", element: <RoleGate roles={["sales", "operations"]}><RfqDetailPage /></RoleGate> },
       { path: "enquiries", element: <RoleGate roles={["sales", "operations"]}><EnquiriesPage /></RoleGate> },

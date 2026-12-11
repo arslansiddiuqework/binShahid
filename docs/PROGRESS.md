@@ -11,6 +11,23 @@
 
 ## Log
 
+### 2026-12-11 — T2.14 Customer accounts (owner request, ADR-017)
+- Sign-up, email confirmation, login, Google sign-in, password reset, My account (details and requests), prices after login, RFQs linked to the customer, admin Customers screen.
+- Google sign-in confirmed locally with real credentials (owner). Not verified: the admin Customers screen in a browser (needs an admin sign-in).
+- Before going live: Resend (`EMAIL_PROVIDER=resend`) and Google credentials on Render. `.env.example` still needs `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+### 2026-12-11 — Quick quote: quantity field removed (owner request)
+- The home page quick quote now asks only for service and need.
+
+### 2026-12-11 — Five product categories with photos (owner request)
+- Home & Decoration, Toys & Kids, Beauty & Personal Care, Electronics & Tech, Kitchen & Appliances: defined in `packages/shared`, added by the API at startup if missing, shown with photos on the home page and catalogue even with no products yet. Photo sources: `docs/CREDITS.md`.
+- Placeholder seed products moved into the new categories.
+
+### 2026-12-11 — Amazon FBA and Noon FBN merged into Wholesale Products (owner request, ADR-016)
+- Removed the two pages, menu items and home cards; old URLs redirect to the wholesale catalogue filter.
+- Catalogue: eligibility filter and FAQs. RFQ: preparation options for FBA/FBN, plus eligibility checks in the browser and on the server; preparation shows in the admin RFQ and the team email.
+- Private label removed from the whole site (owner request): pages, menu, footer, form options, FAQs and AI assistant; old URLs redirect to Contact.
+
 ### 2026-12-08 — Full test cycle: website + admin panel
 - Results: `pnpm check` green; 81 API integration tests; 123 website E2E (375/768/1280, incl. axe); new admin E2E suite 66/66 (sign-in, all 14 screens, RFQ/enquiry detail, chat transcript, settings tabs, mobile menu, axe, no console errors); live site 56/57 first try (1 cold-start retry) + live admin, form guards (Turnstile, operator keys) and security headers OK.
 - Fixed (admin): pages scrolled sideways on phones (AI chats, RFQ and enquiry detail) — grid columns now shrink (`minmax(0,…)`) so tables scroll inside their box; same hardening on content, settings, stories, media, security and detail rows. Scrollable tables are keyboard-focusable regions (axe `scrollable-region-focusable`). Admin uses a compact heading scale (the website's marketing scale made card titles 26–32 px). Missing dashboard text for Success stories (raw key showed) + test for dynamic nav/dashboard keys. Removed the stale "Phase 2 (T2.11)" dashboard intro.

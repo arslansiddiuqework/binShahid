@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Bot, Coins, LockKeyhole, MessageCircle, MessageSquareQuote } from "lucide-react";
 import { COUNTRIES, COUNTRY_CURRENCY, type Country, type StockStatus } from "@binshahid/shared/enums";
@@ -78,6 +78,7 @@ export function ProductCard({ product }: { product: PublicProduct }) {
 export function PriceGate({ productName, moq }: { productName: string; moq?: number }) {
   const { t } = useTranslation();
   const { config } = useRootData();
+  const { pathname } = useLocation();
   const wa = whatsappHref(config.whatsappNumber, t("priceGate.whatsappMessage", { product: productName }));
   return (
     <div className="flex flex-col gap-3">
@@ -86,6 +87,15 @@ export function PriceGate({ productName, moq }: { productName: string; moq?: num
       </h2>
       {moq !== undefined && <p className="text-body">{t("product.moqLine", { moq: moq.toLocaleString("en-US") })}</p>}
       <p className="text-sm text-muted-foreground">{t("priceGate.body")}</p>
+      <p className="text-sm">
+        <Link to={`${PATHS.login}?next=${encodeURIComponent(pathname)}`} className="font-semibold text-teal-700 underline underline-offset-2 hover:no-underline">
+          {t("priceGate.login")}
+        </Link>{" "}
+        {t("account.or")}{" "}
+        <Link to={PATHS.signup} className="font-semibold text-teal-700 underline underline-offset-2 hover:no-underline">
+          {t("account.signup.cta")}
+        </Link>
+      </p>
       <div className="mt-1 flex flex-wrap gap-2">
         <Button asChild>
           <a href="#qty">

@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { RFQ_STATUSES, type Currency, type RfqStatus, type SupplyModel } from "@binshahid/shared/enums";
+import { RFQ_STATUSES, type Currency, type PrepRequirement, type RfqStatus, type SupplyModel } from "@binshahid/shared/enums";
 import { formatMoney } from "@binshahid/shared/money";
 import { AttachmentsCard, ContactCard, formatDate, Pager, StatusBadge, StatusPanel, type Attachment, type Contact, type Paged, type StatusEntry } from "~/components/submissions";
 import { Alert, Card, PageHeader } from "~/components/ui/card";
@@ -20,6 +20,7 @@ interface Rfq {
   lines: { sku: string; name: string; qty: number; moqAtRequest: number; indicativeUnitPriceMinor?: number | null }[];
   contact: Contact;
   notes?: string;
+  prepRequirements?: PrepRequirement[];
   attachments: Attachment[];
   status: RfqStatus;
   statusHistory: StatusEntry[];
@@ -113,6 +114,12 @@ export function RfqDetailPage() {
             </div>
             <p className="mt-3 text-xs text-muted-foreground">{t("submissions.indicative")}</p>
           </Card>
+          {rfq.prepRequirements && rfq.prepRequirements.length > 0 && (
+            <Card>
+              <h2 className="mb-2 font-bold">{t("submissions.preparation")}</h2>
+              <p className="text-sm">{rfq.prepRequirements.map((p) => t(`prep.${p}`)).join(", ")}</p>
+            </Card>
+          )}
           {rfq.notes && (
             <Card>
               <h2 className="mb-2 font-bold">{t("submissions.notes")}</h2>

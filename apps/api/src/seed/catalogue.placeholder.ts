@@ -1,23 +1,17 @@
 import type { Country, StockStatus } from "@binshahid/shared/enums";
-import type { CategoryIcon } from "@binshahid/shared/schemas";
+import type { CATALOGUE_CATEGORIES } from "@binshahid/shared/schemas";
 
 /**
  * [PLACEHOLDER] catalogue for local/staging (OUT-04, C-13). Names, SKUs, MOQs and prices are
  * dummy values supplied only to exercise the catalogue and RFQ flow — never real rates.
  * Real products are added by the client in the admin (T2.02) and replace these before launch (T5.01).
  */
-export interface SeedCategory {
-  slug: string;
-  name: string;
-  icon: CategoryIcon;
-}
-
 export interface SeedProduct {
   id: string;
   slug: string;
   sku: string;
   name: string;
-  categorySlug: string;
+  categorySlug: (typeof CATALOGUE_CATEGORIES)[number]["slug"];
   description: string;
   specifications: { key: string; value: string }[];
   fbaEligible: boolean;
@@ -32,15 +26,6 @@ export interface SeedProduct {
   }[];
 }
 
-export const PLACEHOLDER_CATEGORIES: SeedCategory[] = [
-  { slug: "household-kitchen", name: "[PLACEHOLDER] Household & kitchen", icon: "home" },
-  { slug: "personal-care", name: "[PLACEHOLDER] Personal care", icon: "sparkles" },
-  { slug: "electronics-accessories", name: "[PLACEHOLDER] Electronics accessories", icon: "plug" },
-  { slug: "packaging-supplies", name: "[PLACEHOLDER] Packaging & supplies", icon: "box" },
-  { slug: "food-beverage", name: "[PLACEHOLDER] Food & beverage", icon: "coffee" },
-  { slug: "office-stationery", name: "[PLACEHOLDER] Office & stationery", icon: "pen" },
-];
-
 const desc = "[PLACEHOLDER] Product description supplied by BinShahid Nexus.";
 const specs = (material: string, pack: string) => [
   { key: "Material", value: `[PLACEHOLDER] ${material}` },
@@ -54,7 +39,7 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
     slug: "steel-water-bottle-750",
     sku: "PH-HK-001",
     name: "[PLACEHOLDER] Stainless steel water bottle 750 ml",
-    categorySlug: "household-kitchen",
+    categorySlug: "kitchen-appliances",
     description: desc,
     specifications: specs("Stainless steel", "24 units"),
     fbaEligible: true,
@@ -69,7 +54,7 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
     slug: "glass-storage-jar-set",
     sku: "PH-HK-002",
     name: "[PLACEHOLDER] Glass storage jar set of 3",
-    categorySlug: "household-kitchen",
+    categorySlug: "kitchen-appliances",
     description: desc,
     specifications: specs("Glass, bamboo lid", "12 sets"),
     fbaEligible: true,
@@ -83,7 +68,7 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
     slug: "non-stick-pan-28",
     sku: "PH-HK-003",
     name: "[PLACEHOLDER] Non-stick frying pan 28 cm",
-    categorySlug: "household-kitchen",
+    categorySlug: "kitchen-appliances",
     description: desc,
     specifications: specs("Aluminium", "10 units"),
     fbaEligible: false,
@@ -98,7 +83,7 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
     slug: "hand-cream-75",
     sku: "PH-PC-001",
     name: "[PLACEHOLDER] Hand cream 75 ml",
-    categorySlug: "personal-care",
+    categorySlug: "beauty-personal-care",
     description: desc,
     specifications: specs("Cosmetic formulation", "48 units"),
     fbaEligible: true,
@@ -112,7 +97,7 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
     slug: "bamboo-toothbrush-pack",
     sku: "PH-PC-002",
     name: "[PLACEHOLDER] Bamboo toothbrush pack of 4",
-    categorySlug: "personal-care",
+    categorySlug: "beauty-personal-care",
     description: desc,
     specifications: specs("Bamboo", "72 packs"),
     fbaEligible: true,
@@ -127,7 +112,7 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
     slug: "usb-c-cable-1m",
     sku: "PH-EA-001",
     name: "[PLACEHOLDER] USB-C charging cable 1 m",
-    categorySlug: "electronics-accessories",
+    categorySlug: "electronics-tech",
     description: desc,
     specifications: specs("Braided nylon", "100 units"),
     fbaEligible: true,
@@ -142,7 +127,7 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
     slug: "phone-stand-aluminium",
     sku: "PH-EA-002",
     name: "[PLACEHOLDER] Aluminium phone stand",
-    categorySlug: "electronics-accessories",
+    categorySlug: "electronics-tech",
     description: desc,
     specifications: specs("Aluminium alloy", "50 units"),
     fbaEligible: true,
@@ -153,12 +138,12 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
   },
   {
     id: "p-008",
-    slug: "kraft-shipping-box",
-    sku: "PH-PS-001",
-    name: "[PLACEHOLDER] Kraft shipping box, medium",
-    categorySlug: "packaging-supplies",
+    slug: "cushion-cover-set",
+    sku: "PH-HD-001",
+    name: "[PLACEHOLDER] Cushion cover set of 2",
+    categorySlug: "home-decoration",
     description: desc,
-    specifications: specs("Corrugated kraft", "250 units"),
+    specifications: specs("Cotton", "40 sets"),
     fbaEligible: false,
     fbnEligible: false,
     countryOffers: [
@@ -168,12 +153,12 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
   },
   {
     id: "p-009",
-    slug: "poly-mailer-bags",
-    sku: "PH-PS-002",
-    name: "[PLACEHOLDER] Poly mailer bags, pack of 100",
-    categorySlug: "packaging-supplies",
+    slug: "ceramic-vase",
+    sku: "PH-HD-002",
+    name: "[PLACEHOLDER] Ceramic table vase",
+    categorySlug: "home-decoration",
     description: desc,
-    specifications: specs("Recycled polyethylene", "20 packs"),
+    specifications: specs("Ceramic", "12 units"),
     fbaEligible: false,
     fbnEligible: false,
     countryOffers: [
@@ -182,12 +167,12 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
   },
   {
     id: "p-010",
-    slug: "arabic-coffee-blend",
-    sku: "PH-FB-001",
-    name: "[PLACEHOLDER] Arabic coffee blend 500 g",
-    categorySlug: "food-beverage",
+    slug: "wooden-blocks-set",
+    sku: "PH-TK-001",
+    name: "[PLACEHOLDER] Wooden building blocks set",
+    categorySlug: "toys-kids",
     description: desc,
-    specifications: specs("Ground coffee", "24 packs"),
+    specifications: specs("Wood", "24 sets"),
     fbaEligible: false,
     fbnEligible: true,
     countryOffers: [
@@ -197,12 +182,12 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
   },
   {
     id: "p-011",
-    slug: "a5-notebook-pack",
-    sku: "PH-OS-001",
-    name: "[PLACEHOLDER] A5 notebook pack of 5",
-    categorySlug: "office-stationery",
+    slug: "kids-puzzle-100",
+    sku: "PH-TK-002",
+    name: "[PLACEHOLDER] Kids puzzle 100 pieces",
+    categorySlug: "toys-kids",
     description: desc,
-    specifications: specs("Recycled paper", "40 packs"),
+    specifications: specs("Recycled card", "40 units"),
     fbaEligible: true,
     fbnEligible: true,
     countryOffers: [
@@ -212,12 +197,12 @@ export const PLACEHOLDER_PRODUCTS: SeedProduct[] = [
   },
   {
     id: "p-012",
-    slug: "gel-pen-box",
-    sku: "PH-OS-002",
-    name: "[PLACEHOLDER] Gel pen box of 12",
-    categorySlug: "office-stationery",
+    slug: "plush-bear",
+    sku: "PH-TK-003",
+    name: "[PLACEHOLDER] Plush bear 30 cm",
+    categorySlug: "toys-kids",
     description: desc,
-    specifications: specs("Plastic, gel ink", "60 boxes"),
+    specifications: specs("Polyester plush", "30 units"),
     fbaEligible: true,
     fbnEligible: true,
     countryOffers: [

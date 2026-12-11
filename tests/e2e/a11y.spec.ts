@@ -10,17 +10,17 @@ const PAGES = [
   "/about-us",
   "/wholesale-products",
   "/wholesale-products/steel-water-bottle-750",
-  "/amazon-fba",
-  "/noon-fbn",
+  "/wholesale-products?supply=amazon_fba",
   "/china-sourcing-logistics",
   "/3pl",
   "/virtual-assistant",
-  "/amazon-private-label",
-  "/noon-private-label-brand-support",
   "/contact",
   "/success-stories",
   "/rfq",
   "/legal/privacy",
+  "/login",
+  "/signup",
+  "/forgot-password",
 ];
 
 // Measure the settled page: entrance animations are skipped with reduced motion (the site honours it).

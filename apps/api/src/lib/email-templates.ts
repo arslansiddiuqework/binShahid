@@ -31,11 +31,12 @@ export function customerConfirmation(kind: "rfq" | "enquiry", to: string, name: 
   return { to, subject: title, text, html };
 }
 
-export function teamRfqNotification(to: string[], rfq: { reference: string; country: string; supplyModel: string; company: string; email: string; lines: { sku: string; name: string; qty: number; indicativeUnitPriceMinor?: number | null }[]; currency: Currency }): EmailMessage {
+export function teamRfqNotification(to: string[], rfq: { reference: string; country: string; supplyModel: string; company: string; email: string; lines: { sku: string; name: string; qty: number; indicativeUnitPriceMinor?: number | null }[]; prepRequirements?: string[]; currency: Currency }): EmailMessage {
   const rows: [string, string][] = [
     ["Reference", rfq.reference],
     ["Market", rfq.country === "AE" ? "UAE" : "KSA"],
     ["Supply model", rfq.supplyModel],
+    ...(rfq.prepRequirements?.length ? [["Preparation", rfq.prepRequirements.join(", ")] as [string, string]] : []),
     ["Company", rfq.company],
     ["Email", rfq.email],
     ...rfq.lines.map((l): [string, string] => [`${l.sku} × ${l.qty}`, `${l.name}${l.indicativeUnitPriceMinor != null ? ` · ${formatMoney(l.indicativeUnitPriceMinor, rfq.currency)}/unit (indicative)` : ""}`]),
@@ -61,3 +62,23 @@ export function teamLeadNotification(to: string[], l: { name: string; company?: 
   );
   return { to, subject: `New chat lead (${l.service})`, text, html };
 }
+
+/** Account emails (CUST-03): one button and the same link as text. */
+function actionEmail(to: string, title: string, intro: string, button: string, url: string, footer: string): EmailMessage {
+  const text = [title, "", intro, "", `${button}: ${url}`, "", footer, "", "BinShahid Nexus — UAE and KSA"].join("\n");
+  const html = `<div style="font-family:Arial,sans-serif;color:#0b2545;max-width:600px">
+<h2 style="margin:0 0 12px">${esc(title)}</h2><p>${esc(intro)}</p>
+<p style="margin:24px 0"><a href="${esc(url)}" style="background:#d9a441;color:#0b2545;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold">${esc(button)}</a></p>
+<p style="color:#5b6576;font-size:13px">If the button doesn't work, copy this link into your browser:<br>${esc(url)}</p>
+<p style="color:#5b6576;font-size:13px">${esc(footer)}</p><p style="color:#5b6576;font-size:12px">BinShahid Nexus — UAE and KSA</p></div>`;
+  return { to, subject: title, text, html };
+}
+
+export const customerVerifyEmail = (to: string, name: string, url: string) =>
+  actionEmail(to, "Confirm your email address", `Hello ${name}, thank you for registering with BinShahid Nexus. Confirm your email address to start using your account.`, "Confirm my email", url, "This link works for 24 hours. If you didn't create an account, ignore this email.");
+
+export const customerPasswordReset = (to: string, name: string, url: string) =>
+  actionEmail(to, "Reset your password", `Hello ${name}, we received a request to reset your BinShahid Nexus password.`, "Choose a new password", url, "This link works for 1 hour. If you didn't ask for it, ignore this email; your password stays the same.");
+
+export const customerExistingAccount = (to: string, name: string, loginUrl: string, resetUrl: string) =>
+  actionEmail(to, "You already have an account", `Hello ${name}, someone tried to register with this email address, but you already have a BinShahid Nexus account.`, "Log in", loginUrl, `Forgot your password? Reset it at ${resetUrl}. If this wasn't you, ignore this email.`);

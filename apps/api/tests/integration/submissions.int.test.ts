@@ -151,6 +151,19 @@ describe("RFQ submission (CAT-03..07)", () => {
     await request(app).post("/v1/public/rfqs").send(rfq([{ productId: ids.bottle!, sku: "PH-1", qty: 48 }], { supplyModel: "dropshipping" })).expect(400);
     await request(app).post("/v1/public/rfqs").send(rfq([{ productId: ids.bottle!, sku: "PH-1", qty: 48 }], { supplyModel: "amazon_fba" })).expect(201);
   });
+
+  it("takes only eligible products for Amazon FBA, keeps the preparation options, and ignores them for wholesale (MKT-01, MKT-02)", async () => {
+    const jar = { productId: ids.jar!, sku: "PH-2", qty: 24 };
+    const bottle = { productId: ids.bottle!, sku: "PH-1", qty: 48 };
+    const bad = await request(app).post("/v1/public/rfqs").send(rfq([jar], { supplyModel: "amazon_fba" })).expect(400);
+    expect(bad.body.error.details).toEqual([expect.objectContaining({ productId: ids.jar, code: "not_eligible" })]);
+    const prepRequirements = ["labelling", "polybag"];
+    const ok = await request(app).post("/v1/public/rfqs").send(rfq([bottle], { supplyModel: "amazon_fba", prepRequirements })).expect(201);
+    expect((await RfqModel.findOne({ reference: ok.body.reference }).lean())?.prepRequirements).toEqual(prepRequirements);
+    const wholesale = await request(app).post("/v1/public/rfqs").send(rfq([bottle], { prepRequirements })).expect(201);
+    expect((await RfqModel.findOne({ reference: wholesale.body.reference }).lean())?.prepRequirements).toEqual([]);
+    await request(app).post("/v1/public/rfqs").send(rfq([bottle], { supplyModel: "amazon_fba", prepRequirements: ["magic"] })).expect(400);
+  });
 });
 
 describe("service enquiries (T1.07, FORM-01)", () => {

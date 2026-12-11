@@ -9,7 +9,7 @@ export interface SiteSeo {
   social: SocialLinks;
 }
 
-export type OgImage = "default" | "wholesale" | "about" | "contact" | "stories" | "amazonFba" | "noonFbn" | "china" | "threePl" | "va" | "amazonPl" | "noonPl";
+export type OgImage = "default" | "wholesale" | "about" | "contact" | "stories" | "china" | "threePl" | "va";
 
 const BRAND = "BinShahid Nexus";
 

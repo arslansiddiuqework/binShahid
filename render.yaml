@@ -77,6 +77,9 @@ services:
         fromService: { type: keyvalue, name: binshahid-redis, property: connectionString }
       - { key: MONGO_URI, sync: false }
       - { key: TURNSTILE_SECRET_KEY, sync: false }
+      # "Continue with Google" for customers (ADR-017); the button stays hidden until both are set.
+      - { key: GOOGLE_CLIENT_ID, sync: false }
+      - { key: GOOGLE_CLIENT_SECRET, sync: false }
 
   - type: worker
     name: binshahid-worker

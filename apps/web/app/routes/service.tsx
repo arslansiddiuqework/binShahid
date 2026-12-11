@@ -1,25 +1,21 @@
 import { data, Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, Check, CircleDollarSign, Clock, Mail, MessageCircle, Sparkles } from "lucide-react";
-import type { Country } from "@binshahid/shared/enums";
 import { THREEPL_SERVICES, VA_PACKAGE_TIERS, VA_SERVICES, COUNTRY_CURRENCY } from "@binshahid/shared/enums";
 import { formatMoney } from "@binshahid/shared/money";
 import type { Route } from "./+types/service";
 import i18n from "~/i18n";
 import {
   ChinaForm,
-  FbaFbnForm,
-  PrivateLabelForm,
   ThreePlForm,
   VaForm,
-  type EligibleProduct,
 } from "~/components/forms/enquiry-forms";
 import { FormCard } from "~/components/forms/form-kit";
 import { CtaBand, Disclaimer, FaqSection, FeatureCard, PageHero, ProcessSteps, Section, SectionHeading } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
 import { ComplianceGuide, IncludedList, ShippingModes } from "~/components/sections/extras";
 import { serviceByPath, type ServiceDef } from "~/content/services";
-import { catalogueApi, cmsContent, faqsFor } from "~/lib/api.server";
+import { cmsContent, faqsFor } from "~/lib/api.server";
 import type { ServiceContent } from "@binshahid/shared/schemas";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
@@ -34,17 +30,12 @@ export async function loader({ request }: Route.LoaderArgs) {
   const service = serviceByPath(pathname);
   if (!service) throw data("Not found", { status: 404 });
   // All API calls at once (not one after another), so a slow or missing API costs one wait, not two.
-  // If the API is briefly unreachable the page still renders; the product picker is just empty.
-  const safe = (c: Country) => catalogueApi.eligible(service.marketplace!, c).catch(() => [] as EligibleProduct[]);
   const country = await getCountry(request);
-  const [eligibleAE, eligibleSA, faqs, content] = await Promise.all([
-    service.formType === "fba_fbn" && service.marketplace ? safe("AE") : Promise.resolve(null),
-    service.formType === "fba_fbn" && service.marketplace ? safe("SA") : Promise.resolve(null),
+  const [faqs, content] = await Promise.all([
     faqsFor(service.formType, country),
     cmsContent<ServiceContent>("services", service.key),
   ]);
-  const eligible: Record<Country, EligibleProduct[]> | null = eligibleAE && eligibleSA ? { AE: eligibleAE, SA: eligibleSA } : null;
-  return { key: service.key, path: service.path, eligible, faqs, content };
+  return { key: service.key, path: service.path, faqs, content };
 }
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
@@ -203,7 +194,7 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
       <Section tone="white" id="enquiry">
         <div className="grid gap-8 lg:grid-cols-[1.7fr_1fr]">
           <FormCard title={t(`${k}.formTitle`)} intro={t(`${k}.formIntro`)}>
-            <ServiceForm service={service} eligible={loaderData.eligible} />
+            <ServiceForm service={service} />
           </FormCard>
           <aside className="flex flex-col gap-4 lg:sticky lg:top-40 lg:self-start">
             <div className="relative overflow-hidden rounded-card bg-ink-900 p-6 text-white">
@@ -238,20 +229,14 @@ export default function ServicePage({ loaderData }: Route.ComponentProps) {
   );
 }
 
-function ServiceForm({ service, eligible }: { service: ServiceDef; eligible: Record<Country, EligibleProduct[]> | null }) {
+function ServiceForm({ service }: { service: ServiceDef }) {
   switch (service.formType) {
-    case "fba_fbn":
-      return <FbaFbnForm marketplace={service.marketplace ?? "amazon"} productsByCountry={eligible ?? { AE: [], SA: [] }} />;
     case "china":
       return <ChinaForm />;
     case "3pl":
       return <ThreePlForm />;
     case "va":
       return <VaForm />;
-    case "private_label_amazon":
-      return <PrivateLabelForm marketplace="amazon" />;
-    case "private_label_noon":
-      return <PrivateLabelForm marketplace="noon" />;
     default:
       return null;
   }

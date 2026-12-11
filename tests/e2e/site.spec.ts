@@ -4,13 +4,9 @@ const NAV = [
   "Home",
   "About Us",
   "Wholesale Products",
-  "Amazon FBA",
-  "Noon FBN",
   "China Sourcing & Logistics",
   "3PL",
   "Virtual Assistant",
-  "Amazon Private Label",
-  "Noon Private Label & Brand Support",
   "Contact / Request a Quote",
 ];
 
@@ -18,13 +14,9 @@ const PAGES = [
   "/",
   "/about-us",
   "/wholesale-products",
-  "/amazon-fba",
-  "/noon-fbn",
   "/china-sourcing-logistics",
   "/3pl",
   "/virtual-assistant",
-  "/amazon-private-label",
-  "/noon-private-label-brand-support",
   "/contact",
   "/success-stories",
   "/legal/privacy",
@@ -35,10 +27,10 @@ test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([{ name: "bst_consent", value: "essential", url: baseURL ?? "http://localhost:3000" }]);
 });
 
-test("main navigation has exactly the 11 PAGE-06 labels", async ({ page }, info) => {
+test("main navigation has exactly the 7 PAGE-06 labels", async ({ page }, info) => {
   await page.goto("/");
   if (info.project.name === "desktop-1280") {
-    // Desktop groups the service pages under "Services" (brand guide); open it to see all 11.
+    // Desktop groups the service pages under "Services" (brand guide); open it to see all 7.
     await page.waitForLoadState("networkidle");
     const nav = page.getByRole("navigation", { name: "Main navigation" }).first();
     await nav.getByRole("button", { name: "Services" }).click();
@@ -82,12 +74,11 @@ test("success stories page shows the results disclaimer and is linked from the f
 test("home quick quote pre-fills the contact enquiry (A2)", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await page.getByLabel("Service", { exact: true }).selectOption("china");
-  await page.getByLabel("Quantity").fill("200 cartons");
   await page.getByLabel("What do you need?").fill("Kitchen storage boxes for our stores");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page).toHaveURL(/\/contact\?service=china/);
   await expect(page.locator("#general-service")).toHaveValue("china");
-  await expect(page.locator("#general-message")).toHaveValue(/Kitchen storage boxes for our stores[\s\S]*Quantity: 200 cartons/);
+  await expect(page.locator("#general-message")).toHaveValue("Kitchen storage boxes for our stores");
 });
 
 test("China page shows the shipping guide and the compliance disclaimer (A4, A8)", async ({ page }) => {
@@ -98,8 +89,8 @@ test("China page shows the shipping guide and the compliance disclaimer (A4, A8)
   await expect(page.getByRole("heading", { name: "Included", exact: true })).toBeVisible();
 });
 
-test("service pages publish FAQ structured data matching the visible FAQs (A1)", async ({ page }) => {
-  await page.goto("/amazon-fba");
+test("pages publish FAQ structured data matching the visible FAQs (A1)", async ({ page }) => {
+  await page.goto("/wholesale-products");
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const faq = blocks.map((b) => JSON.parse(b)).find((j) => j["@type"] === "FAQPage");
   test.skip(!faq, "no published FAQs for this page in the seed");
@@ -115,12 +106,30 @@ test("catalogue compares the three supply models (A3)", async ({ page }) => {
 });
 
 test("service pages open from in-site links, not only on direct load", async ({ page }) => {
-  // Clicking a link loads data with a client-side request ("/amazon-fba.data"); that used to 404.
+  // Clicking a link loads data with a client-side request ("/china-sourcing-logistics.data"); that used to 404.
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("main").getByRole("link", { name: /^Amazon FBA/ }).first().click();
-  await expect(page).toHaveURL(/\/amazon-fba$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Amazon FBA");
+  await page.getByRole("main").getByRole("link", { name: /^China Sourcing & Logistics/ }).first().click();
+  await expect(page).toHaveURL(/\/china-sourcing-logistics$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Source in China");
   await expect(page.getByRole("heading", { name: "We couldn't find that page" })).toHaveCount(0);
+});
+
+test("old Amazon FBA and Noon FBN pages redirect to the wholesale filter", async ({ page }) => {
+  await page.goto("/wholesale-products", { waitUntil: "networkidle" });
+  await page.getByRole("main").getByRole("button", { name: /UAE|United Arab Emirates/ }).first().click();
+  await expect(page.getByRole("link", { name: "All products" })).toBeVisible();
+  for (const [from, model, label] of [["/amazon-fba", "amazon_fba", "Amazon FBA eligible"], ["/noon-fbn", "noon_fbn", "Noon FBN eligible"]] as const) {
+    await page.goto(from);
+    await expect(page).toHaveURL(new RegExp(`/wholesale-products\\?supply=${model}$`));
+    await expect(page.getByRole("link", { name: label })).toHaveAttribute("aria-current", "true");
+  }
+});
+
+test("old private label pages redirect to the contact page", async ({ page }) => {
+  for (const path of ["/amazon-private-label", "/noon-private-label-brand-support"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/contact$/);
+  }
 });
 
 test("unknown pages return 404", async ({ page }) => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { data, Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, CheckCircle2, ClipboardPlus, Minus, Plus } from "lucide-react";
@@ -13,6 +13,7 @@ import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { useBasket } from "~/lib/basket";
 import { track } from "~/lib/analytics";
+import { usePricedProducts } from "~/lib/customer";
 import { catalogueApi } from "~/lib/api.server";
 import { getCountry } from "~/lib/country.server";
 import { cn } from "~/lib/cn";
@@ -74,7 +75,14 @@ export default function ProductPage({ loaderData }: Route.ComponentProps) {
       </Section>
     );
   }
-  return <ProductDetail product={product} crumbs={crumbs} />;
+  return <PricedProduct product={product} crumbs={crumbs} />;
+}
+
+/** Adds the signed-in customer's indicative prices (CAT-02). */
+function PricedProduct({ product, crumbs }: { product: NonNullable<Route.ComponentProps["loaderData"]["product"]>; crumbs: { label: string; to?: string }[] }) {
+  const list = useMemo(() => [product], [product]);
+  const [priced] = usePricedProducts(list, product.country);
+  return <ProductDetail product={priced ?? product} crumbs={crumbs} />;
 }
 
 function ProductDetail({ product, crumbs }: { product: NonNullable<Route.ComponentProps["loaderData"]["product"]>; crumbs: { label: string; to?: string }[] }) {

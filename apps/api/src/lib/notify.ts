@@ -7,7 +7,7 @@ export type NotifyEvent = "rfq.new" | "enquiry.new" | "lead.new" | "payment.upda
 
 export interface Notifier {
   /** Queues an email; it is sent by the worker with retries (ADR-008), never inline. */
-  email(message: EmailMessage, meta: { event: NotifyEvent | "customer.confirmation"; reference?: string }): Promise<void>;
+  email(message: EmailMessage, meta: { event: NotifyEvent | "customer.confirmation" | "customer.account"; reference?: string }): Promise<void>;
 }
 
 export function createQueueNotifier(emailQueue: Queue): Notifier {

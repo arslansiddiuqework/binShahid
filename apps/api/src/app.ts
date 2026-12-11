@@ -9,7 +9,8 @@ import type { RedisClient } from "./config/redis.ts";
 import { requireAdmin } from "./middleware/auth.ts";
 import { csrfProtection } from "./middleware/csrf.ts";
 import { rateLimiter } from "./middleware/rate-limit.ts";
-import { adminSession } from "./middleware/session.ts";
+import { requireCustomer } from "./middleware/customer.ts";
+import { adminSession, customerSession } from "./middleware/session.ts";
 import { createMockAdapters, type Adapters } from "./adapters/index.ts";
 import { noCache, type Cache } from "./lib/cache.ts";
 import { adminsRoutes } from "./modules/admins/admins.routes.ts";
@@ -30,7 +31,11 @@ import { createCatalogueService } from "./modules/catalogue/catalogue.service.ts
 import { createLeadsService } from "./modules/leads/leads.service.ts";
 import { createRfqsService } from "./modules/rfqs/rfqs.service.ts";
 import { createServiceRequestsService } from "./modules/service-requests/service-requests.service.ts";
-import { adminSubmissionRoutes, publicSubmissionRoutes } from "./modules/submissions.routes.ts";
+import { customersAdminRoutes } from "./modules/customers/customers.admin.routes.ts";
+import { createCustomersService } from "./modules/customers/customers.service.ts";
+import { portalAuthRoutes } from "./modules/customers/portal-auth.routes.ts";
+import { portalRoutes } from "./modules/customers/portal.routes.ts";
+import { adminSubmissionRoutes, formBody, publicSubmissionRoutes, turnstileFromBody } from "./modules/submissions.routes.ts";
 import { mediaRoutes } from "./modules/media/media.routes.ts";
 import { defaultSettings } from "./modules/settings/settings.defaults.ts";
 import { createSettingsService, type SettingsService } from "./modules/settings/settings.service.ts";
@@ -77,6 +82,7 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   const stories = createStoriesService(cache, adapters.storage);
   const content = createContentService(cache);
   const rfqs = createRfqsService(shared);
+  const customers = createCustomersService({ notifier, webUrl: env.WEB_URL });
   const leads = createLeadsService({ notifier, settings: settingsService, crm: adapters.crm, fallbackRecipients: env.NOTIFY_EMAILS });
   const chat = createChatService({ ai: adapters.ai, settings: settingsService, faqs, leads, budget: budget ?? (redis ? redisBudgetCounter(redis) : memoryBudgetCounter()), logger });
   const app = express();
@@ -126,12 +132,42 @@ export function createApp({ env, logger, checks = {}, redis, cache = noCache, ad
   admin.use(mediaRoutes(mediaService));
   admin.use(adminSubmissionRoutes({ enquiries, rfqs, leads }));
   admin.use(catalogueAdminRoutes(catalogue));
+  admin.use(customersAdminRoutes(customers));
   admin.use(auditRoutes());
   admin.use(faqsAdminRoutes(faqs));
   admin.use(storiesAdminRoutes(stories));
   admin.use(contentAdminRoutes(content));
   admin.use(chatAdminRoutes(chat));
   v1.use("/admin", admin);
+
+  // /v1/portal/*: customer session → CSRF → sign-in routes → requireCustomer → own data only (CUST-03).
+  const portal = express.Router();
+  portal.use((_req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+  });
+  portal.use(customerSession(env, redis));
+  portal.use(csrfProtection);
+  portal.use(
+    portalAuthRoutes({
+      service: customers,
+      google: adapters.google,
+      cookieName: env.CUSTOMER_SESSION_COOKIE,
+      apiUrl: env.API_URL,
+      webUrl: env.WEB_URL,
+      turnstile: turnstileFromBody(env.TURNSTILE_SECRET_KEY),
+      limits: {
+        login: rateLimiter("customerLogin", redis),
+        loginAccount: rateLimiter("customerLoginAccount", redis),
+        account: rateLimiter("customerAccount", redis),
+        accountEmail: rateLimiter("customerEmail", redis),
+      },
+      logger,
+    }),
+  );
+  portal.use(requireCustomer(customers.findForSession));
+  portal.use(portalRoutes({ service: customers, catalogue, rfqs, formsLimiter: rateLimiter("forms", redis), formBody: formBody(env.TURNSTILE_SECRET_KEY) }));
+  v1.use("/portal", portal);
 
   // /v1/public/*: no session; read-only published data.
   const pub = express.Router();

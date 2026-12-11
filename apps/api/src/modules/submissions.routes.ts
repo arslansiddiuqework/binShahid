@@ -32,7 +32,7 @@ interface Services {
 }
 
 /** Accepts multipart (`data` JSON + `files[]`) or JSON, then checks Turnstile. */
-function formBody(turnstileSecret: string | undefined): RequestHandler[] {
+export function formBody(turnstileSecret: string | undefined): RequestHandler[] {
   return [
     (req, res, next) =>
       publicUpload.array("files", 5)(req, res, (err: unknown) => {
@@ -55,7 +55,7 @@ function formBody(turnstileSecret: string | undefined): RequestHandler[] {
 }
 
 /** Turnstile for JSON bodies (the token is read before zod strips unknown keys). */
-function turnstileFromBody(turnstileSecret: string | undefined): RequestHandler {
+export function turnstileFromBody(turnstileSecret: string | undefined): RequestHandler {
   return async (req, _res, next) => {
     try {
       await verifyTurnstile(turnstileSecret, (req.body as { turnstileToken?: unknown } | undefined)?.turnstileToken, req.ip);

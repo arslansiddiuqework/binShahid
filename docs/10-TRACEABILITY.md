@@ -11,7 +11,7 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 1 | Service pages: description, process steps, enquiry forms | PAGE-03, FORM-01 | P1 | T1.07–T1.10, T1.29 | ◐ |
 | 1 | Responsive desktop/tablet/mobile | PAGE-04 | P1 | T1.03, T1.18 | ☑ |
 | 1 | English launch, Arabic later | PAGE-05 | P1 / P4 | T0.06, T4.11 | ◐ |
-| 1 | Main navigation (11 items) | PAGE-06 | P1 | T1.03 | ☑ |
+| 1 | Main navigation (7 items, ADR-016) | PAGE-06 | P1 | T1.03 | ☑ |
 | 1 | Client Success Stories: videos + screenshots, playable, admin add/edit/publish/unpublish | STORY-01, STORY-02 | P1 | T1.27 | ☑ |
 | 1 | Videos embedded (YouTube/Vimeo) or uploaded; written consent; blur sensitive details | STORY-03, STORY-04 | P1 | T1.27, Q-18 | ◐ |
 | 1 | Results are examples, not a guarantee | STORY-05 | P1 | T1.27 | ☑ |
@@ -29,7 +29,7 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 3 | Submit business/contact details → admin dashboard | CAT-07 | P2 | T2.06, T2.07 | ☑ |
 | 3 | Admin product management (all fields) | CAT-08 | P2 | T2.02, T2.12 | ◐ |
 | 3 | Prices indicative | CAT-09 | P2 | T2.04 | ☑ |
-| 3A | Customer register/login; prices after login | CUST-03 | P2 | T2.14 | ☐ |
+| 3A | Customer register/login; prices after login | CUST-03 | P2 | T2.14 | ☑ |
 | 3A | Direct customers: standard price, no discount, can use points | PRC-01 | P2 | T2.15 | ☐ |
 | 3A | Special student / referred: admin category + discount % or special price | PRC-02 | P2 | T2.15, Q-19 | ☐ |
 | 3A | Reward points: view after login, redeem on approved quotations/invoices | PTS-01..03 | P3 | T3.13, Q-16 | ☐ |
@@ -64,9 +64,9 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 7 | VA services list | VA-01 | P1 | T1.10 | ☑ |
 | 7 | Three packages Basic / Standard / Premium; custom → quote | VA-02 | P1 | T1.25 | ☑ |
 | 7 | Admin manages descriptions, inclusions, prices, FAQs | VA-03 | P1 | T1.04, T1.10, T1.25 | ☑ |
-| 8 | Amazon PL scope | PL-01 | P1 | T1.10 | ☑ |
-| 8 | Noon PL & Brand Support scope | PL-02 | P1 | T1.10 | ☑ |
-| 8 | No guarantees of registry/approval/outcomes | PL-03 | P1 | T1.10, T1.17 | ☑ |
+| 8 | Amazon PL scope | PL-01 | P1 | T1.10 | removed (ADR-016) |
+| 8 | Noon PL & Brand Support scope | PL-02 | P1 | T1.10 | removed (ADR-016) |
+| 8 | No guarantees of registry/approval/outcomes | PL-03 | P1 | T1.10, T1.17 | removed (ADR-016) |
 | 9 | Customer profile fields | CUST-01 | P3 | T3.01 | ☐ |
 | 9 | Quotations, service requests, history, internal notes | CUST-02 | P3 | T3.02 | ☐ |
 | 9 | Ledger debits/credits, invoices, payments, balances | LED-01, LED-06 | P3 | T3.04 | ☐ |

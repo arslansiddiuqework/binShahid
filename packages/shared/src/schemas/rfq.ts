@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SUPPLY_MODELS } from "../enums.ts";
+import { PREP_REQUIREMENTS, SUPPLY_MODELS } from "../enums.ts";
 import {
   consentSchema,
   contactSchema,
@@ -22,6 +22,8 @@ export const rfqSubmitSchema = z.object({
   country: countrySchema,
   supplyModel: z.enum(SUPPLY_MODELS, { error: msg.invalidChoice }),
   lines: z.array(rfqLineSchema).min(1, { error: msg.minOne }),
+  /** Amazon FBA / Noon FBN preparation (MKT-02); ignored for wholesale. */
+  prepRequirements: z.array(z.enum(PREP_REQUIREMENTS)).max(PREP_REQUIREMENTS.length).default([]),
   contact: contactSchema,
   notes: optionalText(2000),
   consent: consentSchema,

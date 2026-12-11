@@ -8,6 +8,9 @@ import type { EmailProvider } from "./email/types.ts";
 import { createMockEmailProvider } from "./email/mock.ts";
 import { createResendEmailProvider } from "./email/resend.ts";
 import { createSmtpEmailProvider } from "./email/smtp.ts";
+import type { GoogleAuthProvider } from "./google/types.ts";
+import { createGoogleAuthProvider } from "./google/google.ts";
+import { createMockGoogleProvider } from "./google/mock.ts";
 import type { PaymentProvider } from "./payments/types.ts";
 import { createMockPaymentProvider } from "./payments/mock.ts";
 import type { StorageProvider } from "./storage/types.ts";
@@ -23,6 +26,8 @@ export interface Adapters {
   crm: CrmProvider;
   ai: AiProvider;
   storage: StorageProvider;
+  /** Null until Google credentials are set. */
+  google: GoogleAuthProvider | null;
 }
 
 /**
@@ -74,7 +79,9 @@ export function createAdapters(env: Env): Adapters {
   // AI is optional: with no API key the chat widget offers WhatsApp and the lead form instead.
   const ai = env.AI_PROVIDER === "claude" ? createClaudeAiProvider({ apiKey: env.ANTHROPIC_API_KEY }) : createMockAiProvider();
 
-  return { payments, email, whatsapp, crm, ai, storage };
+  const google = env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? createGoogleAuthProvider({ clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET }) : null;
+
+  return { payments, email, whatsapp, crm, ai, storage, google };
 }
 
 /** All-mock adapters for tests. */
@@ -86,5 +93,6 @@ export function createMockAdapters(): Adapters {
     crm: createMockCrmProvider(),
     ai: createMockAiProvider(),
     storage: createMockStorageProvider(),
+    google: createMockGoogleProvider(),
   };
 }

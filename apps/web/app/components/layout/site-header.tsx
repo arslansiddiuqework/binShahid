@@ -1,11 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, ClipboardList, Menu, MessageCircle } from "lucide-react";
+import { ChevronDown, ClipboardList, CircleUserRound, Menu, MessageCircle } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { Sheet } from "~/components/ui/sheet";
 import { cn } from "~/lib/cn";
 import { useBasket } from "~/lib/basket";
+import { useCustomer } from "~/lib/customer";
 import { NAV_ITEMS, PATHS } from "~/lib/site";
 import { useRootData } from "~/lib/root-data";
 import { whatsappHref } from "~/lib/whatsapp";
@@ -32,9 +33,22 @@ function BasketLink() {
   );
 }
 
+/** "Log in" or the customer's account (CUST-03). */
+function AccountLink() {
+  const { t } = useTranslation();
+  const { customer } = useCustomer();
+  const label = customer ? t("account.page.link") : t("account.login.cta");
+  return (
+    <Link to={customer ? PATHS.account : PATHS.login} aria-label={label} title={label} className="hidden min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-sand-300 bg-white text-sm font-semibold text-ink-900 transition hover:border-teal-700 sm:inline-flex sm:px-3.5 lg:px-0 xl:px-3.5">
+      <CircleUserRound className="size-[18px]" aria-hidden="true" /> <span className="lg:hidden xl:inline">{label}</span>
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const { t } = useTranslation();
   const { config } = useRootData();
+  const { customer } = useCustomer();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -80,10 +94,11 @@ export function SiteHeader() {
         <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
           <CountrySelector />
           <BasketLink />
+          <AccountLink />
           <a
             href={wa}
             {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="hidden size-11 items-center justify-center rounded-full border-2 border-teal-700 text-teal-700 transition hover:bg-teal-50 md:inline-flex lg:hidden xl:inline-flex"
+            className="hidden size-11 items-center justify-center rounded-full border-2 border-teal-700 text-teal-700 transition hover:bg-teal-50 md:inline-flex lg:hidden 2xl:inline-flex"
             aria-label={t("header.whatsapp")}
             title={t("header.whatsapp")}
           >
@@ -124,6 +139,11 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="mt-auto flex flex-col gap-2">
+            <Button asChild variant="outline">
+              <Link to={customer ? PATHS.account : PATHS.login}>
+                <CircleUserRound aria-hidden="true" /> {customer ? t("account.page.link") : t("account.login.orSignup")}
+              </Link>
+            </Button>
             <Button asChild variant="whatsapp">
               <a href={wa} {...(waExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 <MessageCircle aria-hidden="true" /> {t("header.whatsapp")}
@@ -161,7 +181,7 @@ function MobileItem({ to, label, soon }: { to: string; label: string; soon?: boo
 }
 
 /** Service pages grouped under "Services" on desktop (brand guide); the 3PL page is "Coming Soon" in Phase 1 (PAGE-09). */
-const SERVICE_MENU_KEYS: readonly string[] = ["amazonFba", "noonFbn", "china", "threePl", "va", "amazonPl", "noonPl"];
+const SERVICE_MENU_KEYS: readonly string[] = ["china", "threePl", "va"];
 const COMING_SOON_KEYS: readonly string[] = ["threePl"];
 
 function ComingSoonBadge({ label }: { label: string }) {

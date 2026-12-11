@@ -1,34 +1,27 @@
 import { useState } from "react";
-import { useFieldArray, useForm, type FieldErrors } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { Plus, Trash2 } from "lucide-react";
 import type { z } from "zod";
 import {
   COUNTRIES,
   DESTINATION_TYPES,
   MARKETPLACES,
-  PL_STAGES,
-  PREP_REQUIREMENTS,
-  SERVICE_FORM_TYPES,
+  OFFERED_SERVICE_FORM_TYPES,
   SHIPPING_METHODS,
   THREEPL_SERVICES,
   VA_PACKAGE_TIERS,
   VA_SERVICES,
   VOLUME_UNITS,
   type Country,
-  type Marketplace,
   type ServiceFormType,
 } from "@binshahid/shared/enums";
 import {
   chinaRequestSchema,
-  fbaFbnRequestSchema,
   generalEnquirySchema,
-  privateLabelRequestSchema,
   threePlRequestSchema,
   vaRequestSchema,
 } from "@binshahid/shared/schemas";
-import { Button } from "~/components/ui/button";
 import { Choice, Field, Fieldset, Input, Select, Textarea } from "~/components/ui/field";
 import { useRootData } from "~/lib/root-data";
 import {
@@ -44,13 +37,6 @@ import {
   UploadField,
 } from "./form-kit";
 import { useEnquirySubmit } from "./use-enquiry-submit";
-
-export interface EligibleProduct {
-  id: string;
-  name: string;
-  sku: string;
-  moq: number;
-}
 
 function contactDefaults(country: Country | null) {
   return { name: "", company: "", country: country ?? undefined, email: "", phone: "", whatsapp: "" };
@@ -108,7 +94,7 @@ export function GeneralEnquiryForm({ defaultService = "general", defaultMessage 
       <FormSection title={t("forms.requestTitle")}>
         <Field id={`${id}-service`} label={t("forms.service")} error={errorAt(errors, "service")}>
           <Select id={`${id}-service`} {...register("service")} {...aria(errors, "service", `${id}-service`)}>
-            {SERVICE_FORM_TYPES.map((s) => (
+            {OFFERED_SERVICE_FORM_TYPES.map((s) => (
               <option key={s} value={s}>
                 {t(`forms.options.service.${s}`)}
               </option>
@@ -119,114 +105,6 @@ export function GeneralEnquiryForm({ defaultService = "general", defaultMessage 
           <Textarea id={`${id}-message`} rows={5} placeholder={t("forms.messagePlaceholder")} {...register("message")} {...aria(errors, "message", `${id}-message`)} />
         </Field>
       </FormSection>
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
-    </form>
-  );
-}
-
-/* ---------------------------------------------------------------- FBA / FBN (MKT-01, MKT-02) */
-
-export function FbaFbnForm({
-  marketplace,
-  productsByCountry,
-}: {
-  marketplace: Marketplace;
-  productsByCountry: Record<Country, EligibleProduct[]>;
-}) {
-  const { t } = useTranslation();
-  const { country } = useRootData();
-  const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending, error } = useEnquirySubmit("fba_fbn");
-  const [token, setToken] = useState<string>();
-  const form = useForm<z.input<typeof fbaFbnRequestSchema>, unknown, z.output<typeof fbaFbnRequestSchema>>({
-    resolver: zodResolver(fbaFbnRequestSchema),
-    mode: "onTouched",
-    defaultValues: {
-      contact: contactDefaults(country),
-      marketplace,
-      destinationCountry: country ?? "AE",
-      lines: [{ productId: "", qty: "" }],
-      prepRequirements: [],
-      prepNotes: "",
-      consent: false as unknown as true,
-    },
-  });
-  const { register, handleSubmit, formState, control } = form;
-  const { errors } = formState;
-  const { fields, append, remove } = useFieldArray({ control, name: "lines" });
-  const destination = form.watch("destinationCountry") as Country;
-  const products = productsByCountry[destination] ?? [];
-  const id = `fba-${marketplace}`;
-
-  return (
-    <form noValidate onSubmit={handleSubmit((v) => submit(v, files, token))} className="flex flex-col gap-7">
-      <FormErrorSummary show={hasErrors(errors, formState.submitCount)} />
-      <input type="hidden" {...register("marketplace")} />
-      <FormSection title={t("forms.requestTitle")}>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field id={`${id}-mp`} label={t("forms.marketplace")}>
-            <Input id={`${id}-mp`} value={t(`forms.options.marketplace.${marketplace}`)} readOnly className="bg-sand-50" />
-          </Field>
-          <Field id={`${id}-dest`} label={t("forms.destinationCountry")} error={errorAt(errors, "destinationCountry")}>
-            <Select id={`${id}-dest`} {...register("destinationCountry")}>
-              {COUNTRIES.map((c) => (
-                <option key={c} value={c}>
-                  {t(`country.${c}_long`)}
-                </option>
-              ))}
-            </Select>
-          </Field>
-        </div>
-        <Fieldset legend={t("forms.products")} error={errorAt(errors, "lines")}>
-          <p className="-mt-1 text-xs text-muted-foreground">{t("forms.productsHint")}</p>
-          {products.length === 0 ? (
-            <p className="rounded-xl bg-sand-100 px-4 py-3 text-sm text-body">{t("forms.noEligibleProducts")}</p>
-          ) : (
-            <div className="flex flex-col gap-3">
-              {fields.map((field, i) => (
-                <div key={field.id} className="grid grid-cols-[1fr_7rem_auto] items-start gap-2 sm:grid-cols-[1fr_9rem_auto]">
-                  <Field id={`${id}-p-${i}`} label={<span className="sr-only">{t("forms.productSelect")}</span>} error={errorAt(errors, `lines.${i}.productId`)}>
-                    <Select id={`${id}-p-${i}`} {...register(`lines.${i}.productId`)} {...aria(errors, `lines.${i}.productId`, `${id}-p-${i}`)}>
-                      <option value="">{t("forms.productSelectPlaceholder")}</option>
-                      {products.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name} · {p.sku}
-                        </option>
-                      ))}
-                    </Select>
-                  </Field>
-                  <Field id={`${id}-q-${i}`} label={<span className="sr-only">{t("forms.quantity")}</span>} error={errorAt(errors, `lines.${i}.qty`)}>
-                    <Input id={`${id}-q-${i}`} type="number" min={1} inputMode="numeric" placeholder={t("forms.quantity")} {...register(`lines.${i}.qty`)} {...aria(errors, `lines.${i}.qty`, `${id}-q-${i}`)} />
-                  </Field>
-                  <button
-                    type="button"
-                    onClick={() => remove(i)}
-                    disabled={fields.length === 1}
-                    className="mt-0.5 inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-sand-100 hover:text-ink-900 disabled:opacity-30"
-                    aria-label={t("common.remove")}
-                  >
-                    <Trash2 className="size-4" aria-hidden="true" />
-                  </button>
-                </div>
-              ))}
-              <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => append({ productId: "", qty: "" })}>
-                <Plus aria-hidden="true" /> {t("forms.addProduct")}
-              </Button>
-            </div>
-          )}
-        </Fieldset>
-        <Fieldset legend={t("forms.prepRequirements")}>
-          <div className="grid gap-2 sm:grid-cols-3">
-            {PREP_REQUIREMENTS.map((p) => (
-              <Choice key={p} card type="checkbox" id={`${id}-prep-${p}`} value={p} label={t(`forms.options.prep.${p}`)} {...register("prepRequirements")} />
-            ))}
-          </div>
-        </Fieldset>
-        <Field id={`${id}-prepNotes`} label={t("forms.prepNotes")} optional>
-          <Textarea id={`${id}-prepNotes`} rows={3} {...register("prepNotes")} />
-        </Field>
-      </FormSection>
-      <ContactFields register={register} errors={errors} idPrefix={id} />
       <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
     </form>
   );
@@ -494,74 +372,6 @@ export function VaForm() {
             </Select>
           </Field>
         </div>
-        <Field id={`${id}-notes`} label={t("forms.notes")} optional>
-          <Textarea id={`${id}-notes`} rows={3} {...register("notes")} />
-        </Field>
-      </FormSection>
-      <ContactFields register={register} errors={errors} idPrefix={id} />
-      <FormFooter pending={pending} files={files} setFiles={setFiles} idPrefix={id} register={register} errors={errors} error={error} onToken={setToken} />
-    </form>
-  );
-}
-
-/* ---------------------------------------------------------------- Private label (PL-04) */
-
-export function PrivateLabelForm({ marketplace }: { marketplace: Marketplace }) {
-  const { t } = useTranslation();
-  const { country } = useRootData();
-  const [files, setFiles] = useState<File[]>([]);
-  const { submit, pending, error } = useEnquirySubmit(marketplace === "amazon" ? "private_label_amazon" : "private_label_noon");
-  const [token, setToken] = useState<string>();
-  const form = useForm<z.input<typeof privateLabelRequestSchema>, unknown, z.output<typeof privateLabelRequestSchema>>({
-    resolver: zodResolver(privateLabelRequestSchema),
-    mode: "onTouched",
-    defaultValues: {
-      contact: contactDefaults(country),
-      marketplace,
-      productIdea: "",
-      targetCountry: country ?? "AE",
-      budgetRange: "",
-      stage: "idea",
-      notes: "",
-      consent: false as unknown as true,
-    },
-  });
-  const { register, handleSubmit, formState } = form;
-  const { errors } = formState;
-  const id = `pl-${marketplace}`;
-
-  return (
-    <form noValidate onSubmit={handleSubmit((v) => submit(v, files, token))} className="flex flex-col gap-7">
-      <FormErrorSummary show={hasErrors(errors, formState.submitCount)} />
-      <input type="hidden" {...register("marketplace")} />
-      <FormSection title={t("forms.requestTitle")}>
-        <Field id={`${id}-idea`} label={t("forms.productIdea")} error={errorAt(errors, "productIdea")}>
-          <Textarea id={`${id}-idea`} rows={3} {...register("productIdea")} {...aria(errors, "productIdea", `${id}-idea`)} />
-        </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field id={`${id}-mp`} label={t("forms.marketplace")}>
-            <Input id={`${id}-mp`} value={t(`forms.options.marketplace.${marketplace}`)} readOnly className="bg-sand-50" />
-          </Field>
-          <Field id={`${id}-tc`} label={t("forms.targetCountry")}>
-            <Select id={`${id}-tc`} {...register("targetCountry")}>
-              {COUNTRIES.map((c) => (
-                <option key={c} value={c}>
-                  {t(`country.${c}_long`)}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <Field id={`${id}-br`} label={t("forms.budgetRange")} optional>
-            <Input id={`${id}-br`} placeholder={t("forms.budgetRangePlaceholder")} {...register("budgetRange")} />
-          </Field>
-        </div>
-        <Fieldset legend={t("forms.stage")} error={errorAt(errors, "stage")}>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {PL_STAGES.map((s) => (
-              <Choice key={s} card type="radio" id={`${id}-st-${s}`} value={s} label={t(`forms.options.stage.${s}`)} {...register("stage")} />
-            ))}
-          </div>
-        </Fieldset>
         <Field id={`${id}-notes`} label={t("forms.notes")} optional>
           <Textarea id={`${id}-notes`} rows={3} {...register("notes")} />
         </Field>

@@ -45,7 +45,8 @@ describe("CMS content (T1.01, PAGE-01/03/07, TECH-03)", () => {
   it("serves published service and page content, 404 for missing, 400 for unknown keys", async () => {
     const svc = await request(app).get("/v1/public/services/threePl").expect(200);
     expect(svc.body.content.title).toBe(SEED_SERVICES.threePl.title);
-    await request(app).get("/v1/public/services/amazonFba").expect(404);
+    await request(app).get("/v1/public/services/china").expect(404);
+    await request(app).get("/v1/public/services/amazonFba").expect(400);
     await request(app).get("/v1/public/services/shopify").expect(400);
     await request(app).get("/v1/public/pages/about").expect(200);
   });

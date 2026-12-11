@@ -13,6 +13,7 @@ import { resolveLines, type ResolvedLine } from "~/lib/rfq-lines";
 import { cn } from "~/lib/cn";
 import { loadRfqData } from "~/lib/rfq.server";
 import { pageMeta, rootSite } from "~/lib/seo";
+import { usePricedProducts } from "~/lib/customer";
 import { PATHS } from "~/lib/site";
 
 export function loader({ request }: Route.LoaderArgs) {
@@ -25,7 +26,8 @@ export function meta({ matches }: Route.MetaArgs) {
 
 export default function RfqBasket({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
-  const { country, products } = loaderData;
+  const { country } = loaderData;
+  const products = usePricedProducts(loaderData.products, country);
   const basket = useBasket();
   const navigate = useNavigate();
   const resolved = resolveLines(basket.lines, products);

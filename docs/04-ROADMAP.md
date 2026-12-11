@@ -74,7 +74,7 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 - [ ] **T2.10** Quotation PDF, send by email, secure customer accept link → RFQ status Accepted. *(MKT-03, G-06)*
 - [ ] **T2.11** Admin dashboard home widgets: new RFQs, open quotations, new leads.
 - [ ] **T2.12** Product CSV import/export. *(CAT-08)*
-- [ ] **T2.14** Customer registration + login (email verification, password reset, sessions), prices shown only to logged-in customers; link RFQs to the customer. *(CUST-03, CAT-02, SEC-01)*
+- [x] **T2.14** Customer registration + login (email verification, password reset, sessions), prices shown only to logged-in customers; link RFQs to the customer. *(CUST-03, CAT-02, SEC-01)*
 - [ ] **T2.15** Customer categories `direct` / `referred`, per-customer discount % or special price; shown only to that customer as indicative. *(PRC-01..03)* 🛑 Q-16/Q-19
 - [ ] **T2.16** `special-offers`: offer price/discount, date window or weekdays, auto-expiry at read time; admin screen; offer badge for logged-in customers. *(OFR-01, OFR-02)*
 - [ ] **T2.17** `referral-partners`: admin create, partner self-registration with consent, ID fields encrypted, card images private, unique ID hash, statuses (pending_verification / active / reverification_required / suspended), manual verification record, payout-name check, partner login. *(REF-01..06)* 🛑 Q-21

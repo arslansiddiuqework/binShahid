@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { Boxes, PackageCheck, Pencil, Store } from "lucide-react";
 import type { z } from "zod";
-import { SUPPLY_MODELS } from "@binshahid/shared/enums";
+import { PREP_REQUIREMENTS, SUPPLY_MODELS } from "@binshahid/shared/enums";
 import { formatMoney } from "@binshahid/shared/money";
 import { rfqSubmitSchema } from "@binshahid/shared/schemas";
 import type { Route } from "./+types/rfq-submit";
@@ -14,11 +14,12 @@ import { ConsentField, ContactFields, errorAt, FormErrorSummary, FormSection, Su
 import { CatalogueUnavailable, CountryGate } from "~/components/sections/catalogue-bits";
 import { Disclaimer, PageHero, Section } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
-import { Field, Fieldset, Textarea } from "~/components/ui/field";
+import { Choice, Field, Fieldset, Textarea } from "~/components/ui/field";
 import { useBasket } from "~/lib/basket";
 import { cn } from "~/lib/cn";
 import { loadRfqData } from "~/lib/rfq.server";
 import { pageMeta, rootSite } from "~/lib/seo";
+import { usePricedProducts, useCustomer } from "~/lib/customer";
 import { PATHS } from "~/lib/site";
 import { submitRfq, SubmissionError } from "~/lib/submit";
 import { track } from "~/lib/analytics";
@@ -37,7 +38,8 @@ const MODEL_ICONS = { wholesale: Boxes, amazon_fba: PackageCheck, noon_fbn: Stor
 
 export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
-  const { country, products } = loaderData;
+  const { country } = loaderData;
+  const products = usePricedProducts(loaderData.products, country);
   const basket = useBasket();
   const navigate = useNavigate();
   const [files, setFiles] = useState<File[]>([]);
@@ -58,14 +60,27 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
       country: country ?? "AE",
       supplyModel: undefined as unknown as "wholesale",
       lines: [],
+      prepRequirements: [],
       contact: { name: "", company: "", country: country ?? undefined, email: "", phone: "", whatsapp: "" },
       notes: "",
       consent: false as unknown as true,
     },
   });
-  const { register, handleSubmit, formState, setValue, watch } = form;
+  const { register, handleSubmit, formState, getValues, setValue, watch } = form;
   const { errors } = formState;
   const selected = watch("supplyModel");
+  // Amazon FBA / Noon FBN only take eligible products (MKT-01); the server checks this again.
+  const marketplace = selected === "amazon_fba" || selected === "noon_fbn" ? selected : null;
+  const notEligible = (p: (typeof resolved)[number]["product"]) => Boolean(marketplace && p && !(marketplace === "amazon_fba" ? p.fbaEligible : p.fbnEligible));
+  const hasIneligible = resolved.some((r) => notEligible(r.product));
+
+  // Signed-in customers start with their own details; anything they already typed is kept.
+  const { customer } = useCustomer();
+  useEffect(() => {
+    if (!customer) return;
+    const mine = { name: `${customer.firstName} ${customer.lastName}`, email: customer.email, phone: customer.phone };
+    for (const [k, v] of Object.entries(mine) as [keyof typeof mine, string][]) if (!getValues(`contact.${k}`)) setValue(`contact.${k}`, v);
+  }, [customer, getValues, setValue]);
 
   // Keep the form's lines in sync with the basket.
   useEffect(() => {
@@ -112,8 +127,12 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
             onSubmit={handleSubmit(async (v) => {
               setSubmitError(null);
               setLineErrors({});
+              if (hasIneligible) {
+                setSubmitError("errors.notEligible");
+                return;
+              }
               try {
-                const result = await submitRfq(config.apiUrl, v, files, token);
+                const result = await submitRfq(config.apiUrl, v, files, token, customer !== null);
                 track({ name: "generate_lead", params: { form_type: "rfq", country: v.country, supply_model: v.supplyModel, line_count: v.lines.length } });
                 basket.clear();
                 await navigate(`${PATHS.rfqConfirmation}?${new URLSearchParams({ ref: result.reference })}`);
@@ -155,6 +174,24 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                 })}
               </div>
             </Fieldset>
+            {marketplace && (
+              <div className="flex flex-col gap-4">
+                {hasIneligible && (
+                  <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+                    {t("errors.notEligible")}
+                  </p>
+                )}
+                {/* MKT-02: preparation options travel with the RFQ */}
+                <Fieldset legend={t("forms.prepRequirements")}>
+                  <div className="grid gap-2 sm:grid-cols-3">
+                    {PREP_REQUIREMENTS.map((p) => (
+                      <Choice key={p} card type="checkbox" id={`rfq-prep-${p}`} value={p} label={t(`forms.options.prep.${p}`)} {...register("prepRequirements")} />
+                    ))}
+                  </div>
+                </Fieldset>
+                <Disclaimer>{t("disclaimer.marketplace")}</Disclaimer>
+              </div>
+            )}
             <ContactFields register={register} errors={errors} idPrefix="rfq" />
             <FormSection title={t("rfq.notes")}>
               <Field id="rfq-notes" label={<span className="sr-only">{t("rfq.notes")}</span>} optional>
@@ -188,10 +225,12 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                       <span className="font-mono text-xs text-muted-foreground">
                         {r.line.sku} × {r.line.qty.toLocaleString("en-US")}
                       </span>
-                      {lineErrors[r.line.productId] && (
+                      {lineErrors[r.line.productId] ? (
                         <span role="alert" className="text-xs font-medium text-red-600">
                           {lineErrors[r.line.productId]}
                         </span>
+                      ) : (
+                        notEligible(r.product) && <span className="text-xs font-medium text-red-600">{t("rfq.lineNotEligible", { model: t(`rfq.supplyModels.${selected}`) })}</span>
                       )}
                     </span>
                     <span className="shrink-0 font-semibold text-ink-900">

@@ -15,7 +15,7 @@ export class SubmissionError extends Error {
   }
 }
 
-async function post(apiUrl: string, path: string, payload: unknown, files: File[] = [], turnstileToken?: string): Promise<Response> {
+async function post(apiUrl: string, path: string, payload: unknown, files: File[] = [], turnstileToken?: string, portal = false): Promise<Response> {
   const data = { ...(payload as object), ...(turnstileToken ? { turnstileToken } : {}) };
   const init: RequestInit = files.length
     ? (() => {
@@ -26,6 +26,14 @@ async function post(apiUrl: string, path: string, payload: unknown, files: File[
       })()
     : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) };
   try {
+    if (portal) {
+      const csrf = await fetch(`${apiUrl}/v1/portal/auth/csrf`, { credentials: "include" });
+      const headers = new Headers(init.headers);
+      headers.set("x-csrf-token", ((await csrf.json()) as { csrfToken: string }).csrfToken);
+      const res = await fetch(`${apiUrl}/v1/portal${path}`, { ...init, headers, credentials: "include" });
+      // Session ended meanwhile: still send the request, as a visitor. The spam check hasn't run yet (401 comes first).
+      if (res.status !== 401) return res;
+    }
     return await fetch(`${apiUrl}/v1/public${path}`, init);
   } catch {
     throw new SubmissionError("errors.network");
@@ -51,9 +59,9 @@ export async function submitEnquiry(apiUrl: string, type: ServiceFormType, paylo
   return handle(await post(apiUrl, "/enquiries", { ...(payload as object), type }, files, turnstileToken));
 }
 
-/** POST /v1/public/rfqs (CAT-07). */
-export async function submitRfq(apiUrl: string, payload: unknown, files: File[], turnstileToken?: string) {
-  return handle(await post(apiUrl, "/rfqs", payload, files, turnstileToken));
+/** POST /v1/public/rfqs, or /v1/portal/rfqs when signed in so it appears in the account (CAT-07). */
+export async function submitRfq(apiUrl: string, payload: unknown, files: File[], turnstileToken?: string, signedIn = false) {
+  return handle(await post(apiUrl, "/rfqs", payload, files, turnstileToken, signedIn));
 }
 
 /** POST /v1/public/leads (AI-08). */

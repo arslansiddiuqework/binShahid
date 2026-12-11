@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import type { z } from "zod";
-import { COUNTRIES } from "@binshahid/shared/enums";
+import { COUNTRIES, isOffered } from "@binshahid/shared/enums";
 import { MAX_STORY_SCREENSHOTS, STORY_SERVICES, STORY_STATUSES, storyInputSchema, type StoryInput, type StoryVideo } from "@binshahid/shared/schemas";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
@@ -148,7 +148,7 @@ export function StoriesPage() {
             </div>
             <Field id="st-service" label={t("stories.service")}>
               <select id="st-service" className={selectCls} {...form.register("service")}>
-                {STORY_SERVICES.map((s) => <option key={s} value={s}>{t(`stories.services.${s}`)}</option>)}
+                {STORY_SERVICES.filter((s) => isOffered(s) || s === form.formState.defaultValues?.service).map((s) => <option key={s} value={s}>{t(`stories.services.${s}`)}</option>)}
               </select>
             </Field>
             <Field id="st-country" label={t("stories.country")}>

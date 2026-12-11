@@ -13,7 +13,7 @@
     "security": "Account security",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "comingSoon": "More sections arrive in later phases: quotations, invoices, payments, customers and reports.",
+    "comingSoon": "More sections arrive in later phases: quotations, invoices, payments and reports.",
     "rfqs": "RFQs",
     "enquiries": "Service enquiries",
     "leads": "Chat leads",
@@ -22,7 +22,8 @@
     "faqs": "FAQs",
     "content": "Content",
     "chats": "AI chats",
-    "stories": "Success stories"
+    "stories": "Success stories",
+    "customers": "Customers"
   },
   "auth": {
     "signInTitle": "Sign in to the admin panel",
@@ -61,7 +62,8 @@
       "faqs": "Approved answers shown on service pages and used by the AI assistant.",
       "content": "Edit service pages, About and legal pages.",
       "chats": "Read AI assistant conversations and see which ones were flagged.",
-      "stories": "Client success stories shown on the website, with consent."
+      "stories": "Client success stories shown on the website, with consent.",
+      "customers": "People who signed up on the website."
     },
     "twofaWarning": "Two-factor authentication is off for your account. Turn it on in Account security."
   },
@@ -326,7 +328,8 @@
     "name": "Name",
     "service": "Service",
     "quantity": "Quantity",
-    "message": "Details"
+    "message": "Details",
+    "preparation": "Preparation requested"
   },
   "products": {
     "title": "Products",
@@ -390,13 +393,9 @@
     "services": "Service pages",
     "pages": "Pages",
     "keys": {
-      "amazonFba": "Amazon FBA",
-      "noonFbn": "Noon FBN",
       "china": "China sourcing & shipping",
       "threePl": "3PL services",
       "va": "Virtual assistant",
-      "amazonPl": "Amazon private label",
-      "noonPl": "Noon private label",
       "about": "About us",
       "terms": "Terms & conditions",
       "privacy": "Privacy policy",
@@ -555,5 +554,29 @@
       "private_label_noon": "Noon private label & brand support"
     },
     "consent": "Consent"
+  },
+  "prep": {
+    "labelling": "Labelling",
+    "fnsku_barcode": "FNSKU / barcode",
+    "polybag": "Polybagging",
+    "bundling_kitting": "Bundling / kitting",
+    "repacking": "Repacking",
+    "other": "Other"
+  },
+  "customers": {
+    "title": "Customers",
+    "intro": "People who created an account on the website. Deactivating one logs them out and stops them logging in.",
+    "name": "Name",
+    "contact": "Contact",
+    "location": "Country and address",
+    "email": "Email status",
+    "verified": "Confirmed",
+    "unverified": "Not confirmed",
+    "status": "Account",
+    "active": "Active",
+    "inactive": "Inactive",
+    "joined": "Joined",
+    "search": "Search customers",
+    "searchHint": "Name, email or phone"
   }
 }

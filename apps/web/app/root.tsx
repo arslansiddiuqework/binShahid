@@ -10,6 +10,7 @@ import { ChatWidget } from "~/components/widgets/chat-widget";
 import { CONSENT_COOKIE, CookieBanner } from "~/components/widgets/cookie-banner";
 import { Button } from "~/components/ui/button";
 import { BasketProvider } from "~/lib/basket";
+import { CustomerProvider } from "~/lib/customer";
 import { getPublicConfig } from "~/lib/config.server";
 import { getCountry } from "~/lib/country.server";
 import type { RootData } from "~/lib/root-data";
@@ -85,6 +86,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
   }, []);
 
   return (
+    <CustomerProvider>
     <BasketProvider country={loaderData.country}>
       <a
         href="#main"
@@ -107,6 +109,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
         />
       )}
     </BasketProvider>
+    </CustomerProvider>
   );
 }
 

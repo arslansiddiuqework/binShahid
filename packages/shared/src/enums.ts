@@ -44,6 +44,15 @@ export const SERVICE_FORM_TYPES = [
 ] as const;
 export type ServiceFormType = (typeof SERVICE_FORM_TYPES)[number];
 
+/** Services no longer offered (ADR-016). The values stay valid so existing records still load and display. */
+export const RETIRED_SERVICES = ["private_label_amazon", "private_label_noon"] as const;
+export type RetiredService = (typeof RETIRED_SERVICES)[number];
+export function isOffered<T extends string>(service: T): service is Exclude<T, RetiredService> {
+  return !(RETIRED_SERVICES as readonly string[]).includes(service);
+}
+/** Services a visitor can pick in a form. */
+export const OFFERED_SERVICE_FORM_TYPES = SERVICE_FORM_TYPES.filter(isOffered);
+
 export const MARKETPLACES = ["amazon", "noon"] as const;
 export type Marketplace = (typeof MARKETPLACES)[number];
 

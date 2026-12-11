@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { BadgeCheck, Boxes, CheckCircle2, Handshake, MapPinned, MessageCircle, PackageCheck, Ship, Store } from "lucide-react";
 import { COUNTRIES, COUNTRY_CURRENCY, SUPPLY_MODELS } from "@binshahid/shared/enums";
+import { CATALOGUE_CATEGORIES } from "@binshahid/shared/schemas";
 import type { Route } from "./+types/home";
 import i18n from "~/i18n";
 import { TradeRoutesArt } from "~/components/art/trade-routes";
@@ -23,7 +24,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   const country = await getCountry(request);
   // Home must render even if the API is briefly unreachable: stories and categories fall back to empty.
   const [stories, categories] = await Promise.all([storiesApi.list().catch(() => []), country ? catalogueApi.categories(country).catch(() => []) : Promise.resolve([])]);
-  return { stories: stories.slice(0, 3), categories: categories.filter((c) => (c.count ?? 1) > 0).slice(0, 6) };
+  return { stories: stories.slice(0, 3), categories: categories.length ? categories : CATALOGUE_CATEGORIES };
 }
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -37,7 +38,6 @@ export function meta({ matches }: Route.MetaArgs) {
 
 const HERO_CARDS = [
   { key: "wholesale", to: PATHS.wholesale, icon: Boxes },
-  { key: "marketplace", to: PATHS.amazonFba, icon: PackageCheck },
   { key: "china", to: `${PATHS.china}#enquiry`, icon: Ship },
 ] as const;
 const MODEL_ICONS = { wholesale: Boxes, amazon_fba: PackageCheck, noon_fbn: Store } as const;
@@ -86,7 +86,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <h2 id="hero-cards" className="sr-only">
             {t("home.heroCards.label")}
           </h2>
-          <ul className="grid gap-4 md:grid-cols-3">
+          <ul className="grid gap-4 md:grid-cols-2">
             {HERO_CARDS.map((c) => {
               const Icon = c.icon;
               return (
@@ -124,8 +124,19 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </ul>
       </Section>
 
-      {/* Catalogue: market, supply models and categories in one band */}
+      {/* Product categories with photos (CAT-01) */}
       <Section tone="white">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <SectionHeading title={t("home.categories.title")} body={t("home.categories.body")} />
+          <Button asChild variant="outline" className="w-fit shrink-0">
+            <Link to={PATHS.wholesale}>{t("home.categories.viewAll")}</Link>
+          </Button>
+        </div>
+        <CategoryGrid categories={loaderData.categories} className="mt-8" />
+      </Section>
+
+      {/* Catalogue: market, supply models and categories in one band */}
+      <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
           <div className="flex flex-col gap-6">
             <SectionHeading eyebrow={t("home.countryEyebrow")} title={t("home.countryTitle")} body={t("home.countryBody")} />
@@ -148,7 +159,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 </CountryForm>
               ))}
             </div>
-            <div className="rounded-card bg-sand-50 p-5">
+            <div className="rounded-card border border-sand-200 bg-white p-5">
               <h3 className="text-base font-bold">{t("home.modelsTitle")}</h3>
               <ul className="mt-3 flex flex-col gap-3">
                 {SUPPLY_MODELS.map((m) => {
@@ -167,7 +178,6 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
           <div className="flex flex-col gap-5">
-            {loaderData.categories.length > 0 && <CategoryGrid categories={loaderData.categories} compact />}
             <KeyFiguresBand className="grid-cols-2 lg:grid-cols-2" compact />
             <Button asChild variant="navy" size="lg" className="w-full sm:w-fit">
               <Link to={PATHS.wholesale}>{t("common.browseCatalogue")}</Link>

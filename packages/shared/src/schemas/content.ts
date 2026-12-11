@@ -6,7 +6,7 @@ import { VA_PACKAGE_TIERS } from "../enums.ts";
  * Compliance disclaimers (docs/07-CONTENT-RULES.md) stay fixed in code and can't be edited away.
  * Fields ending in `Html` are rich text and are sanitised by the API before saving.
  */
-export const SERVICE_KEYS = ["amazonFba", "noonFbn", "china", "threePl", "va", "amazonPl", "noonPl"] as const;
+export const SERVICE_KEYS = ["china", "threePl", "va"] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
 export const LEGAL_PAGE_KEYS = ["terms", "privacy", "cookies", "payment-refund"] as const;
 export type LegalPageKey = (typeof LEGAL_PAGE_KEYS)[number];

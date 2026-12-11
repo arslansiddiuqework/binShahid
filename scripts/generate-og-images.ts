@@ -15,7 +15,7 @@ const iconSvg = await readFile(`${root}apps/web/public/brand/icon.svg`, "utf8");
 const logoReversed = await readFile(`${root}apps/web/public/brand/logo-reversed.svg`, "utf8");
 const inter = (await readFile(`${root}apps/web/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2`)).toString("base64");
 
-const SERVICES = ["amazonFba", "noonFbn", "china", "threePl", "va", "amazonPl", "noonPl"] as const;
+const SERVICES = ["china", "threePl", "va"] as const;
 const images: { name: string; eyebrow: string; title: string }[] = [
   { name: "default", eyebrow: en.brand.tagline, title: "Wholesale, Amazon FBA, Noon FBN and sourcing" },
   { name: "wholesale", eyebrow: en.nav.wholesale, title: en.catalogue.title ?? "Wholesale catalogue" },

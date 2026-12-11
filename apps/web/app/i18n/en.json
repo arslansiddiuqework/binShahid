@@ -10,13 +10,9 @@
     "home": "Home",
     "about": "About Us",
     "wholesale": "Wholesale Products",
-    "amazonFba": "Amazon FBA",
-    "noonFbn": "Noon FBN",
     "china": "China Sourcing & Logistics",
     "threePl": "3PL",
     "va": "Virtual Assistant",
-    "amazonPl": "Amazon Private Label",
-    "noonPl": "Noon Private Label & Brand Support",
     "contact": "Contact / Request a Quote",
     "services": "Services",
     "main": "Main navigation",
@@ -73,7 +69,6 @@
     "title": "Please note",
     "indicativePrice": "Prices shown are indicative and subject to confirmation in your final quotation.",
     "marketplace": "Marketplace requirements, approvals and operational acceptance remain subject to Amazon and Noon rules.",
-    "privateLabel": "We do not guarantee brand registry, listing approval or launch outcomes; these decisions are made by the relevant marketplace and authorities.",
     "ledger": "This account record is for business record-keeping and reconciliation and is not a banking service.",
     "payments": "Payments are processed securely by our payment provider. We do not store your card details.",
     "ai": "Our assistant answers from approved information only. For custom quotes, our team will contact you.",
@@ -94,14 +89,16 @@
     "fileType": "Only PDF, JPG, PNG and XLSX files are allowed.",
     "fileSize": "Each file must be 10 MB or smaller.",
     "fileCount": "You can attach up to {{max}} files.",
-    "formErrors": "Please check the highlighted fields."
+    "formErrors": "Please check the highlighted fields.",
+    "passwordMin": "Use at least 10 characters.",
+    "terms": "Please accept the terms to create an account."
   },
   "home": {
     "metaTitle": "BinShahid Nexus — B2B wholesale, FBA, FBN and sourcing, UAE & KSA",
-    "metaDescription": "B2B partner for the UAE and KSA: wholesale supply, Amazon FBA and Noon FBN preparation, China sourcing, virtual assistant and private label support.",
+    "metaDescription": "B2B partner for the UAE and KSA: wholesale supply including Amazon FBA and Noon FBN, China sourcing and virtual assistant support.",
     "heroEyebrow": "Serving UAE and Saudi Arabia",
     "heroTitle": "Wholesale, sourcing and marketplace supply for your business",
-    "heroBody": "Browse country-specific wholesale products, request quotations and get support for Amazon FBA and Noon FBN.",
+    "heroBody": "Browse country-specific wholesale products, including supply for Amazon FBA and Noon FBN, and request a quotation.",
     "heroPrimary": "Get a Quote",
     "heroWhatsapp": "Chat on WhatsApp",
     "heroArtAlt": "Illustration of trade routes from China to the UAE and KSA",
@@ -116,7 +113,7 @@
         "label": "Supply models"
       },
       {
-        "value": "8",
+        "value": "4",
         "label": "Services"
       },
       {
@@ -200,8 +197,6 @@
       "service": "Service",
       "need": "What do you need?",
       "needPlaceholder": "e.g. 500 cartons of kitchen storage boxes for our stores in Riyadh",
-      "quantity": "Quantity",
-      "quantityPlaceholder": "e.g. 500 cartons",
       "submit": "Continue",
       "note": "No obligation. Prices are confirmed in your quotation."
     },
@@ -217,19 +212,19 @@
       "label": "Our main services",
       "wholesale": {
         "title": "Wholesale Supply",
-        "body": "Products by country with clear minimum order quantities.",
+        "body": "Products by country with clear minimum order quantities, supplied to your business or prepared for Amazon FBA and Noon FBN.",
         "cta": "View products"
-      },
-      "marketplace": {
-        "title": "Amazon FBA & Noon FBN",
-        "body": "Supply and preparation requests for eligible products.",
-        "cta": "Learn more"
       },
       "china": {
         "title": "China Sourcing",
         "body": "Supplier sourcing and shipping enquiries to UAE or KSA.",
         "cta": "Send enquiry"
       }
+    },
+    "heroArt": {
+      "wholesale": "Wholesale Supply",
+      "china": "China Sourcing",
+      "va": "Virtual Assistant"
     }
   },
   "about": {
@@ -251,12 +246,10 @@
     "capabilitiesEyebrow": "Capabilities",
     "capabilitiesTitle": "What we can help with",
     "capabilities": [
-      "Wholesale supply of catalogue products for the UAE and KSA",
-      "Preparation of eligible products for Amazon FBA and Noon FBN",
+      "Wholesale supply of catalogue products for the UAE and KSA, including preparation of eligible products for Amazon FBA and Noon FBN",
       "Product and supplier sourcing in China, with logistics to the UAE or KSA",
       "Third-party logistics (coming soon): warehousing, receiving, labelling, pick and pack",
-      "Virtual assistant support for Amazon and Noon stores",
-      "Private label support for Amazon and Noon sellers"
+      "Virtual assistant support for Amazon and Noon stores"
     ],
     "marketsTitle": "Markets we serve",
     "marketsBody": "We work with businesses in two markets only: the United Arab Emirates and the Kingdom of Saudi Arabia.",
@@ -279,127 +272,7 @@
   "services": {
     "wholesale": {
       "cardTitle": "Wholesale Products",
-      "cardBody": "Country-specific catalogue with MOQs, quantity tiers and RFQ basket."
-    },
-    "amazonFba": {
-      "metaTitle": "Amazon FBA preparation and supply | BinShahid Nexus",
-      "metaDescription": "Request eligible products for Amazon FBA in the UAE or KSA, with preparation such as labelling, FNSKU barcodes, polybagging and bundling.",
-      "cardTitle": "Amazon FBA",
-      "cardBody": "Eligible products prepared and labelled for Amazon fulfilment.",
-      "eyebrow": "Amazon FBA",
-      "title": "Supply and preparation for Amazon FBA",
-      "intro": "Choose eligible products from our catalogue and tell us your destination market and preparation needs. We review your request and send a quotation before any supply is confirmed.",
-      "highlightsTitle": "What's included",
-      "highlights": [
-        {
-          "title": "Eligible products only",
-          "body": "Request from products marked as FBA-eligible in our catalogue."
-        },
-        {
-          "title": "Preparation options",
-          "body": "Labelling, FNSKU barcodes, polybagging, bundling and repacking on request."
-        },
-        {
-          "title": "UAE or KSA destination",
-          "body": "Tell us which Amazon marketplace you're sending to."
-        },
-        {
-          "title": "Quoted first",
-          "body": "Every request is reviewed and quoted. Nothing is confirmed automatically."
-        }
-      ],
-      "processTitle": "How an FBA request works",
-      "process": [
-        {
-          "title": "Choose products",
-          "body": "Select eligible products and enter quantities."
-        },
-        {
-          "title": "Tell us your prep needs",
-          "body": "Pick the preparation you need and add any notes."
-        },
-        {
-          "title": "Review and quotation",
-          "body": "Our team checks the details and sends a quotation."
-        },
-        {
-          "title": "Preparation and dispatch",
-          "body": "After acceptance, we prepare and coordinate the shipment."
-        }
-      ],
-      "formTitle": "Request products for Amazon FBA",
-      "formIntro": "Fields marked as required help us quote accurately.",
-      "included": [
-        "Products from our FBA-eligible catalogue",
-        "Preparation to the requirements you share",
-        "Supply for the UAE or KSA marketplace",
-        "An itemised quotation before anything is confirmed"
-      ],
-      "notIncluded": [
-        "Managing your Amazon seller account or listings",
-        "No guarantee of Amazon acceptance, rankings or sales",
-        "Single-order or direct-to-consumer fulfilment"
-      ]
-    },
-    "noonFbn": {
-      "metaTitle": "Noon FBN preparation and supply | BinShahid Nexus",
-      "metaDescription": "Request eligible products for Fulfilled by Noon (FBN) in the UAE or KSA, with labelling, barcode, polybag and bundling preparation.",
-      "cardTitle": "Noon FBN",
-      "cardBody": "Eligible products prepared for Fulfilled by Noon.",
-      "eyebrow": "Noon FBN",
-      "title": "Supply and preparation for Noon FBN",
-      "intro": "Request FBN-eligible products for the UAE or KSA and tell us how they should be prepared. Our team reviews every request and sends a quotation first.",
-      "highlightsTitle": "What's included",
-      "highlights": [
-        {
-          "title": "FBN-eligible products",
-          "body": "Choose from products marked as eligible for Noon FBN."
-        },
-        {
-          "title": "Preparation on request",
-          "body": "Labelling, barcodes, polybagging, bundling and repacking."
-        },
-        {
-          "title": "UAE or KSA",
-          "body": "Send to the Noon marketplace you sell on."
-        },
-        {
-          "title": "Reviewed by our team",
-          "body": "No automatic confirmation — every request is quoted."
-        }
-      ],
-      "processTitle": "How an FBN request works",
-      "process": [
-        {
-          "title": "Choose products",
-          "body": "Select FBN-eligible products and quantities."
-        },
-        {
-          "title": "Share prep requirements",
-          "body": "Tell us the preparation Noon requires for your listing."
-        },
-        {
-          "title": "Review and quotation",
-          "body": "We confirm the details and send a quotation."
-        },
-        {
-          "title": "Preparation and dispatch",
-          "body": "After acceptance, we prepare and coordinate delivery to Noon."
-        }
-      ],
-      "formTitle": "Request products for Noon FBN",
-      "formIntro": "Fields marked as required help us quote accurately.",
-      "included": [
-        "Products from our FBN-eligible catalogue",
-        "Preparation to the requirements you share",
-        "Supply for the UAE or KSA marketplace",
-        "An itemised quotation before anything is confirmed"
-      ],
-      "notIncluded": [
-        "Managing your Noon seller account or listings",
-        "No guarantee of Noon acceptance, rankings or sales",
-        "Single-order or direct-to-consumer fulfilment"
-      ]
+      "cardBody": "Country-specific catalogue with MOQs and RFQ basket, including Amazon FBA and Noon FBN supply."
     },
     "china": {
       "metaTitle": "China sourcing and logistics to the UAE and KSA | BinShahid Nexus",
@@ -665,135 +538,6 @@
         "No guarantee of sales or ranking results"
       ]
     },
-    "amazonPl": {
-      "metaTitle": "Amazon private label support | BinShahid Nexus",
-      "metaDescription": "Amazon private label support: product research, supplier coordination, brand positioning, listing content, packaging and launch preparation.",
-      "cardTitle": "Amazon Private Label",
-      "cardBody": "From product research to launch preparation, as agreed.",
-      "eyebrow": "Amazon private label",
-      "title": "Build your own brand on Amazon",
-      "intro": "We support private label projects from research to launch preparation. The scope is agreed with you and confirmed in your quotation.",
-      "highlightsTitle": "How we support your project",
-      "highlights": [
-        {
-          "title": "Product research",
-          "body": "Explore product ideas and categories with our team."
-        },
-        {
-          "title": "Supplier coordination",
-          "body": "Coordinate with suppliers on samples and production."
-        },
-        {
-          "title": "Brand positioning",
-          "body": "Shape how your brand is presented to customers."
-        },
-        {
-          "title": "Listing content",
-          "body": "Titles, bullet points, descriptions and images briefs."
-        },
-        {
-          "title": "Packaging coordination",
-          "body": "Coordinate packaging and labels with your supplier."
-        },
-        {
-          "title": "Launch preparation",
-          "body": "Prepare listings and stock for launch, as agreed."
-        }
-      ],
-      "processTitle": "Project stages",
-      "process": [
-        {
-          "title": "Discovery",
-          "body": "Your idea, target market and budget range."
-        },
-        {
-          "title": "Proposal",
-          "body": "We agree scope and send a quotation."
-        },
-        {
-          "title": "Development",
-          "body": "Research, suppliers, branding and content."
-        },
-        {
-          "title": "Launch preparation",
-          "body": "Listings and stock readied for Amazon."
-        }
-      ],
-      "formTitle": "Start an Amazon private label enquiry",
-      "formIntro": "Share where you are today — an idea is enough.",
-      "included": [
-        "Product research and supplier coordination",
-        "Brand positioning and listing content",
-        "Packaging coordination and launch preparation"
-      ],
-      "notIncluded": [
-        "No guarantee of brand registry or Amazon approvals",
-        "No guarantee of launch results or sales"
-      ]
-    },
-    "noonPl": {
-      "metaTitle": "Noon private label and brand support | BinShahid Nexus",
-      "metaDescription": "Noon private label and brand support: listing preparation, brand presentation, catalogue content, packaging, labels and brand guidance.",
-      "cardTitle": "Noon Private Label & Brand Support",
-      "cardBody": "Listing, brand presentation and packaging support for Noon.",
-      "eyebrow": "Noon private label & brand support",
-      "title": "Present your brand on Noon with confidence",
-      "intro": "Get help preparing your brand and listings for Noon, from catalogue content to packaging and label coordination.",
-      "highlightsTitle": "How we support your brand",
-      "highlights": [
-        {
-          "title": "Listing preparation",
-          "body": "Prepare product listings for the Noon marketplace."
-        },
-        {
-          "title": "Brand presentation",
-          "body": "Consistent brand content across your catalogue."
-        },
-        {
-          "title": "Catalogue content",
-          "body": "Titles, attributes and descriptions for each product."
-        },
-        {
-          "title": "Packaging and labels",
-          "body": "Coordinate packaging and label details with suppliers."
-        },
-        {
-          "title": "Brand requirement guidance",
-          "body": "Guidance on Noon brand requirements you'll need to meet."
-        }
-      ],
-      "processTitle": "Project stages",
-      "process": [
-        {
-          "title": "Discovery",
-          "body": "Your brand, products and target market."
-        },
-        {
-          "title": "Proposal",
-          "body": "We agree the scope and send a quotation."
-        },
-        {
-          "title": "Preparation",
-          "body": "Content, brand presentation and packaging coordination."
-        },
-        {
-          "title": "Ready for Noon",
-          "body": "Listings prepared for submission, as agreed."
-        }
-      ],
-      "formTitle": "Start a Noon private label enquiry",
-      "formIntro": "Share where you are today — an idea is enough.",
-      "included": [
-        "Listing and catalogue content preparation",
-        "Brand presentation",
-        "Packaging and label coordination",
-        "Guidance on Noon brand requirements"
-      ],
-      "notIncluded": [
-        "No guarantee of Noon approvals",
-        "No guarantee of launch results or sales"
-      ]
-    },
     "threePlServices": {
       "warehousing": "Warehousing",
       "storage": "Storage",
@@ -957,12 +701,10 @@
       },
       "service": {
         "general": "General / not sure",
-        "fba_fbn": "Amazon FBA or Noon FBN",
+        "fba_fbn": "Wholesale products (including Amazon FBA / Noon FBN)",
         "china": "China sourcing & logistics",
         "3pl": "3PL",
-        "va": "Virtual assistant",
-        "private_label_amazon": "Amazon private label",
-        "private_label_noon": "Noon private label & brand support"
+        "va": "Virtual assistant"
       },
       "vaPackage": {
         "basic": "Basic",
@@ -989,7 +731,7 @@
   },
   "contact": {
     "metaTitle": "Contact BinShahid Nexus / Request a Quote",
-    "metaDescription": "Contact BinShahid Nexus or request a quotation for wholesale supply, FBA, FBN, sourcing, VA or private label, or ask about our upcoming 3PL services.",
+    "metaDescription": "Contact BinShahid Nexus or request a quotation for wholesale supply, China sourcing or virtual assistant support, or ask about our upcoming 3PL services.",
     "eyebrow": "Contact / Request a Quote",
     "title": "Let's talk about your requirement",
     "intro": "Send us a message or request a quote. For quick questions, WhatsApp is the fastest way to reach our team.",
@@ -1006,10 +748,10 @@
   },
   "catalogue": {
     "metaTitle": "Wholesale products catalogue | BinShahid Nexus",
-    "metaDescription": "Browse wholesale products available in the UAE or KSA with minimum order quantities, then add them to your RFQ basket for a quotation.",
+    "metaDescription": "Wholesale products for the UAE or KSA with minimum order quantities, including Amazon FBA and Noon FBN supply. Request a quotation.",
     "eyebrow": "Wholesale products",
     "title": "Wholesale catalogue",
-    "intro": "Browse products available in your market, check minimum order quantities and add them to your RFQ basket.",
+    "intro": "Browse products available in your market, for your business, Amazon FBA or Noon FBN. Check minimum order quantities and add them to your RFQ basket.",
     "search": "Search by name or SKU",
     "searchButton": "Search",
     "allCategories": "All categories",
@@ -1073,7 +815,13 @@
       },
       "note": "Marketplace acceptance depends on Amazon's and Noon's own rules. We don't offer single-order fulfilment."
     },
-    "stockIn": "{{status}} in {{country}}"
+    "stockIn": "{{status}} in {{country}}",
+    "supply": {
+      "label": "Supply model",
+      "all": "All products",
+      "amazon_fba": "Amazon FBA eligible",
+      "noon_fbn": "Noon FBN eligible"
+    }
   },
   "product": {
     "sku": "SKU",
@@ -1154,7 +902,8 @@
     "confirmBody": "Our sales team will review your RFQ and send a quotation. Keep your reference number for any follow-up.",
     "statusNew": "Status: New",
     "noBasket": "Your basket is empty. Add products before submitting an RFQ.",
-    "perUnit": "{{price}} per unit"
+    "perUnit": "{{price}} per unit",
+    "lineNotEligible": "Not eligible for {{model}}"
   },
   "legal": {
     "draft": "Draft",
@@ -1212,7 +961,6 @@
     "topicsTitle": "Popular topics",
     "topics": {
       "wholesale": "Wholesale and MOQs",
-      "fba": "Amazon FBA / Noon FBN",
       "china": "China sourcing",
       "threePl": "3PL (coming soon)"
     },
@@ -1254,7 +1002,8 @@
     "rateLimited": "Too many submissions from your connection. Please wait a few minutes and try again.",
     "invalid": "Some details need attention. Check the form and try again.",
     "submit": "Something went wrong while sending. Please try again or contact us on WhatsApp.",
-    "basketChanged": "Some products in your basket need attention — see the notes next to them."
+    "basketChanged": "Some products in your basket need attention — see the notes next to them.",
+    "notEligible": "Some products in your basket aren't eligible for this supply model. Choose another model or remove them from your basket."
   },
   "priceGate": {
     "heading": "Pricing",
@@ -1263,7 +1012,8 @@
     "quote": "Get a Quote",
     "whatsapp": "WhatsApp",
     "assistant": "Ask AI Assistant",
-    "whatsappMessage": "Hello, I'd like a quotation for {{product}}."
+    "whatsappMessage": "Hello, I'd like a quotation for {{product}}.",
+    "login": "Log in to see prices"
   },
   "social": {
     "label": "Social media",
@@ -1306,6 +1056,112 @@
       "va": "Virtual assistant",
       "private_label_amazon": "Amazon private label",
       "private_label_noon": "Noon private label & brand support"
+    }
+  },
+  "account": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone number",
+    "country": "Country",
+    "address": "Address",
+    "password": "Password",
+    "newPassword": "Create a password",
+    "passwordHint": "At least 10 characters.",
+    "show": "Show",
+    "hide": "Hide",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "google": "Continue with Google",
+    "or": "or",
+    "and": "and",
+    "terms": "I agree to the",
+    "termsLink": "Terms",
+    "privacyLink": "Privacy Policy",
+    "loading": "Loading your account…",
+    "logout": "Log out",
+    "resend": "Send the confirmation email again",
+    "resent": "If that address needs confirming, a new email is on its way. Check your inbox.",
+    "login": {
+      "metaTitle": "Log in | BinShahid Nexus",
+      "title": "Log in",
+      "intro": "See wholesale prices and follow your requests.",
+      "submit": "Log in",
+      "cta": "Log in",
+      "orSignup": "Log in or sign up",
+      "forgot": "Forgot your password?",
+      "noAccount": "New here?"
+    },
+    "signup": {
+      "metaTitle": "Create an account | BinShahid Nexus",
+      "title": "Create your account",
+      "intro": "For businesses in the UAE and KSA. See wholesale prices and follow your requests.",
+      "submit": "Create account",
+      "cta": "Create an account",
+      "haveAccount": "Already have an account?"
+    },
+    "googleDetails": {
+      "title": "One last step",
+      "intro": "You're signing up as {{email}}. Add your details to finish."
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "body": "We sent a message to {{email}}. Open it and click the link to confirm your address.",
+      "spam": "The link works for 24 hours. If you can't see the email, check your spam folder."
+    },
+    "verify": {
+      "metaTitle": "Confirm your email | BinShahid Nexus",
+      "title": "Confirm your email",
+      "body": "One click and your account is ready.",
+      "submit": "Confirm my email"
+    },
+    "forgot": {
+      "metaTitle": "Reset your password | BinShahid Nexus",
+      "title": "Reset your password",
+      "intro": "Enter your email and we'll send you a link to choose a new password.",
+      "submit": "Send the link",
+      "sent": "If that email has an account, a reset link is on its way. It works for 1 hour."
+    },
+    "reset": {
+      "metaTitle": "Choose a new password | BinShahid Nexus",
+      "title": "Choose a new password",
+      "intro": "You'll be logged out on all devices.",
+      "submit": "Save new password",
+      "again": "Send me a new link",
+      "done": "Your password has been changed. Log in with the new one."
+    },
+    "page": {
+      "metaTitle": "My account | BinShahid Nexus",
+      "title": "Hello, {{name}}",
+      "link": "My account",
+      "welcome": "Your email is confirmed and your account is ready."
+    },
+    "rfqs": {
+      "title": "My requests",
+      "empty": "You haven't sent any requests from this account yet.",
+      "products_one": "{{count}} product",
+      "products_other": "{{count}} products",
+      "status": {
+        "new": "New",
+        "under_review": "Under Review",
+        "quotation_sent": "Quotation Sent",
+        "accepted": "Accepted",
+        "closed": "Closed"
+      }
+    },
+    "details": {
+      "title": "My details",
+      "submit": "Save changes",
+      "saved": "Your details have been saved."
+    },
+    "errors": {
+      "credentials": "Email or password is incorrect.",
+      "notVerified": "Confirm your email address before logging in. Check your inbox for our email.",
+      "signedOut": "Your session has ended. Log in again.",
+      "link": "This link is invalid or has expired. Ask for a new one.",
+      "google": "Google sign-in didn't work. Try again or use your email and password.",
+      "googleUnavailable": "Google sign-in isn't available yet. Use your email and password.",
+      "generic": "Something went wrong. Please try again."
     }
   }
 }

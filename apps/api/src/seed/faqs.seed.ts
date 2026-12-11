@@ -84,42 +84,6 @@ export const SEED_FAQS: { question: string; answer: string; category: FaqCategor
     "order": 2
   },
   {
-    "question": "Can you get my brand registered?",
-    "answer": "Brand registry is decided by Amazon and the relevant authorities. We can help you prepare, but the outcome is theirs to decide.",
-    "category": "private_label_amazon",
-    "order": 0
-  },
-  {
-    "question": "Do I need a product idea first?",
-    "answer": "No. You can start with a category or goal and we'll research options with you.",
-    "category": "private_label_amazon",
-    "order": 1
-  },
-  {
-    "question": "What does it cost?",
-    "answer": "Private label projects are quoted after we agree the scope.",
-    "category": "private_label_amazon",
-    "order": 2
-  },
-  {
-    "question": "Will Noon approve my brand?",
-    "answer": "Approvals are decided by Noon under its rules. We help you understand and prepare for its brand requirements.",
-    "category": "private_label_noon",
-    "order": 0
-  },
-  {
-    "question": "Can you help with packaging?",
-    "answer": "Yes. We coordinate packaging and label details with your supplier.",
-    "category": "private_label_noon",
-    "order": 1
-  },
-  {
-    "question": "Do you work with brands in both markets?",
-    "answer": "Yes, we support sellers in the UAE and KSA.",
-    "category": "private_label_noon",
-    "order": 2
-  },
-  {
     "question": "Which countries do you serve?",
     "answer": "We serve businesses in the United Arab Emirates and the Kingdom of Saudi Arabia only.",
     "category": "general",

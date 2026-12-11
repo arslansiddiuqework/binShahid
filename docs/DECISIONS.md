@@ -126,3 +126,25 @@
   - API + worker run on Render from `docker/api.Dockerfile` (`render.yaml`), with Render Key Value as Redis (`noeviction`, private network). Railway was rejected because its builder needs service-specific cache-mount IDs in the Dockerfile.
   - MongoDB on Atlas, files on Cloudflare R2. Domains: `binshahidnexus.com`, `admin.`, `api.`.
 - **Consequence:** `docs/DEPLOYMENT.md` holds the steps and env vars. Render Key Value is Valkey (Redis-compatible); BullMQ supports it.
+
+## ADR-016 — Amazon FBA and Noon FBN are part of Wholesale Products; private label removed (11 Dec 2026)
+- **Status:** Accepted (owner request, 11 Dec 2026). Changes PAGE-06, PAGE-08, MKT-01 and MKT-02; removes PL-01 to PL-04.
+- **Context:** The owner doesn't want separate Amazon FBA and Noon FBN services: they are ways of buying wholesale products.
+- **Decisions:**
+  - The two pages, menu items, home cards and CMS entries are removed; navigation has 7 labels. `/amazon-fba` and `/noon-fbn` redirect (301) to `/wholesale-products?supply=…`.
+  - Wholesale Products gets an "Amazon FBA eligible / Noon FBN eligible" filter, the wholesale and FBA/FBN FAQs, and keeps the supply-model comparison.
+  - The three supply models are unchanged. The RFQ form asks for preparation options when Amazon FBA or Noon FBN is chosen, and the server rejects products that aren't eligible. This replaces the separate request form.
+  - Private label (Amazon and Noon) is no longer offered: pages, menu and footer links, cards, form options and CMS entries are removed, and its FAQs are hidden from the site and the AI assistant. Old URLs redirect to Contact. Existing enquiries and leads still show in the admin.
+- **Consequence:** the `fba_fbn` enquiry type stays in the API and admin so existing enquiries, FAQs and stories still work. Old CMS documents stay in the database but are hidden.
+
+## ADR-017 — Customer accounts (T2.14, 11 Dec 2026)
+- **Status:** Accepted (owner request, 11 Dec 2026). Covers CUST-03 and the login half of SEC-01; the finance portal (T3.08, Q-04) is separate.
+- **Decisions:**
+  - Sign-up asks for first name, last name, email, phone, country (UAE or KSA) and address, plus a password (10+ characters) and the terms. The account works once the emailed link is confirmed; signing in with Google counts as confirmation because Google has verified the address.
+  - "Continue with Google" is an authorization code flow with PKCE, state and nonce, run by the API behind `adapters/google` (no new package). The button is hidden on the live site until `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set. Redirect URI: `<API_URL>/v1/portal/auth/google/callback`.
+  - Signing in with Google for an unconfirmed email/password account removes that password and its links, so nobody can prepare an account under someone else's address.
+  - Sessions: a separate httpOnly cookie limited to `/v1/portal`, stored in Redis under `sess:customer:`, 7 days. A password reset or deactivation ends every session at once (`sessionVersion`).
+  - Register, resend and forgot-password always answer the same, so they don't reveal who has an account.
+  - Emailed tokens travel in the URL fragment (`#token=`), are stored as SHA-256 hashes, work once, and expire after 24 hours (verify) or 1 hour (reset). Confirming needs a click, so mail scanners can't use the link up.
+  - Prices load in the browser after sign-in (`/v1/portal/catalogue/products`); server-rendered pages never contain them (CAT-02).
+- **Consequence:** live sign-up needs a real email provider; Render still runs `EMAIL_PROVIDER=mock`, which sends nothing.

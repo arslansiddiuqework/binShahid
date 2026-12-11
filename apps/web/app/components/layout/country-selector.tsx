@@ -58,7 +58,7 @@ export function CountrySelector({ tone = "dark" }: { tone?: "dark" | "light" }) 
         aria-label={`${t("country.label")}: ${country ? t(`country.${country}`) : t("country.notSet")}`}
       >
         {country ? <Flag country={country} /> : <Globe2 className="size-4" aria-hidden="true" />}
-        <span className="hidden sm:inline">{country ? t(`country.${country}`) : t("country.notSet")}</span>
+        <span className="hidden sm:inline lg:hidden xl:inline">{country ? t(`country.${country}`) : t("country.notSet")}</span>
         {country && <span className="hidden text-muted-foreground sm:inline lg:hidden xl:inline">· {COUNTRY_CURRENCY[country]}</span>}
         <ChevronDown className="size-4 opacity-70" aria-hidden="true" />
       </DM.Trigger>

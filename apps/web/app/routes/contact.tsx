@@ -25,13 +25,11 @@ export default function Contact() {
   const { t } = useTranslation();
   const { config } = useRootData();
   const hasWa = config.whatsappNumber.length > 0;
-  // A2: the home page quick quote arrives as ?service=&need=&qty= and pre-fills the general enquiry.
+  // A2: the home page quick quote arrives as ?service=&need= and pre-fills the general enquiry.
   const [params] = useSearchParams();
   const qs = params.get("service");
   const service = qs && (QUICK_QUOTE_SERVICES as readonly string[]).includes(qs) && (SERVICE_FORM_TYPES as readonly string[]).includes(qs) ? (qs as ServiceFormType) : "general";
-  const need = (params.get("need") ?? "").trim().slice(0, 1500);
-  const qty = (params.get("qty") ?? "").trim().slice(0, 120);
-  const prefill = need ? (qty ? `${need}\n\n${t("forms.quantity")}: ${qty}` : need) : "";
+  const prefill = (params.get("need") ?? "").trim().slice(0, 1500);
 
   return (
     <>

@@ -1,4 +1,5 @@
-import type { Country } from "@binshahid/shared/enums";
+import { trusted } from "mongoose";
+import { RETIRED_SERVICES, type Country } from "@binshahid/shared/enums";
 import type { FaqCategory, FaqInput, PublicFaq } from "@binshahid/shared/schemas";
 import { cacheKey, type Cache } from "../../lib/cache.ts";
 import { notFound } from "../../lib/errors.ts";
@@ -18,7 +19,7 @@ export function createFaqsService(cache: Cache) {
   const toPublic = (f: LeanFaq): PublicFaq => ({ id: String(f._id), question: f.question, answer: f.answer, category: f.category });
 
   async function publishedAll(): Promise<LeanFaq[]> {
-    return cache.getOrSet(cacheKey("faqs", "published"), 300, async () => (await FaqModel.find({ status: "published" }).sort({ category: 1, order: 1, createdAt: 1 }).lean()) as unknown as LeanFaq[]);
+    return cache.getOrSet(cacheKey("faqs", "published"), 300, async () => (await FaqModel.find({ status: "published", category: trusted({ $nin: [...RETIRED_SERVICES] }) }).sort({ category: 1, order: 1, createdAt: 1 }).lean()) as unknown as LeanFaq[]);
   }
 
   return {

@@ -49,7 +49,7 @@ describe("SEO tags (T1.15, TECH-01)", () => {
   });
 
   it("has a generated share image for every OgImage key", () => {
-    const keys: OgImage[] = ["default", "wholesale", "about", "contact", "stories", "amazonFba", "noonFbn", "china", "threePl", "va", "amazonPl", "noonPl"];
+    const keys: OgImage[] = ["default", "wholesale", "about", "contact", "stories", "china", "threePl", "va"];
     for (const k of keys) expect(existsSync(join(__dirname, "../public/og", `${k}.jpg`)), k).toBe(true);
     expect(existsSync(join(__dirname, "../public/og/logo.png"))).toBe(true);
   });

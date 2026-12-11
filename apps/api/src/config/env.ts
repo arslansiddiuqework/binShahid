@@ -41,6 +41,9 @@ const baseSchema = z.object({
   NOTIFY_EMAILS: csv,
   /** Required in production: without it every public form and chat spam check would pass. */
   TURNSTILE_SECRET_KEY: z.string().optional(),
+  /** "Continue with Google" for customers; hidden when either is empty. */
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
   CUSTOMER_SESSION_COOKIE: z.string().default("bst_customer"),
 
   // Adapters (T0.07) — every third party sits behind an interface with a mock.

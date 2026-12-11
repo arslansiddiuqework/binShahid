@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import type { z } from "zod";
-import { COUNTRIES } from "@binshahid/shared/enums";
+import { COUNTRIES, isOffered } from "@binshahid/shared/enums";
 import { FAQ_CATEGORIES, FAQ_STATUSES, faqInputSchema, type FaqInput } from "@binshahid/shared/schemas";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
@@ -83,7 +83,7 @@ export function FaqsPage() {
             </Field>
             <Field id="faq-cat" label={t("faqs.category")}>
               <select id="faq-cat" className="h-10 rounded-xl border border-input bg-card px-3 text-sm" {...form.register("category")}>
-                {FAQ_CATEGORIES.map((c) => <option key={c} value={c}>{t(`faqs.categories.${c}`)}</option>)}
+                {FAQ_CATEGORIES.filter((c) => isOffered(c) || c === form.formState.defaultValues?.category).map((c) => <option key={c} value={c}>{t(`faqs.categories.${c}`)}</option>)}
               </select>
             </Field>
             <Field id="faq-status" label={t("faqs.status")}>

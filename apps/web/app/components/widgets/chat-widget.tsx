@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Bot, CheckCircle2, Loader2, MessageCircle, MessagesSquare, SendHorizontal, X } from "lucide-react";
 import type { z } from "zod";
-import { COUNTRIES, SERVICE_FORM_TYPES } from "@binshahid/shared/enums";
+import { COUNTRIES, OFFERED_SERVICE_FORM_TYPES } from "@binshahid/shared/enums";
 import { chatLeadSchema } from "@binshahid/shared/schemas";
 import { Button } from "~/components/ui/button";
 import { Choice, Field, Input, Select, Textarea } from "~/components/ui/field";
@@ -113,7 +113,6 @@ export function ChatWidget() {
 
   const topics = [
     { key: "wholesale", to: PATHS.wholesale },
-    { key: "fba", to: PATHS.amazonFba },
     { key: "china", to: PATHS.china },
     { key: "threePl", to: PATHS.threePl },
   ] as const;
@@ -245,7 +244,7 @@ export function ChatWidget() {
                   </Field>
                   <Field id="lead-service" label={t("forms.service")}>
                     <Select id="lead-service" {...register("service")}>
-                      {SERVICE_FORM_TYPES.map((s) => (
+                      {OFFERED_SERVICE_FORM_TYPES.map((s) => (
                         <option key={s} value={s}>
                           {t(`forms.options.service.${s}`)}
                         </option>

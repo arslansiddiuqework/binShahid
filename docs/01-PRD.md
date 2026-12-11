@@ -19,9 +19,9 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | PAGE-03 | MUST | P1 | Dedicated service pages with description, process steps and enquiry form | Each service page has hero, description, numbered process steps, FAQs block, service-specific enquiry form |
 | PAGE-04 | MUST | P1 | Responsive desktop / tablet / mobile | Passes visual check at 375px, 768px, 1280px; Lighthouse mobile ≥ 90 performance & accessibility |
 | PAGE-05 | MUST | P1 | English launch; Arabic later | All strings via i18n; layout uses logical CSS (start/end) so `dir="rtl"` works; CMS localization enabled with `en` only |
-| PAGE-06 | MUST | P1 | Main navigation, exactly: Home, About Us, Wholesale Products, Amazon FBA, Noon FBN, China Sourcing & Logistics, 3PL, Virtual Assistant, Amazon Private Label, Noon Private Label & Brand Support, Contact / Request a Quote | Nav labels match exactly; mobile menu; grouped "Services" dropdown allowed on small screens but labels unchanged |
+| PAGE-06 | MUST | P1 | Main navigation, exactly: Home, About Us, Wholesale Products, China Sourcing & Logistics, 3PL, Virtual Assistant, Contact / Request a Quote | Nav labels match exactly; mobile menu; grouped "Services" dropdown allowed on small screens but labels unchanged |
 | PAGE-07 | SHOULD | P1 | Legal pages: Terms, Privacy, Cookies, Payment & Refund terms | Linked in footer; CMS-editable |
-| PAGE-08 | SHOULD | P1 | Home page | Hero, services grid (9 tiles: Wholesale Products, the 7 service pages, and Contact / Request a Quote), country selector CTA, how-it-works, trust/capabilities, WhatsApp CTA, enquiry CTA |
+| PAGE-08 | SHOULD | P1 | Home page | Hero, services grid (4 tiles: Wholesale Products, which includes Amazon FBA and Noon FBN, plus China Sourcing & Logistics, 3PL and Virtual Assistant), country selector CTA, how-it-works, trust/capabilities, WhatsApp CTA, enquiry CTA |
 | PAGE-09 | MUST | P1 | 3PL page shown as "Coming Soon" in Phase 1 (3PL is built in Phase 2) | 3PL nav label unchanged; page shows a Coming Soon notice, the planned services and Contact / WhatsApp CTAs; no 3PL form or rates |
 | SOC-01 | MUST | P1 | Social media links: Facebook, Instagram, LinkedIn in header/footer and on the Contact page, managed by admin | URLs in `site-settings`; an empty link is hidden; links open in a new tab with `rel="noopener noreferrer"` and an accessible label |
 | STORY-01 | MUST | P1 | Client Success Stories section: videos and screenshots (incl. account/sales screenshots), playable on the page | Stories list section on Home + `/success-stories` page with a story detail; video plays inline |
@@ -94,16 +94,16 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
-| MKT-01 | MUST | P2 | Request eligible products for Amazon FBA or Noon FBN | Products have `fbaEligible` / `fbnEligible` flags; request form lists only eligible ones |
-| MKT-02 | MUST | P2 | FBA/FBN form fields: marketplace, destination country, product/SKU, quantities, preparation requirements | All fields present and validated; prep requirements = checkboxes (labelling, FNSKU, polybag, bundling, other) + notes |
+| MKT-01 | MUST | P2 | Request eligible products for Amazon FBA or Noon FBN | Products have `fbaEligible` / `fbnEligible` flags; the wholesale catalogue filters by eligibility; an RFQ with that supply model accepts only eligible products (ADR-016) |
+| MKT-02 | MUST | P2 | FBA/FBN request fields, part of the RFQ: marketplace (the supply model), destination country, product/SKU, quantities, preparation requirements | All fields present and validated; prep requirements = checkboxes (labelling, FNSKU, polybag, bundling, other) + notes |
 | MKT-03 | MUST | P2 | Admin reviews and issues quotation before work/supply confirmed | Request follows RFQ statuses; no auto-confirmation |
-| MKT-04 | MUST | P1 | Disclaimer: marketplace requirements, approvals and acceptance subject to Amazon/Noon rules | Shown on FBA/FBN pages and forms |
+| MKT-04 | MUST | P1 | Disclaimer: marketplace requirements, approvals and acceptance subject to Amazon/Noon rules | Shown on the wholesale page (supply-model section), eligible product pages and the RFQ form |
 | CHN-01 | MUST | P1 | Request China product/supplier sourcing and logistics to UAE or KSA | Form on China page |
 | CHN-02 | MUST | P1 | Fields: product type, supplier/origin city (if known), destination country/city/warehouse/port, cartons, dimensions, gross weight, preferred shipping method | All present; shipping method = Sea / Air / Express courier / Not sure |
 | CHN-03 | MUST | P2 | Quotation can itemise: product cost, China local charges, freight, optional insurance, destination charges, duties/taxes, final delivery | Quotation line type enum includes all 7; optional lines can be excluded |
 | CHN-04 | MUST | P1 | Only advertise services actually provided; don't promise customs brokerage, insurance or door-to-door unless available | Admin feature flags `offersCustomsBrokerage`, `offersInsurance`, `offersDoorToDoor` (default **off**) control copy and form options |
 | VA-04 | SHOULD | P1 | VA enquiry form | Fields: marketplace(s), services needed, no. of SKUs/listings, preferred package, notes |
-| PL-04 | SHOULD | P1 | Private label enquiry forms (Amazon / Noon) | Fields: product idea/category, target marketplace & country, budget range, stage, notes |
+| PL-04 | REMOVED (ADR-016) | – | Private label enquiry forms (Amazon / Noon) | Fields: product idea/category, target marketplace & country, budget range, stage, notes |
 | TPL-06 | SHOULD | P2 | 3PL enquiry form (P1 page is Coming Soon, no form) | Fields: country, products/SKUs, monthly volume (units/cartons/pallets), services needed, start date |
 | FORM-01 | SHOULD | P1 | All forms: common contact block (name, company, country UAE/KSA, email, phone/WhatsApp), consent checkbox, Turnstile, optional file upload | Spam-protected; files ≤10 MB, PDF/JPG/PNG/XLSX only |
 
@@ -124,9 +124,9 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 | VA-01 | MUST | P1 | Services: Amazon & Noon account support, listing creation & optimisation, SEO content, catalogue management, store operations, customer/order support | Listed on VA page |
 | VA-02 | MUST | P1 | Three packages based on the client's budget: **Basic, Standard, Premium**, each with inclusions, monthly price and conditions; anything else → custom quotation request | Exactly 3 package cards (CMS) + "Request a custom quote" CTA; prices `[PLACEHOLDER]` until Q-03 |
 | VA-03 | MUST | P1 | Admin manages descriptions, package inclusions, prices, FAQs | Editable in CMS |
-| PL-01 | MUST | P1 | Amazon PL: product research, supplier coordination, brand positioning, listing content, packaging coordination, launch preparation as agreed | Content on page |
-| PL-02 | MUST | P1 | Noon PL & Brand Support: listing preparation, brand presentation, catalogue content, packaging/label coordination, guidance on Noon brand requirements | Content on page |
-| PL-03 | MUST | P1 | No guarantee of brand registry, listing approval or launch outcomes | Disclaimer on both PL pages; content lint for "guarantee" |
+| PL-01 | REMOVED (ADR-016) | – | Amazon PL: product research, supplier coordination, brand positioning, listing content, packaging coordination, launch preparation as agreed | Content on page |
+| PL-02 | REMOVED (ADR-016) | – | Noon PL & Brand Support: listing preparation, brand presentation, catalogue content, packaging/label coordination, guidance on Noon brand requirements | Content on page |
+| PL-03 | REMOVED (ADR-016) | – | No guarantee of brand registry, listing approval or launch outcomes | Disclaimer on both PL pages; content lint for "guarantee" |
 
 ## 7. Customers, ledger & accounts (PDF §9)
 
@@ -160,7 +160,7 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
-| AI-01 | MUST | P1 (FAQ) / P4 (pricing) | Answer questions on services, product availability, wholesale process, MOQ, FBA, FBN, China sourcing/logistics, 3PL, VA, private label | Chat widget on all pages |
+| AI-01 | MUST | P1 (FAQ) / P4 (pricing) | Answer questions on services, product availability, wholesale process, MOQ, FBA, FBN, China sourcing/logistics, 3PL, VA | Chat widget on all pages |
 | AI-02 | MUST | P1 basic / P4 full | Admin FAQ library: add, edit, publish, unpublish questions & approved answers | Only published FAQs reachable by AI |
 | AI-03 | MUST | P4 | Rate-card DB: service, country, currency, pricing unit, minimum charge, quantity tier, conditions | Same model as TPL-03 |
 | AI-04 | MUST | P4 | Seed example 3PL items: storage per pallet/CBM/month, inbound receiving per carton/shipment, labelling per unit, FNSKU/barcode per unit, bundling/kitting per set, repacking per unit, pick & pack per order | Seeded **unpublished** with placeholder prices |

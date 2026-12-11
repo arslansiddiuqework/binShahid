@@ -1,12 +1,13 @@
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Check, FileCheck2, Minus, Plane, Ship, Container } from "lucide-react";
-import { SERVICE_FORM_TYPES, SUPPLY_MODELS } from "@binshahid/shared/enums";
+import { OFFERED_SERVICE_FORM_TYPES, SUPPLY_MODELS } from "@binshahid/shared/enums";
+import { CATALOGUE_CATEGORIES } from "@binshahid/shared/schemas";
 import type { PublicCategory, ServiceContent } from "@binshahid/shared/schemas";
 import { CATEGORY_ICONS } from "~/components/art/product-image";
 import { Disclaimer, SectionHeading } from "~/components/sections/sections";
 import { Button } from "~/components/ui/button";
-import { Field, Input, Select, Textarea } from "~/components/ui/field";
+import { Field, Select, Textarea } from "~/components/ui/field";
 import { cn } from "~/lib/cn";
 import { useRootData } from "~/lib/root-data";
 import { PATHS } from "~/lib/site";
@@ -224,7 +225,7 @@ export function SupplyModelCompare() {
 }
 
 /** Service options for the quick quote: every enquiry type except 3PL, which is "coming soon" (PAGE-09). */
-export const QUICK_QUOTE_SERVICES = SERVICE_FORM_TYPES.filter((s) => s !== "3pl");
+export const QUICK_QUOTE_SERVICES = OFFERED_SERVICE_FORM_TYPES.filter((s) => s !== "3pl");
 
 /**
  * A2: quick quote. A plain GET form to the Contact page, which pre-fills the general enquiry
@@ -241,20 +242,15 @@ export function QuickQuote() {
         </h2>
         <p className="mt-1.5 text-sm text-body">{t(`${k}.body`)}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="qq-service" label={t(`${k}.service`)}>
-          <Select id="qq-service" name="service" defaultValue="general">
-            {QUICK_QUOTE_SERVICES.map((sv) => (
-              <option key={sv} value={sv}>
-                {t(`forms.options.service.${sv}`)}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Field id="qq-qty" label={t(`${k}.quantity`)} optional>
-          <Input id="qq-qty" name="qty" maxLength={120} placeholder={t(`${k}.quantityPlaceholder`)} />
-        </Field>
-      </div>
+      <Field id="qq-service" label={t(`${k}.service`)}>
+        <Select id="qq-service" name="service" defaultValue="general">
+          {QUICK_QUOTE_SERVICES.map((sv) => (
+            <option key={sv} value={sv}>
+              {t(`forms.options.service.${sv}`)}
+            </option>
+          ))}
+        </Select>
+      </Field>
       <Field id="qq-need" label={t(`${k}.need`)}>
         <Textarea id="qq-need" name="need" rows={3} required maxLength={1500} placeholder={t(`${k}.needPlaceholder`)} />
       </Field>
@@ -268,41 +264,45 @@ export function QuickQuote() {
   );
 }
 
-/** A7: categories grid linking into the catalogue (CAT-01). Shown once the visitor has chosen a market. */
-export function CategoryGrid({ categories, compact }: { categories: PublicCategory[]; compact?: boolean }) {
+const CATEGORY_PHOTOS: readonly string[] = CATALOGUE_CATEGORIES.map((c) => c.slug);
+
+/**
+ * A7: category photo tiles linking into the catalogue (CAT-01). `count` shows only once a market is chosen.
+ * Photos live in /public/categories/<slug>.jpg; a category without one shows its icon.
+ */
+export function CategoryGrid({ categories, active, className }: { categories: readonly PublicCategory[]; active?: string | null; className?: string }) {
   const { t } = useTranslation();
-  const k = "home.categories";
+  const [params] = useSearchParams();
   return (
-    <div>
-      {compact ? (
-        <h3 className="text-base font-bold">{t(`${k}.title`)}</h3>
-      ) : (
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow={t(`${k}.eyebrow`)} title={t(`${k}.title`)} body={t(`${k}.body`)} />
-          <Button asChild variant="outline" className="w-fit shrink-0">
-            <Link to={PATHS.wholesale}>{t(`${k}.viewAll`)}</Link>
-          </Button>
-        </div>
-      )}
-      {categories.length > 0 && (
-        <ul className={cn("grid grid-cols-2 gap-3", compact ? "mt-3 sm:grid-cols-3" : "mt-8 md:grid-cols-3 lg:grid-cols-6")}>
-          {categories.map((c) => {
-            const Icon = CATEGORY_ICONS[c.icon] ?? CATEGORY_ICONS.box;
-            return (
-              <li key={c.slug}>
-                <Link
-                  to={`${PATHS.wholesale}?${new URLSearchParams({ category: c.slug })}`}
-                  className="flex h-full flex-col items-start gap-2.5 rounded-card border border-sand-200 bg-sand-50 p-4 transition hover:border-teal-700 hover:bg-white"
-                >
-                  <Icon className="size-5 text-teal-700" aria-hidden="true" />
-                  <span className="font-bold leading-snug text-ink-900">{c.name}</span>
-                  {typeof c.count === "number" && <span className="text-xs text-muted-foreground">{t(`${k}.products`, { count: c.count })}</span>}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+    <ul className={cn("grid grid-cols-2 gap-3 sm:grid-cols-6 lg:grid-cols-5 lg:gap-4", className)}>
+      {categories.map((c, i) => {
+        const Icon = CATEGORY_ICONS[c.icon] ?? CATEGORY_ICONS.box;
+        const next = new URLSearchParams(active === undefined ? undefined : params);
+        next.set("category", c.slug);
+        return (
+          // Five tiles: 1 wide + 2×2 on phones, 2 + 3 on tablets, one row on desktop.
+          <li key={c.slug} className={cn(i === 0 && "col-span-2", i < 2 ? "sm:col-span-3" : "sm:col-span-2", "lg:col-span-1")}>
+            <Link
+              to={`${PATHS.wholesale}?${next}`}
+              aria-current={active === c.slug ? "page" : undefined}
+              className={cn(
+                "group relative flex h-full min-h-36 flex-col justify-end overflow-hidden rounded-card bg-ink-900 text-white shadow-card transition hover:shadow-lift sm:min-h-44 lg:aspect-[4/5] lg:min-h-0",
+                active === c.slug && "outline-3 outline-offset-2 outline-teal-700",
+              )}
+            >
+              {CATEGORY_PHOTOS.includes(c.slug) ? (
+                <img src={`/categories/${c.slug}.jpg`} alt="" width={1200} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105" />
+              ) : (
+                <Icon className="absolute start-4 top-4 size-8 text-teal-300" aria-hidden="true" />
+              )}
+              <span className="relative bg-gradient-to-t from-ink-950 via-ink-950/75 to-transparent px-4 pb-4 pt-10">
+                <span className="block font-bold leading-snug">{c.name}</span>
+                {typeof c.count === "number" && c.count > 0 && <span className="text-xs text-white">{t("home.categories.products", { count: c.count })}</span>}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

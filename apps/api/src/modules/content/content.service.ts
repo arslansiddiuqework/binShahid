@@ -1,4 +1,5 @@
-import { pageSchemaFor, serviceContentSchema, type PageKey, type ServiceKey } from "@binshahid/shared/schemas";
+import { trusted } from "mongoose";
+import { pageSchemaFor, SERVICE_KEYS, serviceContentSchema, type PageKey, type ServiceKey } from "@binshahid/shared/schemas";
 import { cacheKey, type Cache } from "../../lib/cache.ts";
 import { sanitizeRichText } from "../../lib/sanitize.ts";
 import { changedFields, recordAudit } from "../audit/audit.service.ts";
@@ -26,7 +27,7 @@ export function createContentService(cache: Cache) {
     },
 
     async adminList() {
-      const [services, pages] = await Promise.all([ServiceContentModel.find().sort({ key: 1 }), PageModel.find().sort({ key: 1 })]);
+      const [services, pages] = await Promise.all([ServiceContentModel.find({ key: trusted({ $in: [...SERVICE_KEYS] }) }).sort({ key: 1 }), PageModel.find().sort({ key: 1 })]);
       return { services: services.map((d) => d.toJSON()), pages: pages.map((d) => d.toJSON()) };
     },
 
