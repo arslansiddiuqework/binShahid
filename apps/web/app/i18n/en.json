@@ -131,11 +131,11 @@
       },
       "amazon_fba": {
         "title": "Amazon FBA",
-        "body": "Eligible products prepared and labelled for Amazon fulfilment, subject to Amazon rules."
+        "body": "Products prepared and labelled for Amazon fulfilment, subject to Amazon rules."
       },
       "noon_fbn": {
         "title": "Noon FBN",
-        "body": "Eligible products prepared for Fulfilled by Noon, subject to Noon rules."
+        "body": "Products prepared for Fulfilled by Noon, subject to Noon rules."
       }
     },
     "servicesEyebrow": "What we do",
@@ -246,7 +246,7 @@
     "capabilitiesEyebrow": "Capabilities",
     "capabilitiesTitle": "What we can help with",
     "capabilities": [
-      "Wholesale supply of catalogue products for the UAE and KSA, including preparation of eligible products for Amazon FBA and Noon FBN",
+      "Wholesale supply of catalogue products for the UAE and KSA, including preparation for Amazon FBA and Noon FBN",
       "Product and supplier sourcing in China, with logistics to the UAE or KSA",
       "Third-party logistics (coming soon): warehousing, receiving, labelling, pick and pack",
       "Virtual assistant support for Amazon and Noon stores"
@@ -621,12 +621,10 @@
     "marketplaces": "Marketplaces",
     "destinationCountry": "Destination country",
     "products": "Products and quantities",
-    "productsHint": "Only products eligible for this marketplace in the selected country are listed.",
     "productSelect": "Product",
     "productSelectPlaceholder": "Select a product",
     "quantity": "Quantity",
     "addProduct": "Add another product",
-    "noEligibleProducts": "No eligible products are listed for this market yet. Send a general enquiry and our team will help.",
     "prepRequirements": "Preparation requirements",
     "prepNotes": "Preparation notes",
     "productType": "Product type",
@@ -767,8 +765,6 @@
     "priceOnRequest": "Price in quotation",
     "pricesForCustomers": "Prices for registered customers",
     "view": "View product",
-    "fba": "FBA eligible",
-    "fbn": "FBN eligible",
     "stock": {
       "in_stock": "In stock",
       "limited": "Limited stock",
@@ -801,27 +797,21 @@
           "goesTo": "Your business"
         },
         "amazon_fba": {
-          "bestFor": "Amazon sellers stocking FBA-eligible products",
-          "weHandle": "Supply eligible products prepared to the requirements you share",
+          "bestFor": "Amazon sellers stocking products through FBA",
+          "weHandle": "Supply products prepared to the requirements you share",
           "youHandle": "Manage your Amazon account, listings and shipment plan",
           "goesTo": "Amazon fulfilment, as agreed in your quotation"
         },
         "noon_fbn": {
-          "bestFor": "Noon sellers stocking FBN-eligible products",
-          "weHandle": "Supply eligible products prepared to the requirements you share",
+          "bestFor": "Noon sellers stocking products through FBN",
+          "weHandle": "Supply products prepared to the requirements you share",
           "youHandle": "Manage your Noon account, listings and shipment plan",
           "goesTo": "Noon fulfilment, as agreed in your quotation"
         }
       },
       "note": "Marketplace acceptance depends on Amazon's and Noon's own rules. We don't offer single-order fulfilment."
     },
-    "stockIn": "{{status}} in {{country}}",
-    "supply": {
-      "label": "Supply model",
-      "all": "All products",
-      "amazon_fba": "Amazon FBA eligible",
-      "noon_fbn": "Noon FBN eligible"
-    }
+    "stockIn": "{{status}} in {{country}}"
   },
   "product": {
     "sku": "SKU",
@@ -842,7 +832,6 @@
     "viewBasket": "View RFQ basket",
     "estimate": "Indicative line value",
     "unitPriceAtQty": "{{price}} per unit at this quantity",
-    "marketplaceEligibility": "Marketplace eligibility",
     "breadcrumb": "Breadcrumb",
     "back": "Back to catalogue",
     "imageAlt": "{{name}} — image to be supplied",
@@ -902,8 +891,7 @@
     "confirmBody": "Our sales team will review your RFQ and send a quotation. Keep your reference number for any follow-up.",
     "statusNew": "Status: New",
     "noBasket": "Your basket is empty. Add products before submitting an RFQ.",
-    "perUnit": "{{price}} per unit",
-    "lineNotEligible": "Not eligible for {{model}}"
+    "perUnit": "{{price}} per unit"
   },
   "legal": {
     "draft": "Draft",
@@ -1002,8 +990,7 @@
     "rateLimited": "Too many submissions from your connection. Please wait a few minutes and try again.",
     "invalid": "Some details need attention. Check the form and try again.",
     "submit": "Something went wrong while sending. Please try again or contact us on WhatsApp.",
-    "basketChanged": "Some products in your basket need attention — see the notes next to them.",
-    "notEligible": "Some products in your basket aren't eligible for this supply model. Choose another model or remove them from your basket."
+    "basketChanged": "Some products in your basket need attention — see the notes next to them."
   },
   "priceGate": {
     "heading": "Pricing",

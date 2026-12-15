@@ -114,15 +114,14 @@ test("service pages open from in-site links, not only on direct load", async ({ 
   await expect(page.getByRole("heading", { name: "We couldn't find that page" })).toHaveCount(0);
 });
 
-test("old Amazon FBA and Noon FBN pages redirect to the wholesale filter", async ({ page }) => {
-  await page.goto("/wholesale-products", { waitUntil: "networkidle" });
-  await page.getByRole("main").getByRole("button", { name: /UAE|United Arab Emirates/ }).first().click();
-  await expect(page.getByRole("link", { name: "All products" })).toBeVisible();
-  for (const [from, model, label] of [["/amazon-fba", "amazon_fba", "Amazon FBA eligible"], ["/noon-fbn", "noon_fbn", "Noon FBN eligible"]] as const) {
-    await page.goto(from);
-    await expect(page).toHaveURL(new RegExp(`/wholesale-products\\?supply=${model}$`));
-    await expect(page.getByRole("link", { name: label })).toHaveAttribute("aria-current", "true");
+test("old Amazon FBA and Noon FBN pages redirect to the catalogue, which has no eligibility labels", async ({ page }) => {
+  for (const from of ["/amazon-fba", "/noon-fbn"]) {
+    await page.goto(from, { waitUntil: "networkidle" });
+    await expect(page).toHaveURL(/\/wholesale-products$/);
   }
+  await page.getByRole("main").getByRole("button", { name: /UAE|United Arab Emirates/ }).first().click();
+  await expect(page.getByRole("navigation", { name: "Categories" })).toBeVisible();
+  await expect(page.getByText(/eligible/i)).toHaveCount(0);
 });
 
 test("old private label pages redirect to the contact page", async ({ page }) => {

@@ -140,7 +140,7 @@ export const SEED_PAGES: Record<PageKey, Record<string, unknown>> = {
     "founderRole": "[PLACEHOLDER] Founder & Managing Director",
     "founderBioHtml": "<p>[PLACEHOLDER] Founder introduction and background to be supplied by the client.</p>",
     "capabilities": [
-      "Wholesale supply of catalogue products for the UAE and KSA, including preparation of eligible products for Amazon FBA and Noon FBN",
+      "Wholesale supply of catalogue products for the UAE and KSA, including preparation for Amazon FBA and Noon FBN",
       "Product and supplier sourcing in China, with logistics to the UAE or KSA",
       "Third-party logistics (coming soon): warehousing, receiving, labelling, pick and pack",
       "Virtual assistant support for Amazon and Noon stores"

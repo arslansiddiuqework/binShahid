@@ -41,13 +41,7 @@ export function ProductCard({ product }: { product: PublicProduct }) {
       prefetch="intent"
       className="group flex flex-col overflow-hidden rounded-card border border-sand-200 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-saffron-200 hover:shadow-lift"
     >
-      <div className="relative">
-        <ProductImage icon={product.category.icon} alt={t("product.imageAlt", { name: product.name })} className="aspect-[4/3] transition duration-500 group-hover:scale-[1.03]" />
-        <div className="absolute start-3 top-3 flex flex-wrap gap-1.5">
-          {product.fbaEligible && <Badge tone="navy">{t("catalogue.fba")}</Badge>}
-          {product.fbnEligible && <Badge tone="saffron">{t("catalogue.fbn")}</Badge>}
-        </div>
-      </div>
+      <ProductImage icon={product.category.icon} alt={t("product.imageAlt", { name: product.name })} className="aspect-[4/3] transition duration-500 group-hover:scale-[1.03]" />
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[11px] text-muted-foreground">{product.sku}</span>

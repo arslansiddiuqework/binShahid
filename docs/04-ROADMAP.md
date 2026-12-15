@@ -63,13 +63,13 @@ Legend: 🛑 = needs a client answer (see `09-OPEN-QUESTIONS.md`) before it can 
 
 ## Phase 2 — Wholesale, quotations & 3PL (PDF §14 Phase 2)
 - [x] **T2.01** Country selector (UAE/KSA) in header + gate modal; cookie; currency map AED/SAR; formatting. *(CTRY-02, CTRY-03)*
-- [ ] **T2.02** `product-categories` + `products` with `countryOffers` (availability, stockStatus, MOQ, showPrice, priceTiers), FBA/FBN eligibility. *(CAT-08, CAT-05, CTRY-04)*
+- [ ] **T2.02** `product-categories` + `products` with `countryOffers` (availability, stockStatus, MOQ, showPrice, priceTiers). *(CAT-08, CAT-05, CTRY-04)*
 - [x] **T2.03** Catalogue listing: country-gated, filtered, categories, search. *(CAT-01, CAT-10)*
 - [x] **T2.04** Product page: images, specs, SKU, availability, MOQ, tier table, price for logged-in customers only (T1.23, T2.14), indicative disclaimer. *(CAT-02, CAT-09)* 🛑 Q-13
 - [ ] **T2.05** RFQ basket: multi-product quantities, MOQ validation, tier price preview, persistence. *(CAT-03, CAT-04, CAT-05)*
 - [x] **T2.06** RFQ submit: supply model (exactly 3), contact details, reference no., confirmation + email. *(CAT-06, CAT-07, OUT-02)*
 - [ ] **T2.07** RFQ admin workflow: list/detail views, 5 statuses with history, assignment, internal notes, notifications. *(ADM-02, CAT-07)*
-- [x] **T2.08** FBA/FBN request form linked to eligible products. *(MKT-01, MKT-02)*
+- [x] **T2.08** FBA/FBN requests linked to catalogue products. *(MKT-01, MKT-02)*
 - [ ] **T2.09** `quotations` with typed line items (incl. 7 China line types), VAT config, totals. *(CHN-03, MKT-03, G-01)*
 - [ ] **T2.10** Quotation PDF, send by email, secure customer accept link → RFQ status Accepted. *(MKT-03, G-06)*
 - [ ] **T2.11** Admin dashboard home widgets: new RFQs, open quotations, new leads.

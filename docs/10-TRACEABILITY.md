@@ -47,7 +47,7 @@ Task IDs refer to `04-ROADMAP.md`. Rows follow the updated scope `BinShahidNexus
 | 3B | Commission only on paid approved invoices; reversed on refund | COM-01, COM-02 | P3 | T3.14 | ☐ |
 | 3B | Commission ledger Pending/Approved/Paid, statements, reports; manual payouts | COM-03, COM-04 | P3 | T3.14, T3.15 | ☐ |
 | 3B | Automated eKYC later (optional) | COM-05, OUT-08 | P4 | T4.13 | ☐ |
-| 4 | Request eligible products for FBA/FBN | MKT-01 | P2 | T2.08 | ☑ |
+| 4 | Request products for FBA/FBN | MKT-01 | P2 | T2.08 | ☑ |
 | 4 | Form: marketplace, destination, SKU, qty, prep | MKT-02 | P2 | T2.08 | ☑ |
 | 4 | Admin quotation before confirmation | MKT-03 | P2 | T2.09, T2.10 | ☐ |
 | 4 | Subject to Amazon/Noon rules | MKT-04 | P1 | T1.08 | ☑ |

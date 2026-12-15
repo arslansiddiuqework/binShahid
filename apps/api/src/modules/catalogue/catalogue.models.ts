@@ -43,8 +43,6 @@ const productSchema = new Schema(
     images: [{ media: { type: Schema.Types.ObjectId, ref: "Media" }, url: String, alt: { type: String, required: true } }],
     description: { type: String, default: "", maxlength: 5000 },
     specifications: [{ _id: false, key: String, value: String }],
-    fbaEligible: { type: Boolean, default: false },
-    fbnEligible: { type: Boolean, default: false },
     published: { type: Boolean, default: false },
     countryOffers: { type: [offerSchema], default: [] },
   },

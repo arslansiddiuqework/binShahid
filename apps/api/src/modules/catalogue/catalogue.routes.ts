@@ -1,6 +1,5 @@
 import { Router } from "express";
 import { z } from "zod";
-import { MARKETPLACES } from "@binshahid/shared/enums";
 import { catalogueQuerySchema, countryQuerySchema, slugSchema, type CatalogueQuery } from "@binshahid/shared/schemas";
 import { validate } from "../../middleware/validate.ts";
 import type { CatalogueService } from "./catalogue.service.ts";
@@ -33,16 +32,6 @@ export function catalogueRoutes(service: CatalogueService) {
       }
       cacheHeader(res);
       res.json(result);
-    },
-  );
-
-  router.get(
-    "/catalogue/eligible",
-    validate({ query: countryQuerySchema.extend({ marketplace: z.enum(MARKETPLACES) }) }),
-    async (req, res) => {
-      const { country, marketplace } = req.validated.query as { country: "AE" | "SA"; marketplace: "amazon" | "noon" };
-      cacheHeader(res);
-      res.json({ items: (await service.eligible(marketplace, country)).map(({ id, name, sku, moq }) => ({ id, name, sku, moq })) });
     },
   );
 

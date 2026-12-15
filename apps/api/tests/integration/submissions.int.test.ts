@@ -47,14 +47,14 @@ beforeAll(async () => {
 
   const cat = await CategoryModel.create({ name: "[PLACEHOLDER] Kitchen", slug: "kitchen", icon: "home" });
   const bottle = await ProductModel.create({
-    name: "[PLACEHOLDER] Bottle", slug: "bottle", sku: "PH-1", category: cat._id, published: true, fbaEligible: true, fbnEligible: false,
+    name: "[PLACEHOLDER] Bottle", slug: "bottle", sku: "PH-1", category: cat._id, published: true,
     countryOffers: [
       { country: "AE", available: true, stockStatus: "in_stock", stockQty: 999, moq: 48, showPrice: true, priceTiers: [{ minQty: 48, unitPriceMinor: 1000 }, { minQty: 240, unitPriceMinor: 900 }] },
       { country: "SA", available: false, stockStatus: "out_of_stock", moq: 48, showPrice: false, priceTiers: [] },
     ],
   });
   const jar = await ProductModel.create({
-    name: "[PLACEHOLDER] Jar", slug: "jar", sku: "PH-2", category: cat._id, published: true, fbaEligible: false, fbnEligible: true,
+    name: "[PLACEHOLDER] Jar", slug: "jar", sku: "PH-2", category: cat._id, published: true,
     countryOffers: [{ country: "AE", available: true, stockStatus: "on_request", moq: 24, showPrice: false, priceTiers: [{ minQty: 24, unitPriceMinor: 5000 }] }],
   });
   const hidden = await ProductModel.create({
@@ -109,9 +109,9 @@ describe("public catalogue (CAT-01, CAT-02, CAT-10)", () => {
     expect(detail.body).toMatchObject({ exists: true, product: null });
   });
 
-  it("lists only marketplace-eligible products (MKT-01)", async () => {
-    const fba = await request(app).get("/v1/public/catalogue/eligible?country=AE&marketplace=amazon").expect(200);
-    expect(fba.body.items.map((p: { sku: string }) => p.sku)).toEqual(["PH-1"]);
+  it("has no marketplace eligibility flags: every product can be requested for FBA and FBN (MKT-01, ADR-018)", async () => {
+    const res = await request(app).get("/v1/public/catalogue/products?country=AE").expect(200);
+    expect(JSON.stringify(res.body)).not.toMatch(/eligible/i);
   });
 });
 
@@ -152,11 +152,10 @@ describe("RFQ submission (CAT-03..07)", () => {
     await request(app).post("/v1/public/rfqs").send(rfq([{ productId: ids.bottle!, sku: "PH-1", qty: 48 }], { supplyModel: "amazon_fba" })).expect(201);
   });
 
-  it("takes only eligible products for Amazon FBA, keeps the preparation options, and ignores them for wholesale (MKT-01, MKT-02)", async () => {
+  it("takes any available product for Amazon FBA and Noon FBN, keeps the preparation options, and ignores them for wholesale (MKT-01, MKT-02)", async () => {
     const jar = { productId: ids.jar!, sku: "PH-2", qty: 24 };
     const bottle = { productId: ids.bottle!, sku: "PH-1", qty: 48 };
-    const bad = await request(app).post("/v1/public/rfqs").send(rfq([jar], { supplyModel: "amazon_fba" })).expect(400);
-    expect(bad.body.error.details).toEqual([expect.objectContaining({ productId: ids.jar, code: "not_eligible" })]);
+    for (const supplyModel of ["amazon_fba", "noon_fbn"]) await request(app).post("/v1/public/rfqs").send(rfq([jar, bottle], { supplyModel })).expect(201);
     const prepRequirements = ["labelling", "polybag"];
     const ok = await request(app).post("/v1/public/rfqs").send(rfq([bottle], { supplyModel: "amazon_fba", prepRequirements })).expect(201);
     expect((await RfqModel.findOne({ reference: ok.body.reference }).lean())?.prepRequirements).toEqual(prepRequirements);
@@ -198,9 +197,10 @@ describe("service enquiries (T1.07, FORM-01)", () => {
     expect((doc?.details as { insuranceRequested?: boolean }).insuranceRequested).toBeUndefined();
   });
 
-  it("only accepts marketplace-eligible products for FBA/FBN (MKT-01)", async () => {
+  it("accepts any product available in the market for FBA/FBN (MKT-01)", async () => {
     const base = { type: "fba_fbn", contact: contact(), consent: true, marketplace: "amazon", destinationCountry: "AE", prepRequirements: ["labelling"] };
-    await request(app).post("/v1/public/enquiries").send({ ...base, lines: [{ productId: ids.jar, qty: 100 }] }).expect(400);
+    await request(app).post("/v1/public/enquiries").send({ ...base, lines: [{ productId: ids.hidden, qty: 100 }] }).expect(400);
+    await request(app).post("/v1/public/enquiries").send({ ...base, lines: [{ productId: ids.jar, qty: 100 }] }).expect(201);
     await request(app).post("/v1/public/enquiries").send({ ...base, lines: [{ productId: ids.bottle, qty: 100 }] }).expect(201);
   });
 

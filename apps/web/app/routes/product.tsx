@@ -126,8 +126,6 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
               <Badge tone="neutral" className="bg-white text-ink-900">
                 {t("product.skuChip", { sku: product.sku })}
               </Badge>
-              {product.fbaEligible && <Badge tone="navy">{t("catalogue.fba")}</Badge>}
-              {product.fbnEligible && <Badge tone="saffron">{t("catalogue.fbn")}</Badge>}
             </div>
             <h1 className="text-[2rem] font-extrabold leading-[1.15] lg:text-[2.25rem]">{product.name}</h1>
             <p className="text-body">{product.description}</p>
@@ -212,7 +210,7 @@ function ProductDetail({ product, crumbs }: { product: NonNullable<Route.Compone
                 <p className="text-xs text-muted-foreground">{t("disclaimer.indicativePrice")}</p>
               </div>
             </div>
-            {(product.fbaEligible || product.fbnEligible) && <Disclaimer>{t("disclaimer.marketplace")}</Disclaimer>}
+            <Disclaimer>{t("disclaimer.marketplace")}</Disclaimer>
           </div>
         </div>
 

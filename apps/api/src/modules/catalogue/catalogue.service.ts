@@ -1,4 +1,4 @@
-import { COUNTRY_CURRENCY, type Country, type Marketplace } from "@binshahid/shared/enums";
+import { COUNTRY_CURRENCY, type Country } from "@binshahid/shared/enums";
 import { CATALOGUE_CATEGORIES } from "@binshahid/shared/schemas";
 import type { CatalogueQuery, CategoryIcon, PublicCategory, PublicProduct } from "@binshahid/shared/schemas";
 import { trusted } from "mongoose";
@@ -23,8 +23,6 @@ interface LeanProduct {
   description: string;
   specifications: { key: string; value: string }[];
   images: { url?: string; alt: string }[];
-  fbaEligible: boolean;
-  fbnEligible: boolean;
   countryOffers: { country: Country; available: boolean; stockStatus: PublicProduct["stockStatus"]; moq: number; showPrice: boolean; priceTiers: { minQty: number; unitPriceMinor: number }[] }[];
 }
 
@@ -49,8 +47,6 @@ export function toPublicProduct(p: LeanProduct, country: Country, viewer: PriceV
     description: p.description,
     specifications: p.specifications.map(({ key, value }) => ({ key, value })),
     images: p.images.filter((i) => i.url).map((i) => ({ url: i.url as string, alt: i.alt })),
-    fbaEligible: p.fbaEligible,
-    fbnEligible: p.fbnEligible,
     country,
     currency: COUNTRY_CURRENCY[country],
     stockStatus: offer.stockStatus,
@@ -98,10 +94,6 @@ export function createCatalogueService(cache: Cache) {
       const doc = (await ProductModel.findOne({ slug, published: true }).populate("category", "slug name icon").lean()) as unknown as LeanProduct | null;
       if (!doc) return { product: null, exists: false };
       return { product: toPublicProduct(doc, country, viewer), exists: true, name: doc.name };
-    },
-
-    async eligible(marketplace: Marketplace, country: Country): Promise<PublicProduct[]> {
-      return (await loadAll(country)).filter((p) => (marketplace === "amazon" ? p.fbaEligible : p.fbnEligible));
     },
 
     /** Raw lookup for server-side RFQ checks — never derived from client input except ids. */

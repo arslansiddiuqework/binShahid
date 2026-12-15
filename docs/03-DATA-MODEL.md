@@ -46,7 +46,7 @@ Stored in a `settings` collection, one document per `key`, cached in Redis and c
 | Collection | Key fields |
 |---|---|
 | `product-categories` | name, slug, parent?, order |
-| `products` | name, slug, sku (unique), category, images[], description, specifications (key/value[]), fbaEligible, fbnEligible, published, **countryOffers[]**: { country, available, stockStatus (`in_stock`\|`limited`\|`on_request`\|`out_of_stock`), stockQty (admin-only), moq, showPrice, priceTiers[]: { minQty, unitPriceMinor } } , currency derived from country |
+| `products` | name, slug, sku (unique), category, images[], description, specifications (key/value[]), published, **countryOffers[]**: { country, available, stockStatus (`in_stock`\|`limited`\|`on_request`\|`out_of_stock`), stockQty (admin-only), moq, showPrice, priceTiers[]: { minQty, unitPriceMinor } } , currency derived from country |
 | `rfqs` | reference (e.g. `RFQ-AE-2026-000123`), country, supplyModel (`wholesale` \| `amazon_fba` \| `noon_fbn`), lines[]: { product, sku, qty, moqAtRequest, indicativeUnitPriceMinor? }, prepRequirements[] (Amazon FBA / Noon FBN only), contact {name, company, email, phone, whatsapp}, customer? (linked/created), notes, attachments[], status (`new` \| `under_review` \| `quotation_sent` \| `accepted` \| `closed`), statusHistory[] {status, at, by}, assignedTo |
 | `service-requests` | reference, type (formType enum), country, details (object validated by the zod schema for its type; stored as a sub-document), contact, customer?, attachments[], status (same 5 RFQ statuses), statusHistory[], assignedTo |
 

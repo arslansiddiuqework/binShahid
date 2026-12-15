@@ -46,8 +46,6 @@ export interface PublicProduct {
   description: string;
   specifications: { key: string; value: string }[];
   images: { url: string; alt: string }[];
-  fbaEligible: boolean;
-  fbnEligible: boolean;
   country: Country;
   currency: Currency;
   stockStatus: StockStatus;

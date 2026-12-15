@@ -94,10 +94,10 @@ Each requirement has an ID, the phase it ships in (P1–P4, from PDF §14) and a
 
 | ID | Pri | Phase | Requirement | AC |
 |---|---|---|---|---|
-| MKT-01 | MUST | P2 | Request eligible products for Amazon FBA or Noon FBN | Products have `fbaEligible` / `fbnEligible` flags; the wholesale catalogue filters by eligibility; an RFQ with that supply model accepts only eligible products (ADR-016) |
+| MKT-01 | MUST | P2 | Request products for Amazon FBA or Noon FBN | Every published product available in the market can be requested under any supply model; no eligibility flags, badges or filters (ADR-018) |
 | MKT-02 | MUST | P2 | FBA/FBN request fields, part of the RFQ: marketplace (the supply model), destination country, product/SKU, quantities, preparation requirements | All fields present and validated; prep requirements = checkboxes (labelling, FNSKU, polybag, bundling, other) + notes |
 | MKT-03 | MUST | P2 | Admin reviews and issues quotation before work/supply confirmed | Request follows RFQ statuses; no auto-confirmation |
-| MKT-04 | MUST | P1 | Disclaimer: marketplace requirements, approvals and acceptance subject to Amazon/Noon rules | Shown on the wholesale page (supply-model section), eligible product pages and the RFQ form |
+| MKT-04 | MUST | P1 | Disclaimer: marketplace requirements, approvals and acceptance subject to Amazon/Noon rules | Shown on the wholesale page (supply-model section), product pages and the RFQ form |
 | CHN-01 | MUST | P1 | Request China product/supplier sourcing and logistics to UAE or KSA | Form on China page |
 | CHN-02 | MUST | P1 | Fields: product type, supplier/origin city (if known), destination country/city/warehouse/port, cartons, dimensions, gross weight, preferred shipping method | All present; shipping method = Sea / Air / Express courier / Not sure |
 | CHN-03 | MUST | P2 | Quotation can itemise: product cost, China local charges, freight, optional insurance, destination charges, duties/taxes, final delivery | Quotation line type enum includes all 7; optional lines can be excluded |

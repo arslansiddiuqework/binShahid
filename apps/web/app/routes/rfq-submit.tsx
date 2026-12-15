@@ -69,10 +69,7 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
   const { register, handleSubmit, formState, getValues, setValue, watch } = form;
   const { errors } = formState;
   const selected = watch("supplyModel");
-  // Amazon FBA / Noon FBN only take eligible products (MKT-01); the server checks this again.
-  const marketplace = selected === "amazon_fba" || selected === "noon_fbn" ? selected : null;
-  const notEligible = (p: (typeof resolved)[number]["product"]) => Boolean(marketplace && p && !(marketplace === "amazon_fba" ? p.fbaEligible : p.fbnEligible));
-  const hasIneligible = resolved.some((r) => notEligible(r.product));
+  const marketplace = selected === "amazon_fba" || selected === "noon_fbn";
 
   // Signed-in customers start with their own details; anything they already typed is kept.
   const { customer } = useCustomer();
@@ -127,10 +124,6 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
             onSubmit={handleSubmit(async (v) => {
               setSubmitError(null);
               setLineErrors({});
-              if (hasIneligible) {
-                setSubmitError("errors.notEligible");
-                return;
-              }
               try {
                 const result = await submitRfq(config.apiUrl, v, files, token, customer !== null);
                 track({ name: "generate_lead", params: { form_type: "rfq", country: v.country, supply_model: v.supplyModel, line_count: v.lines.length } });
@@ -176,11 +169,6 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
             </Fieldset>
             {marketplace && (
               <div className="flex flex-col gap-4">
-                {hasIneligible && (
-                  <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-                    {t("errors.notEligible")}
-                  </p>
-                )}
                 {/* MKT-02: preparation options travel with the RFQ */}
                 <Fieldset legend={t("forms.prepRequirements")}>
                   <div className="grid gap-2 sm:grid-cols-3">
@@ -225,12 +213,10 @@ export default function RfqSubmit({ loaderData }: Route.ComponentProps) {
                       <span className="font-mono text-xs text-muted-foreground">
                         {r.line.sku} × {r.line.qty.toLocaleString("en-US")}
                       </span>
-                      {lineErrors[r.line.productId] ? (
+                      {lineErrors[r.line.productId] && (
                         <span role="alert" className="text-xs font-medium text-red-600">
                           {lineErrors[r.line.productId]}
                         </span>
-                      ) : (
-                        notEligible(r.product) && <span className="text-xs font-medium text-red-600">{t("rfq.lineNotEligible", { model: t(`rfq.supplyModels.${selected}`) })}</span>
                       )}
                     </span>
                     <span className="shrink-0 font-semibold text-ink-900">

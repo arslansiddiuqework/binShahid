@@ -11,6 +11,13 @@
 
 ## Log
 
+### 2026-12-15 — Marketplace eligibility removed (owner request, ADR-018)
+- Every product can be requested for Amazon FBA and Noon FBN: removed the flags, badges, catalogue filter, RFQ warnings and server checks, and reworded the related page text and FAQs.
+
+### 2026-12-14 — Live email and Google sign-in
+- Render sends email through Resend; a live password-reset email was delivered. Sign-up confirmation email not tested separately on the live site.
+- Google sign-in moved to the owner's "BinShahid Nexus" Google Cloud project and published; live sign-in tested end to end.
+
 ### 2026-12-11 — T2.14 Customer accounts (owner request, ADR-017)
 - Sign-up, email confirmation, login, Google sign-in, password reset, My account (details and requests), prices after login, RFQs linked to the customer, admin Customers screen.
 - Google sign-in confirmed locally with real credentials (owner). Not verified: the admin Customers screen in a browser (needs an admin sign-in).

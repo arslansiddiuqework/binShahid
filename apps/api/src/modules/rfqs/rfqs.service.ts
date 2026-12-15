@@ -45,9 +45,6 @@ export function createRfqsService({ storage, notifier, settings, catalogue, fall
         }
         // CAT-04: MOQ is enforced on the server, whatever the browser sent.
         if (l.qty < offer.moq) problems.push({ productId: l.productId, code: "below_moq", message: `Minimum order quantity is ${offer.moq}.` });
-        // MKT-01: Amazon FBA / Noon FBN requests only take eligible products.
-        const eligible = input.supplyModel === "wholesale" || (input.supplyModel === "amazon_fba" ? p.fbaEligible : p.fbnEligible);
-        if (!eligible) problems.push({ productId: l.productId, code: "not_eligible", message: `This product isn't eligible for ${input.supplyModel === "amazon_fba" ? "Amazon FBA" : "Noon FBN"}.` });
         // Indicative price snapshot for the sales team only; never sent back to the visitor (CAT-02).
         const tier = offer.showPrice ? tierForQty(offer.priceTiers, l.qty) : null;
         return { product: p._id, sku: p.sku, name: p.name, qty: l.qty, moqAtRequest: offer.moq, indicativeUnitPriceMinor: tier?.unitPriceMinor ?? null };

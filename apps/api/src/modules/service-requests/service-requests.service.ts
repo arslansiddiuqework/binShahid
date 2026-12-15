@@ -26,10 +26,10 @@ export interface ServiceRequestDeps {
 export function createServiceRequestsService({ storage, notifier, settings, catalogue, fallbackRecipients }: ServiceRequestDeps) {
   return {
     async create(input: EnquirySubmission, files: Express.Multer.File[] | undefined) {
-      // FBA/FBN: every product must be eligible and available in the destination market (MKT-01).
+      // FBA/FBN: every product must be available in the destination market (MKT-01).
       if (input.type === "fba_fbn") {
-        const eligible = new Set((await catalogue.eligible(input.marketplace, input.destinationCountry)).map((p) => p.id));
-        if (input.lines.some((l) => !eligible.has(l.productId))) throw badRequest("Some products aren't eligible for this marketplace in the selected country.");
+        const available = new Set((await catalogue.list({ country: input.destinationCountry })).map((p) => p.id));
+        if (input.lines.some((l) => !available.has(l.productId))) throw badRequest("Some products aren't available in the selected country.");
       }
       // C-06: customs/insurance/door-to-door are offered only when their flag is on — enforced here too, not just in the UI.
       if (input.type === "china") {

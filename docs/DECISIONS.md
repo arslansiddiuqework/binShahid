@@ -128,7 +128,7 @@
 - **Consequence:** `docs/DEPLOYMENT.md` holds the steps and env vars. Render Key Value is Valkey (Redis-compatible); BullMQ supports it.
 
 ## ADR-016 — Amazon FBA and Noon FBN are part of Wholesale Products; private label removed (11 Dec 2026)
-- **Status:** Accepted (owner request, 11 Dec 2026). Changes PAGE-06, PAGE-08, MKT-01 and MKT-02; removes PL-01 to PL-04.
+- **Status:** Accepted (owner request, 11 Dec 2026); the eligibility filter and check were removed by ADR-018. Changes PAGE-06, PAGE-08, MKT-01 and MKT-02; removes PL-01 to PL-04.
 - **Context:** The owner doesn't want separate Amazon FBA and Noon FBN services: they are ways of buying wholesale products.
 - **Decisions:**
   - The two pages, menu items, home cards and CMS entries are removed; navigation has 7 labels. `/amazon-fba` and `/noon-fbn` redirect (301) to `/wholesale-products?supply=…`.
@@ -148,3 +148,11 @@
   - Emailed tokens travel in the URL fragment (`#token=`), are stored as SHA-256 hashes, work once, and expire after 24 hours (verify) or 1 hour (reset). Confirming needs a click, so mail scanners can't use the link up.
   - Prices load in the browser after sign-in (`/v1/portal/catalogue/products`); server-rendered pages never contain them (CAT-02).
 - **Consequence:** live sign-up needs a real email provider. `binshahidnexus.com` was verified in Resend (Ireland) on 11 Dec 2026 and `render.yaml` uses `EMAIL_PROVIDER=resend`.
+
+## ADR-018 — No marketplace eligibility: every product can be requested for FBA and FBN (15 Dec 2026)
+- **Status:** Accepted (owner request, 15 Dec 2026). Changes MKT-01 and MKT-04; replaces the eligibility filter and check from ADR-016.
+- **Decisions:**
+  - `fbaEligible` and `fbnEligible` are removed from products, the shared schema, the public API and the seed. The catalogue filter, product badges, RFQ warnings, the server's `not_eligible` check and `GET /v1/public/catalogue/eligible` are gone.
+  - `/amazon-fba` and `/noon-fbn` redirect (301) to `/wholesale-products`.
+  - The three supply models, preparation options, MOQ and market availability checks are unchanged.
+- **Consequence:** the site never says Amazon or Noon will accept a product. The marketplace disclaimer now shows on every product page.

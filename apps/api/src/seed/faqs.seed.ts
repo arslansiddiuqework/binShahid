@@ -7,7 +7,7 @@ import type { FaqCategory } from "@binshahid/shared/schemas";
 export const SEED_FAQS: { question: string; answer: string; category: FaqCategory; order: number }[] = [
   {
     "question": "Which products can I request for FBA?",
-    "answer": "Only products marked FBA-eligible in our catalogue for your market. If you need something else, send a general enquiry and our team will advise.",
+    "answer": "Any product in our catalogue for your market. Acceptance is decided by Amazon under its rules. If you need something else, send a general enquiry and our team will advise.",
     "category": "fba_fbn",
     "order": 0
   },
@@ -25,7 +25,7 @@ export const SEED_FAQS: { question: string; answer: string; category: FaqCategor
   },
   {
     "question": "Which products can I request for FBN?",
-    "answer": "Products marked FBN-eligible in our catalogue for your market.",
+    "answer": "Any product in our catalogue for your market. Acceptance is decided by Noon under its rules.",
     "category": "fba_fbn",
     "order": 0
   },

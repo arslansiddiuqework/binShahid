@@ -10,7 +10,7 @@ const PAGES = [
   "/about-us",
   "/wholesale-products",
   "/wholesale-products/steel-water-bottle-750",
-  "/wholesale-products?supply=amazon_fba",
+  "/wholesale-products?category=toys-kids",
   "/china-sourcing-logistics",
   "/3pl",
   "/virtual-assistant",
