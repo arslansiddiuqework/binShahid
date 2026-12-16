@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useFieldArray, useForm, type FieldValues, type Path, type UseFormRegister } from "react-hook-form";
+import { useController, useFieldArray, useForm, type FieldValues, type Path, type UseFormRegister, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { Loader2, Plus, Trash2 } from "lucide-react";
@@ -89,7 +89,7 @@ function SettingsForm<K extends SettingsKey>({ settingsKey, value }: { settingsK
           {settingsKey === "site-settings" && <KeyFigureFields form={form} />}
           {settingsKey === "feature-flags" && <FlagFields register={form.register} />}
           {settingsKey === "country-settings" && <CountryFields register={form.register} />}
-          {settingsKey === "notification-settings" && <NotifyFields register={form.register} />}
+          {settingsKey === "notification-settings" && <NotifyFields form={form} />}
           {settingsKey === "ai-settings" && <AiFields register={form.register} />}
           {settingsKey === "navigation" && <NavFields form={form} />}
         </fieldset>
@@ -186,15 +186,33 @@ function CountryFields({ register }: { register: Reg }) {
 }
 
 const EVENTS = ["rfq.new", "enquiry.new", "lead.new", "payment.updated"] as const;
-function NotifyFields({ register }: { register: Reg }) {
+/**
+ * Event keys contain a dot ("rfq.new"), which react-hook-form reads as a nested path, so a registered
+ * input would write to the wrong place and the address would be dropped. The whole `recipients`
+ * object is updated as one field instead.
+ */
+function NotifyFields({ form }: { form: UseFormReturn<FieldValues> }) {
   const { t } = useTranslation();
-  const toList = (v: unknown) => (Array.isArray(v) ? v : String(v ?? "").split(",").map((s) => s.trim()).filter(Boolean));
+  const { field } = useController({ control: form.control, name: "recipients" });
+  const recipients = field.value as SettingsValue<"notification-settings">["recipients"];
+  const [text, setText] = useState(() => Object.fromEntries(EVENTS.map((e) => [e, recipients[e].emails.join(", ")])));
+  const errors = form.formState.errors as Record<string, unknown>;
   return (
     <>
       <p className="text-sm text-muted-foreground">{t("settings.notify.help")}</p>
       {EVENTS.map((e) => (
-        <Field key={e} id={`n-${e}`} label={t(`settings.notify.events.${e}`)}>
-          <Input id={`n-${e}`} placeholder={t("settings.notify.placeholder")} {...register(`recipients.${e}.emails`, { setValueAs: toList })} />
+        <Field key={e} id={`n-${e}`} label={t(`settings.notify.events.${e}`)} error={err(errors, `recipients.${e}.emails`) ?? recipients[e].emails.map((_, i) => err(errors, `recipients.${e}.emails.${i}`)).find(Boolean)}>
+          <Input
+            id={`n-${e}`}
+            placeholder={t("settings.notify.placeholder")}
+            value={text[e]}
+            onBlur={field.onBlur}
+            onChange={(ev) => {
+              const v = ev.target.value;
+              setText((prev) => ({ ...prev, [e]: v }));
+              field.onChange({ ...recipients, [e]: { ...recipients[e], emails: v.split(",").map((x) => x.trim()).filter(Boolean) } });
+            }}
+          />
         </Field>
       ))}
     </>

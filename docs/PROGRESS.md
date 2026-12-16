@@ -11,6 +11,11 @@
 
 ## Log
 
+### 2026-12-16 — Live admin account, notification emails fixed
+- First live super admin created, 2FA on; every main admin screen opens on the live site.
+- Fixed: Settings → Notifications said "Saved" but dropped the addresses (event keys contain a dot, which react-hook-form reads as a nested path). Typing mistakes now show an error. New admin E2E test.
+- Open on the live site: file storage is still `mock` (uploads lost on restart), the Content screen is empty so placeholder page text can't be replaced, product editing (T2.02), contact details, AI key.
+
 ### 2026-12-15 — Marketplace eligibility removed (owner request, ADR-018)
 - Every product can be requested for Amazon FBA and Noon FBN: removed the flags, badges, catalogue filter, RFQ warnings and server checks, and reworded the related page text and FAQs.
 

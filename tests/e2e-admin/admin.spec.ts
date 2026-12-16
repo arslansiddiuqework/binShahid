@@ -125,6 +125,28 @@ test.describe("signed in", () => {
     await axe(page);
   });
 
+  test("notification emails are stored, still there after a reload, and checked for typos (ADM-04)", async () => {
+    const open = async () => {
+      await page.goto("/settings");
+      await page.getByRole("tab", { name: "Notifications" }).click();
+    };
+    const field = page.getByLabel("New RFQ");
+    const save = page.getByRole("button", { name: "Save changes" });
+    await open();
+    const before = await field.inputValue();
+    await field.fill("one@example.com, two@example.com");
+    await save.click();
+    await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+    await open();
+    await expect(field).toHaveValue("one@example.com, two@example.com");
+    await field.fill("not-an-email");
+    await save.click();
+    await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+    await field.fill(before);
+    await save.click();
+    await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  });
+
   test("navigation menu works at this width", async ({ viewport }) => {
     await page.goto("/");
     if ((viewport?.width ?? 1280) < 1024) {
